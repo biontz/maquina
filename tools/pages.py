@@ -229,6 +229,13 @@ OFF_PAGE = {
     "la50": None,  # filled below: everything not on PAGES["la50"]
 }
 
+# Maquina BL-101 on Machinista: its pages plus one more for the Custom CHOP mask
+# bytes (Machinista wants every profile parameter on a page; crude by encoder,
+# but reachable from the Maschine and the Push)
+MACHINISTA_PAGES["bl101"] = PAGES["bl101"] + [
+    ("CHOP", [f"chop_bits_{s}_{h}" for s in ("sqr", "saw", "sub", "noise") for h in ("lo", "hi")]),
+]
+
 # parameters taking the "@bank"/"@patch" slots on CLAP pages (hosts browse presets themselves)
 CLAP_FILL = {
     "kick": ["drive", "decimation"],

@@ -1246,6 +1246,19 @@
         "draw_mode",
         "draw_mult"
       ]
+    },
+    {
+      "title": "CHOP",
+      "controls": [
+        "chop_bits_sqr_lo",
+        "chop_bits_sqr_hi",
+        "chop_bits_saw_lo",
+        "chop_bits_saw_hi",
+        "chop_bits_sub_lo",
+        "chop_bits_sub_hi",
+        "chop_bits_noise_lo",
+        "chop_bits_noise_hi"
+      ]
     }
   ],
   "quirks": [
