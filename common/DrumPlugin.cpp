@@ -449,16 +449,26 @@ protected:
             if (ev.size != 3)
                 continue;
             const uint8_t status = ev.data[0] & 0xF0;
-            if (status == 0x90 && ev.data[2] != 0)
+            if (status == 0x90 && ev.data[2] != 0) {
                 fEngine.noteOn(ev.frame, ev.data[1], ev.data[2]);
-            else if (status == 0x80 || status == 0x90)
+                uint8_t& held = fHeld[ev.data[1] & 127];
+                if (held < 255) ++held;
+            } else if (status == 0x80 || status == 0x90) {
                 fEngine.noteOff(ev.frame, ev.data[1]);
+                uint8_t& held = fHeld[ev.data[1] & 127];
+                if (held > 0) --held;
+            }
 #if MAQUINA_BL101 || MAQUINA_LA50 || MAQUINA_STRINGS
             // Maquina BL-101 / LA-50 / Strings: the bender, the mod wheel (vibrato), sustain, all notes off
             else if (status == 0xE0)
                 fEngine.pitchBend(ev.frame, int32_t(ev.data[1] | (ev.data[2] << 7)) - 8192);
             else if (status == 0xB0)
                 fEngine.controlChange(ev.frame, ev.data[1], ev.data[2]);
+#else
+            // All Sound Off (120) / All Notes Off (123), e.g. a host's stop:
+            // release every held note (the engines only know note-off)
+            else if (status == 0xB0 && (ev.data[1] == 120 || ev.data[1] == 123))
+                releaseHeld(ev.frame);
 #endif
         }
 #endif
@@ -473,6 +483,16 @@ protected:
     }
 
 private:
+    // All Notes Off / All Sound Off: a note-off for every note-on still open
+    // (a mono engine such as Acida stacks a note pressed again while held)
+    void releaseHeld(uint32_t frame)
+    {
+        for (uint8_t note = 0; note < 128; ++note) {
+            for (; fHeld[note] > 0; --fHeld[note])
+                fEngine.noteOff(frame, note);
+        }
+    }
+
     // output gain (ExtraParams.hpp "gain"), ~5 ms smoothing; 0 dB = untouched
     void applyGain(float* l, float* r, uint32_t frames)
     {
@@ -500,6 +520,7 @@ private:
     String fRandLevels { maquina::RandSettings().toString().c_str() };
     String fPresetName { "Init" };
     float fGainDb = 0.f, fGainTarget = 1.f, fGain = 1.f;
+    uint8_t fHeld[128] = {}; // per note: note-ons without a note-off yet
 
     DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DrumPlugin)
 };

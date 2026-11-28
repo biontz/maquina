@@ -249,4 +249,26 @@ for rate in 44100 48000 96000; do
     $QEMU "$TOOLS/lv2_render" urn:maquina:strings $rate 3 "$OUT/strings-$rate.wav" | sed 's/^/  /' || fail=1
 done
 
+# All Notes Off: notes held without note-offs, then CC 123 at 2 s (a host's
+# stop, e.g. Machinista): 1.5 s later the instrument must be (nearly) silent.
+# Acida and Oneiroi kept their notes before DrumPlugin answered CC 123.
+# Strings: release=0, its default release (96) rings out for seconds.
+echo "== all notes off (CC 123)"
+for n in acida klang klong plethora oneiroi dredrum bl-101 la-50 strings; do
+    set --; [ $n = strings ] && set -- release=0
+    $QEMU "$TOOLS/lv2_render" urn:maquina:$n 48000 4 "$OUT/$n-hold.wav" --hold 2 "$@" >/dev/null || fail=1
+done
+python3 - "$OUT" <<'PY' || fail=1
+import array, sys
+bad = 0
+for n in ("acida", "klang", "klong", "plethora", "oneiroi", "dredrum", "bl-101", "la-50", "strings"):
+    a = array.array("f"); a.frombytes(open(f"{sys.argv[1]}/{n}-hold.wav", "rb").read()[44:])
+    held = max(abs(x) for x in a[int(1.5 * 48000) * 2:int(2 * 48000) * 2])
+    tail = max(abs(x) for x in a[int(3.5 * 48000) * 2:])
+    ok = held > 0.01 and tail < 0.01
+    bad += not ok
+    print(f"  {n}: held {held:.3f}, 1.5 s after CC 123 {tail:.5f}  {'ok' if ok else 'FAIL'}")
+sys.exit(1 if bad else 0)
+PY
+
 [ $fail -eq 0 ] && echo "test_plugins: PASSED" || { echo "test_plugins: FAILED"; exit 1; }

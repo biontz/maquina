@@ -11,6 +11,8 @@
  *                    "twin:symbol=value" settings, interleaved block by block,
  *                    then check the first instance against a solo run
  *   --bench          report the CPU time per second of audio
+ *   --hold SEC       no note-offs: the notes stay held until All Notes Off
+ *                    (CC 123) at SEC seconds; no notes from SEC on
  *
  * Notes: a fixed pattern (velocity varies), note 60, plus note 46 for every
  * other hit (with Trigger Note = Any both play the voice at its set pitch).
@@ -155,11 +157,11 @@ static Instance* make_instance(double rate, uint32_t block)
 }
 
 /* note pattern in host frames */
-typedef struct { uint64_t frame; uint8_t note, vel; } Note; /* vel 0: note-off */
+typedef struct { uint64_t frame; uint8_t note, vel, cc; } Note; /* vel 0: note-off; cc: CC 123 */
 static Note notes[128];
 static int nnotes;
 
-static void make_pattern(double rate, double seconds, int aligned)
+static void make_pattern(double rate, double seconds, int aligned, double hold)
 {
     static const uint8_t vels[] = { 127, 64, 100, 127, 30, 90, 110, 50 };
     double t = 0.0;
@@ -168,13 +170,20 @@ static void make_pattern(double rate, double seconds, int aligned)
         uint64_t f = (uint64_t)(t * rate) + (uint64_t)(0.05 * rate);
         if (aligned) /* engine block start = H + MAQUINA_EVENT_DELAY */
             f = ((f + MAQUINA_EVENT_DELAY + 63) / 64) * 64 - MAQUINA_EVENT_DELAY;
+        if (hold >= 0.0 && f >= (uint64_t)(hold * rate)) break;
         notes[nnotes].frame = f;
         notes[nnotes].note = (i % 2) ? 46 : 60;
         notes[nnotes].vel = vels[i % 8];
+        notes[nnotes].cc = 0;
         nnotes++;
+        if (hold >= 0.0) continue;
         notes[nnotes] = notes[nnotes - 1];
         notes[nnotes].frame = f + (uint64_t)(0.15 * rate);
         notes[nnotes].vel = 0;
+        nnotes++;
+    }
+    if (hold >= 0.0) {
+        notes[nnotes] = (Note){ (uint64_t)(hold * rate), 123, 0, 1 };
         nnotes++;
     }
 }
@@ -193,7 +202,7 @@ static void fill_events(Instance* in, uint64_t start, uint32_t frames)
         e.ev.time.frames = (int64_t)(notes[i].frame - start);
         e.ev.body.type = urid_midi;
         e.ev.body.size = 3;
-        e.msg[0] = notes[i].vel ? 0x90 : 0x80; e.msg[1] = notes[i].note; e.msg[2] = notes[i].vel;
+        e.msg[0] = notes[i].cc ? 0xB0 : notes[i].vel ? 0x90 : 0x80; e.msg[1] = notes[i].note; e.msg[2] = notes[i].vel;
         LV2_Atom_Event* dst = lv2_atom_sequence_end(&seq->body, seq->atom.size);
         memcpy(dst, &e, sizeof(LV2_Atom_Event) + 3);
         seq->atom.size += lv2_atom_pad_size(sizeof(LV2_Atom_Event) + 3);
@@ -245,7 +254,7 @@ static void write_wav(const char* path, const float* lr, size_t frames, uint32_t
 int main(int argc, char** argv)
 {
     if (argc < 5) {
-        fprintf(stderr, "usage: %s URI RATE SECONDS OUT.wav [--block N] [--aligned] [--twin] [--bench] [sym=val..]\n", argv[0]);
+        fprintf(stderr, "usage: %s URI RATE SECONDS OUT.wav [--block N] [--aligned] [--twin] [--bench] [--hold SEC] [sym=val..]\n", argv[0]);
         return 2;
     }
     const char* uri = argv[1];
@@ -254,11 +263,13 @@ int main(int argc, char** argv)
     const char* outpath = argv[4];
     uint32_t block = 256;
     int aligned = 0, twin = 0, bench = 0;
+    double hold = -1.0;
     for (int a = 5; a < argc; a++) {
         if (!strcmp(argv[a], "--block") && a + 1 < argc) block = (uint32_t)atoi(argv[++a]);
         else if (!strcmp(argv[a], "--aligned")) aligned = 1;
         else if (!strcmp(argv[a], "--twin")) twin = 1;
         else if (!strcmp(argv[a], "--bench")) bench = 1;
+        else if (!strcmp(argv[a], "--hold") && a + 1 < argc) hold = atof(argv[++a]);
     }
 
     urid_midi = map_uri(NULL, LV2_MIDI__MidiEvent);
@@ -282,7 +293,7 @@ int main(int argc, char** argv)
     nports = lilv_plugin_get_num_ports(plugin);
 
     g_rate = rate;
-    make_pattern(rate, seconds, aligned);
+    make_pattern(rate, seconds, aligned, hold);
     const size_t total = (size_t)(seconds * rate);
     float* lr = calloc(total * 2, sizeof(float));
 
