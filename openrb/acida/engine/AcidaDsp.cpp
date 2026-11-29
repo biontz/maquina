@@ -349,6 +349,15 @@ void Tb303::keyOn(uint8_t note, uint8_t velocity, uint8_t accentVelocity)
     if (!keySemis(note, semis)) return;
     const bool accent = velocity >= accentVelocity;
     const bool legato = heldLen > 0;
+    // Maquina: a key pressed again while held moves to the top instead of being
+    // stacked twice (hosts send on, on, off for overlapping same-pitch notes; the
+    // copy kept the note sounding after its last note-off). Still legato: a tie.
+    for (int i = 0; i < heldLen; ++i) {
+        if (held[i].note != note) continue;
+        std::memmove(held + i, held + i + 1, sizeof(Held) * size_t(heldLen - i - 1));
+        --heldLen;
+        break;
+    }
     if (heldLen == kHeld) {
         std::memmove(held, held + 1, sizeof(Held) * (kHeld - 1));
         --heldLen;

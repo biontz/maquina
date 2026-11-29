@@ -315,6 +315,32 @@ void hostTests()
               buf);
     }
 
+    // A key pressed again while held (a host's overlapping same-pitch notes,
+    // e.g. a 303 tie: Machinista sends on, on, off) is one held key: the single
+    // note-off ends it. Before, the stack kept a copy and the note hung.
+    {
+        maquina::AcidaHost h(da, 1);
+        h.setSampleRate(48000.0);
+        std::vector<float> l(48000), r(48000);
+        h.noteOn(0, 60, 80);
+        h.noteOn(100, 60, 80);
+        h.noteOff(200, 60);
+        h.process(l.data(), r.data(), 48000);
+        double tail = 0.0;
+        for (size_t i = 24000; i < l.size(); ++i) tail = std::fmax(tail, std::fabs(double(l[i])));
+        check(tail < 1e-4, "acida: on, on, off of one note is silent after 0.5 s (peak " + std::to_string(tail) + ")");
+    }
+    {
+        Tb303 tb;
+        tb.keyOn(60, 80);
+        tb.keyOn(63, 80);
+        tb.keyOn(60, 80);  // moves to the top, no copy
+        check(tb.heldCount() == 2, "acida: a key pressed again while held is kept once");
+        tb.keyOff(60);
+        tb.keyOff(63);
+        check(tb.heldCount() == 0, "acida: every key released");
+    }
+
     // Tune set before the first note applies to it: +63 = an octave up
     {
         maquina::AcidaHost h(da, 1);
