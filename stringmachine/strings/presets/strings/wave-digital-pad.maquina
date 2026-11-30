@@ -21,4 +21,5 @@ filter_env = 20
 attack = 95
 release = 100
 fx_amount = 60
+fx_route = Wave
 reverb = 55

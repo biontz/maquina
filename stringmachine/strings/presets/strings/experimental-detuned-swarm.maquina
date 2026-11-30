@@ -18,4 +18,5 @@ vib_depth = 60
 vib_delay = 0
 fx_mode = Chorus
 fx_amount = 100
+fx_route = Both
 reverb = 50

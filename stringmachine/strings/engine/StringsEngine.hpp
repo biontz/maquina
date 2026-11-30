@@ -14,7 +14,8 @@
 //   Mixer: each layer's level and on / off before the blend.
 //   A layer at zero level (or off) for a whole block is not computed.
 //   Effects: ENSEMBLE (string-machine's Solina chorus, digital delays), PHASER, CHORUS or
-//   FORMANT, then a reverb (Rings').
+//   FORMANT on the layer(s) ROUTE names (strings, wave, both or none), then a reverb (Rings') on
+//   the sum. FX off: neither the slot nor the reverb is computed.
 //
 // Runs at a fixed rate (kRate: Plaits' tuning) in blocks of up to kMaxBlock frames;
 // StringsHost resamples to the host. Header free of Plaits / string-machine names.
@@ -63,6 +64,8 @@ struct Params {
     float stringsLevel = 1, waveLevel = 1; // linear
     // effects
     int fxMode = 0;           // 0 ensemble, 1 phaser, 2 chorus, 3 formant
+    int fxRoute = 0;          // the slot works on: 0 strings, 1 wave, 2 both (the sum), 3 none
+    bool fxOn = true;         // off: no slot, no reverb
     float fxAmount = 0.7f, fxSlowHz = 0.6f, fxFastHz = 6, reverb = 0.4f;
 };
 

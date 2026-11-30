@@ -399,6 +399,14 @@ void makeStrings(Layout& L)
         L.ctls.push_back(c);
         return &L.ctls.back();
     };
+    // an on / off switch drawn as an LED and its label (row ry; label left of the LED when labelX < 0)
+    auto onOff = [&](const char* sym, const char* label, float ry, float ledX, float labelX, Box hit, Rgb rgb) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        Ctl c { uint32_t(p), CtlType::Toggle, label, hit.x, hit.y, hit.w, hit.h };
+        c.ay = Y(ry); c.ledX = ledX; c.labelX = labelX; c.ledRgb = rgb; c.look = Ctl::LedLabel;
+        L.ctls.push_back(c);
+    };
     auto graph = [&](GraphKind k, Box b, const char* a, const char* bb, const char* cc) {
         Graph g { k, b.x, b.y, b.w, b.h };
         g.p[0] = findParam(a); g.p[1] = findParam(bb); g.p[2] = findParam(cc);
@@ -452,20 +460,13 @@ void makeStrings(Layout& L)
     // layers on / off (off: not computed), the levels act before the blend
     title(lx0, lx1, 277, "Blend", false, {});
     {
-        auto onOff = [&](const char* sym, const char* label, float ledX, float labelX, Box hit, Rgb rgb) {
-            const int p = findParam(sym);
-            if (p < 0) return;
-            Ctl c { uint32_t(p), CtlType::Toggle, label, hit.x, hit.y, hit.w, hit.h };
-            c.ay = Y(318); c.ledX = ledX; c.labelX = labelX; c.ledRgb = rgb; c.look = Ctl::LedLabel;
-            L.ctls.push_back(c);
-        };
-        onOff("strings_on", "Strings", 52, 62, { 44, Y(306), 80, 24 }, kStrAmber);
-        onOff("wave_on", "Wave", 446, -1, { 392, Y(306), 58, 24 }, kStrCyan);
+        onOff("strings_on", "Strings", 318, 52, 62, { 44, Y(306), 80, 24 }, kStrAmber);
+        onOff("wave_on", "Wave", 318, 446, -1, { 392, Y(306), 58, 24 }, kStrCyan);
         knob("strings_level", "Level", 146, 318, 28, kStrAmber);
         knob("wave_level", "Level", 366, 318, 28, kStrCyan);
         if (const int p = findParam("blend"); p >= 0) {
-            Ctl c { uint32_t(p), CtlType::Knob, nullptr, 168, Y(304), 176, 28 };
-            c.ax = 176; c.ay = Y(318); c.bw = 160; c.look = Ctl::HFader;
+            Ctl c { uint32_t(p), CtlType::Knob, nullptr, 168, Y(304), 164, 28 };
+            c.ax = 176; c.ay = Y(318); c.bw = 148; c.look = Ctl::HFader; // the cap at 100 clears the LEVEL knob
             L.ctls.push_back(c);
         }
     }
@@ -491,7 +492,12 @@ void makeStrings(Layout& L)
     };
     for (int k = 0; k < 5; ++k) knob(kAmp[k].sym, kAmp[k].label, 84 + 81 * k, 560, 46, kStrGreen);
 
+    // ROUTE: the layer(s) the effect slot works on (the reverb takes the sum); the LED switches the
+    // effects on / off (off: neither the slot nor the reverb is computed)
     title(rx0, rx1, 479, "Ensemble / FX", false, {});
+    static const char* const kRoute[] = { "Strings", "Wave", "Both", "None" };
+    seg("fx_route", { rx0, Y(499), 236, 28 }, 0, kRoute);
+    onOff("fx_on", "FX On", 513, 1046, -1, { 960, Y(501), 96, 24 }, kStrGreen);
     seg("fx_mode", { rx0, Y(547), 178, 61 }, 2, nullptr);
     static const struct { const char* sym; const char* label; } kFx[5] = {
         { "fx_amount", "Amount" }, { "fx_slow", "Slow" }, { "fx_fast", "Fast" }, { "reverb", "Reverb" },

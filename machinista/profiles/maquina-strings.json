@@ -549,6 +549,47 @@
     },
     {
       "index": 46,
+      "symbol": "fx_route",
+      "name": "FX ROUTE",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "STRINGS"
+        ],
+        [
+          1,
+          "WAVE"
+        ],
+        [
+          2,
+          "BOTH"
+        ],
+        [
+          3,
+          "NONE"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 47,
+      "symbol": "fx_on",
+      "name": "FX",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 48,
       "symbol": "gain",
       "name": "GAIN",
       "default": 0,
@@ -633,8 +674,8 @@
         "wave_on",
         "wave_level",
         "blend",
-        "keys",
-        "layer_detune",
+        "fx_route",
+        "fx_on",
         "gain"
       ]
     }
@@ -642,6 +683,7 @@
   "quirks": [
     "String machine (REGISTER: Cello .. Organ) layered with a wavetable voice (BANK, POS X, MORPH Y).",
     "BLEND fades strings -> wave; SHIFT / TIME move it over each note; KEYS splits the keyboard.",
-    "8 voices; FILTER (LP/BP/HP/COMB) shapes the wave layer; ENSEMBLE / PHASER / CHORUS / FORMANT + reverb."
+    "8 voices; FILTER (LP/BP/HP/COMB) shapes the wave layer; ENSEMBLE / PHASER / CHORUS / FORMANT on",
+    "the layer(s) FX ROUTE names, then reverb; FX off skips both."
   ]
 }

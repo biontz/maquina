@@ -1052,6 +1052,8 @@ static const char* const k_strings_labels_16[] = { "LP", "BP", "HP", "Comb" };
 static const char* const k_strings_labels_28[] = { "Ensemble", "Phaser", "Chorus", "Formant" };
 static const char* const k_strings_labels_37[] = { "Off", "On" };
 static const char* const k_strings_labels_39[] = { "Off", "On" };
+static const char* const k_strings_labels_41[] = { "Strings", "Wave", "Both", "None" };
+static const char* const k_strings_labels_42[] = { "Off", "On" };
 static const VoiceParam k_strings_params[] = {
     { "register", "Register", 0, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 42 },
     { "shape", "Shape", 0, 0, ParamKind::Enum, 0, 0, 2, k_strings_labels_1, 3, nullptr, 2 },
@@ -1094,6 +1096,8 @@ static const VoiceParam k_strings_params[] = {
     { "strings_level", "Str Level", 9, 0, ParamKind::Int, -24, 0, 30, nullptr, 0, nullptr, 0 },
     { "wave_on", "Wave", 9, 0, ParamKind::Toggle, 0, 0, 1, k_strings_labels_39, 2, nullptr, 1 },
     { "wave_level", "Wav Level", 9, 0, ParamKind::Int, -24, 0, 30, nullptr, 0, nullptr, 0 },
+    { "fx_route", "FX Route", 7, 0, ParamKind::Enum, 0, 0, 3, k_strings_labels_41, 4, nullptr, 0 },
+    { "fx_on", "FX", 7, 0, ParamKind::Toggle, 0, 0, 1, k_strings_labels_42, 2, nullptr, 1 },
 };
 
 static const VoiceDef k_voices[] = {

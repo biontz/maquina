@@ -21,4 +21,5 @@ attack = 110
 release = 115
 fx_mode = Phaser
 fx_amount = 40
+fx_route = Wave
 reverb = 80

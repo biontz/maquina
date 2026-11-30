@@ -23,4 +23,5 @@ sustain = 90
 release = 70
 fx_mode = Chorus
 fx_amount = 50
+fx_route = Wave
 reverb = 25

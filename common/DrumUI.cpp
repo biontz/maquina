@@ -1510,13 +1510,20 @@ protected:
         if (!std::strcmp(sym, "filter_reso")) return "Feedback";
         return c.label;
     }
-    // Maquina Strings: a layer's knobs glow only while it is on (strings amber, wave + filter cyan)
-    bool layerLit(Rgb ring) const
+    // Maquina Strings: a layer's knobs glow only while it is on (strings amber, wave + filter cyan),
+    // the effects' (not GAIN) only while FX is on
+    bool layerLit(const Ctl& c) const
     {
         if (!maquina::isStrings(voiceDef().voice)) return true;
-        static const int strOn = findParam("strings_on"), waveOn = findParam("wave_on");
+        static const int strOn = findParam("strings_on"), waveOn = findParam("wave_on"), fxOn = findParam("fx_on");
+        const Rgb ring = c.ledRgb;
         if (ring.r == 0xf0 && ring.g == 0xa0 && strOn >= 0) return intOf(strOn) != 0;
         if (ring.r == 0x3f && ring.g == 0xc1 && waveOn >= 0) return intOf(waveOn) != 0;
+        if (fxOn >= 0) {
+            const char* sym = paramAt(voiceDef(), c.param).symbol;
+            for (const char* fx : { "fx_amount", "fx_slow", "fx_fast", "reverb" })
+                if (!std::strcmp(sym, fx)) return intOf(fxOn) != 0;
+        }
         return true;
     }
     // an 8 px LED (REGISTER's stations, section titles, the blend fader's ends)
@@ -1564,7 +1571,7 @@ protected:
         case Ctl::Plain: { // a knob
             const bool small = c.size < 45 && !c.bigLabel, left = c.labelX > 0;
             drawKnobStyled(*this, T.knob, c.ax, c.ay, c.size, valueFraction(c.param), hot,
-                           c.led && layerLit(c.ledRgb) ? &c.ledRgb : nullptr);
+                           c.led && layerLit(c) ? &c.ledRgb : nullptr);
             label(stringsLabel(c), left ? c.labelX : c.ax, c.labelY, small, left);
             if (c.valueY > 0) value(buf, left ? c.labelX : c.ax, c.valueY, left);
             break;

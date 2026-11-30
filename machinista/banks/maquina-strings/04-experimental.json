@@ -47,6 +47,8 @@
     "strings_level": 0,
     "wave_on": 1,
     "wave_level": 0,
+    "fx_route": 1,
+    "fx_on": 1,
     "gain": 0
    }
   },
@@ -94,6 +96,8 @@
     "strings_level": 0,
     "wave_on": 1,
     "wave_level": 0,
+    "fx_route": 2,
+    "fx_on": 1,
     "gain": 0
    }
   },
@@ -141,6 +145,8 @@
     "strings_level": 0,
     "wave_on": 1,
     "wave_level": 0,
+    "fx_route": 2,
+    "fx_on": 1,
     "gain": 0
    }
   },
@@ -188,6 +194,8 @@
     "strings_level": 0,
     "wave_on": 1,
     "wave_level": 0,
+    "fx_route": 2,
+    "fx_on": 1,
     "gain": 0
    }
   },
@@ -235,6 +243,8 @@
     "strings_level": 0,
     "wave_on": 1,
     "wave_level": 0,
+    "fx_route": 1,
+    "fx_on": 1,
     "gain": 0
    }
   },
@@ -282,6 +292,8 @@
     "strings_level": 0,
     "wave_on": 1,
     "wave_level": 0,
+    "fx_route": 2,
+    "fx_on": 1,
     "gain": 0
    }
   }

@@ -770,6 +770,11 @@ def strings_params():
     p("strings_level", "Str Level", 9, "Int", 0, 30, -24)   # dB
     p("wave_on", "Wave", 9, "Toggle", 1, 1, labels=["Off", "On"])
     p("wave_level", "Wav Level", 9, "Int", 0, 30, -24)      # dB
+    # FX: the layer(s) the effect slot (ensemble / phaser / chorus / formant) works on (the reverb
+    # takes the whole sum), and the effects on / off (off: the slot and the reverb are not computed;
+    # a performance switch: not in presets, not randomized)
+    p("fx_route", "FX Route", 7, "Enum", 0, 3, labels=["Strings", "Wave", "Both", "None"])
+    p("fx_on", "FX", 7, "Toggle", 1, 1, labels=["Off", "On"])
     for q in params:
         q.update(par="0", fwmin=0, modtargets=None)
         if len(q["short"]) > MAX_SHORT_NAME:

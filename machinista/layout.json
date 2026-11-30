@@ -1433,7 +1433,9 @@
         "controls": [
           "fx_mode",
           "fx_amount",
-          "reverb"
+          "reverb",
+          "fx_route",
+          "fx_on"
         ]
       },
       {

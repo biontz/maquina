@@ -18,6 +18,7 @@ filter_cutoff = 95
 filter_reso = 40
 fx_mode = Chorus
 fx_amount = 40
+fx_route = Both
 reverb = 45
 attack = 75
 release = 95

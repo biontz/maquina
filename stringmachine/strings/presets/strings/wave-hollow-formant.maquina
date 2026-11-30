@@ -22,6 +22,7 @@ attack = 70
 release = 90
 fx_mode = Formant
 fx_amount = 45
+fx_route = Wave
 fx_slow = 20
 fx_fast = 20
 reverb = 40

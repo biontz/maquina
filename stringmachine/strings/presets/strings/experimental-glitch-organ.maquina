@@ -14,6 +14,7 @@ filter_mode = LP
 filter_reso = 75
 fx_mode = Chorus
 fx_amount = 80
+fx_route = Both
 fx_fast = 60
 reverb = 30
 filter_cutoff = 100

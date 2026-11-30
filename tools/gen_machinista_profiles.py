@@ -117,7 +117,8 @@ QUIRKS = {
     "strings": [
         "String machine (REGISTER: Cello .. Organ) layered with a wavetable voice (BANK, POS X, MORPH Y).",
         "BLEND fades strings -> wave; SHIFT / TIME move it over each note; KEYS splits the keyboard.",
-        "8 voices; FILTER (LP/BP/HP/COMB) shapes the wave layer; ENSEMBLE / PHASER / CHORUS / FORMANT + reverb.",
+        "8 voices; FILTER (LP/BP/HP/COMB) shapes the wave layer; ENSEMBLE / PHASER / CHORUS / FORMANT on",
+        "the layer(s) FX ROUTE names, then reverb; FX off skips both.",
     ],
     "bl101": [
         "8-voice analog-modelling synth from the S1Vave firmware: VCO (pulse, saw, sub, noise), 4-pole VCF, ADSR.",

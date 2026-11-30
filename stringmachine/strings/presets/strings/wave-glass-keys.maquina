@@ -24,4 +24,5 @@ release = 70
 velocity = 50
 fx_mode = Chorus
 fx_amount = 40
+fx_route = Wave
 reverb = 30

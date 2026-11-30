@@ -19,4 +19,5 @@ filter_reso = 80
 filter_env = -60
 fx_mode = Phaser
 fx_amount = 80
+fx_route = Wave
 reverb = 40

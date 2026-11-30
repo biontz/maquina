@@ -463,7 +463,8 @@ struct Engine::Impl {
         if (gB < 1e-4f) gB = 0.f;
     }
 
-    void renderVoice(Voice& v, float* outL, float* outR, int n)
+    // a voice into the layers' buses: strings (aL, aR), wave (bL, bR)
+    void renderVoice(Voice& v, float* aL, float* aR, float* bL, float* bR, int n)
     {
         float env[kMaxBlock], a[kMaxBlock], bl[kMaxBlock], br[kMaxBlock], tmp[kMaxBlock];
         v.env.process(env, uint32_t(n));
@@ -549,8 +550,8 @@ struct Engine::Impl {
             for (int i = 0; i < n; ++i) {
                 const float y = v.tone.Process<stmlib::FILTER_MODE_LOW_PASS>(a[i]);
                 const float s = y * env[i] * velGain * (gA0 + step * float(i + 1)) * 0.5f;
-                outL[i] += s;
-                outR[i] += s;
+                aL[i] += s;
+                aR[i] += s;
             }
         }
 
@@ -609,8 +610,8 @@ struct Engine::Impl {
             const float step = (gB - gB0) / float(n);
             for (int i = 0; i < n; ++i) {
                 const float g = env[i] * velGain * (gB0 + step * float(i + 1));
-                outL[i] += g * bl[i];
-                outR[i] += g * br[i];
+                bL[i] += g * bl[i];
+                bR[i] += g * br[i];
             }
         }
 
@@ -620,44 +621,59 @@ struct Engine::Impl {
         }
     }
 
+    // the effect slot on one stereo bus
+    void effectSlot(float* l, float* r, int n)
+    {
+        const float amt = clamp01(p.fxAmount);
+        if (amt <= 0.f) return;
+        switch (p.fxMode) {
+        case 0: {
+            ensemble.getLfo().set_rate1(p.fxFastHz);
+            ensemble.getLfo().set_rate2(p.fxSlowHz);
+            float wl[kMaxBlock], wr[kMaxBlock];
+            const float* in[2] = { l, r };
+            float* out[2] = { wl, wr };
+            ensemble.process(in, out, unsigned(n));
+            for (int i = 0; i < n; ++i) {
+                l[i] += amt * (wl[i] - l[i]);
+                r[i] += amt * (wr[i] - r[i]);
+            }
+            break;
+        }
+        case 1: phaser.process(l, r, n, p.fxSlowHz, p.fxFastHz, amt); break;
+        case 2: chorus.process(l, r, n, p.fxSlowHz, p.fxFastHz, amt); break;
+        default: formant.process(l, r, n, p.fxSlowHz, p.fxFastHz, amt); break;
+        }
+    }
+
     void render(float* outL, float* outR, int n)
     {
         if (pPending) {
+            if (pNext.fxOn && !p.fxOn) { // back on: no stale tail from before it went off
+                reverb.Clear();
+            }
             p = pNext;
             pPending = false;
             applyEnvSettings();
         }
+        // the layers on their own buses (strings: out; wave: wl / wr), so the effect slot can take
+        // either or both
+        float wl[kMaxBlock], wr[kMaxBlock];
         std::fill(outL, outL + n, 0.f);
         std::fill(outR, outR + n, 0.f);
+        std::fill(wl, wl + n, 0.f);
+        std::fill(wr, wr + n, 0.f);
         for (Voice& v : voices)
-            if (v.active) renderVoice(v, outL, outR, n);
-        for (int i = 0; i < n; ++i) { // 8 voices' headroom (a full chord peaks near -3 dBFS)
-            outL[i] *= 0.55f;
-            outR[i] *= 0.55f;
+            if (v.active) renderVoice(v, outL, outR, wl, wr, n);
+        const int route = p.fxOn ? p.fxRoute : 3;
+        if (route == 0) effectSlot(outL, outR, n);
+        else if (route == 1) effectSlot(wl, wr, n);
+        for (int i = 0; i < n; ++i) { // the sum; 8 voices' headroom (a full chord peaks near -3 dBFS)
+            outL[i] = 0.55f * (outL[i] + wl[i]);
+            outR[i] = 0.55f * (outR[i] + wr[i]);
         }
-        // the effect slot
-        const float amt = clamp01(p.fxAmount);
-        if (amt > 0.f) {
-            switch (p.fxMode) {
-            case 0: {
-                ensemble.getLfo().set_rate1(p.fxFastHz);
-                ensemble.getLfo().set_rate2(p.fxSlowHz);
-                float wl[kMaxBlock], wr[kMaxBlock];
-                const float* in[2] = { outL, outR };
-                float* out[2] = { wl, wr };
-                ensemble.process(in, out, unsigned(n));
-                for (int i = 0; i < n; ++i) {
-                    outL[i] += amt * (wl[i] - outL[i]);
-                    outR[i] += amt * (wr[i] - outR[i]);
-                }
-                break;
-            }
-            case 1: phaser.process(outL, outR, n, p.fxSlowHz, p.fxFastHz, amt); break;
-            case 2: chorus.process(outL, outR, n, p.fxSlowHz, p.fxFastHz, amt); break;
-            default: formant.process(outL, outR, n, p.fxSlowHz, p.fxFastHz, amt); break;
-            }
-        }
-        if (p.reverb > 0.f) {
+        if (route == 2) effectSlot(outL, outR, n);
+        if (p.fxOn && p.reverb > 0.f) {
             reverb.set_amount(0.55f * clamp01(p.reverb));
             reverb.set_time(0.5f + 0.4f * clamp01(p.reverb));
             reverb.Process(outL, outR, size_t(n));

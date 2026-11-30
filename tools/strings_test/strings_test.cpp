@@ -8,6 +8,7 @@
 //   voices      at most 8; a released note ends
 //   vibrato     steady before VIB DELAY, moving after it
 //   fx          every effect mode and the reverb: finite, not silent
+//   fx route    the effect slot changes only the layer(s) ROUTE names; FX off = no slot, no reverb
 //   fuzz        random parameters and notes: finite, bounded
 //   host        StringsHost at 44.1 / 48 / 96 kHz: sound, no underruns, the latency it reports
 //
@@ -237,6 +238,44 @@ void mixerChecks()
     }
 }
 
+// FX ROUTE: the slot changes a layer only when routed to it; FX off leaves the dry sound (no reverb)
+void routeChecks()
+{
+    static const char* const kRoutes[] = { "strings", "wave", "both", "none" };
+    auto take = [](int layer, int route, bool on, float reverb) {
+        Engine e(1);
+        Params p = dry();
+        p.blend = layer ? 1.f : 0.f;
+        p.fxMode = 2; // chorus: a plain sum of delays, clearly different from dry
+        p.fxAmount = 1.f;
+        p.fxRoute = route;
+        p.fxOn = on;
+        p.reverb = reverb;
+        e.setParams(p);
+        e.noteOn(60, 100);
+        return render(e, 0.4);
+    };
+    auto diff = [](const std::vector<float>& a, const std::vector<float>& b) {
+        double d = 0;
+        for (size_t i = 0; i < a.size(); ++i) d = std::max(d, double(std::fabs(a[i] - b[i])));
+        return d;
+    };
+    for (int layer = 0; layer < 2; ++layer) {
+        const std::vector<float> none = take(layer, 3, true, 0.f);
+        for (int route = 0; route < 3; ++route) {
+            const bool hit = route == 2 || route == layer;
+            const double d = diff(take(layer, route, true, 0.f), none);
+            char name[64];
+            std::snprintf(name, sizeof name, "fx route %s: %s layer %s", kRoutes[route], layer ? "wave" : "strings",
+                          hit ? "processed" : "dry");
+            check(hit ? d > 1e-3 : d == 0.0, name, "max difference %g", d);
+        }
+        const double d = diff(take(layer, 0, false, 0.6f), take(layer, 3, true, 0.f));
+        check(d == 0.0, layer ? "fx off: wave layer dry, no reverb" : "fx off: strings layer dry, no reverb",
+              "max difference %g", d);
+    }
+}
+
 void voiceChecks()
 {
     Engine e(1);
@@ -322,6 +361,7 @@ void fuzzCheck()
         Params p;
         p.reg = u(rng);
         p.shape = int(u(rng) * 3) % 3;
+        p.fxRoute = int(u(rng) * 4) % 4;
         p.detuneCt = 25 * u(rng);
         p.tone = u(rng);
         p.vibDepth = u(rng);
@@ -409,6 +449,7 @@ int main()
     pitchChecks();
     layerChecks();
     mixerChecks();
+    routeChecks();
     voiceChecks();
     vibratoCheck();
     fxChecks();

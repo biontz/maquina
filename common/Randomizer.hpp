@@ -57,7 +57,7 @@ static const RandGroup kRandGroups[] = {
     { "sfilt", "FILTER", false, 20, 100,
       { "filter_mode", "filter_cutoff", "filter_reso", "filter_env", "filter_keytrack" }, kStringsVoice },
     { "samp", "AMP", true, 0, 100, { "attack", "decay", "sustain", "release", "velocity" }, kStringsVoice },
-    { "sfx", "FX", true, 0, 100, { "fx_mode", "fx_amount", "fx_slow", "fx_fast", "reverb" }, kStringsVoice },
+    { "sfx", "FX", true, 0, 100, { "fx_mode", "fx_route", "fx_amount", "fx_slow", "fx_fast", "reverb" }, kStringsVoice },
     { "skeys", "KEYS", true, 0, 100, { "keys", "wave_octave" }, kStringsVoice },
     { "slevel", "LEVELS", true, 0, 100, { "strings_level", "wave_level" }, kStringsVoice },
     { "osc", "OSC", false, 0, 100,

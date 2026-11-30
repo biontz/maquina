@@ -14,6 +14,7 @@ wave_bank = B
 wave_y = 80
 fx_mode = Formant
 fx_amount = 60
+fx_route = Both
 fx_slow = 50
 fx_fast = 50
 reverb = 70
