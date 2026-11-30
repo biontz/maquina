@@ -496,8 +496,8 @@ void makeStrings(Layout& L)
     // effects on / off (off: neither the slot nor the reverb is computed)
     title(rx0, rx1, 479, "Ensemble / FX", false, {});
     static const char* const kRoute[] = { "Strings", "Wave", "Both", "None" };
-    seg("fx_route", { rx0, Y(499), 236, 28 }, 0, kRoute);
-    onOff("fx_on", "FX On", 513, 1046, -1, { 960, Y(501), 96, 24 }, kStrGreen);
+    seg("fx_route", { rx0, Y(494), 236, 26 }, 0, kRoute);
+    onOff("fx_on", "FX On", 507, 1046, -1, { 960, Y(495), 96, 24 }, kStrGreen);
     seg("fx_mode", { rx0, Y(547), 178, 61 }, 2, nullptr);
     static const struct { const char* sym; const char* label; } kFx[5] = {
         { "fx_amount", "Amount" }, { "fx_slow", "Slow" }, { "fx_fast", "Fast" }, { "reverb", "Reverb" },
