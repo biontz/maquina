@@ -140,17 +140,6 @@
       "integer": true,
       "toggle": false,
       "log": false
-    },
-    {
-      "index": 15,
-      "symbol": "midi_pc",
-      "name": "MIDI PC",
-      "default": 1,
-      "min": 0,
-      "max": 1,
-      "integer": true,
-      "toggle": true,
-      "log": false
     }
   ],
   "pages": [
@@ -181,6 +170,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "Acid bass line voice: OpenRB-338's 303 (a reimplementation of the ReBirth RB-338 engine).",
     "Velocity >= ACC VEL accents a note; a note played while another is held slides to it.",

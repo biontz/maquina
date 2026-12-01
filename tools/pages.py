@@ -197,6 +197,20 @@ PAGES["la50"] = [
               "patch_hold_mode", "patch_u_key_shift", "patch_l_key_shift"]),
 ]
 
+# Maquina Strings: the strings, the wave layer, filter + blend motion, amp + effects, then vibrato,
+# unison and the rest (provisional until the engine is in)
+PAGES["strings"] = [
+    ("STRINGS", ["@bank", "@patch", "register", "shape", "detune", "tone", "blend", "keys"]),
+    ("WAVE", ["wave_bank", "wave_x", "wave_y", "wave_octave", "wave_lfo_rate", "wave_lfo_depth", "wave_env_pos",
+              "layer_detune"]),
+    ("FILTER / BLEND", ["filter_mode", "filter_cutoff", "filter_reso", "filter_env", "filter_keytrack",
+                        "blend_shift", "blend_time", "blend_velo"]),
+    ("AMP / FX", ["attack", "decay", "sustain", "release", "fx_mode", "fx_amount", "reverb", "gain"]),
+    ("VIBRATO / MORE", ["vibrato", "vib_depth", "vib_delay", "velocity", "fx_slow", "fx_fast", "wave_unison",
+                        "wave_spread"]),
+    ("MIXER", ["strings_on", "strings_level", "wave_on", "wave_level", "blend", "fx_route", "fx_on", "gain"]),
+]
+
 # Machinista profiles that differ from PAGES: only these pages, and the
 # profile (and its preset banks) only holds the parameters on them; the rest
 # keep their defaults. Maquina Plethora on Machinista = channel A only (B and
@@ -214,6 +228,13 @@ OFF_PAGE = {
     "bl101": {f"chop_bits_{s}_{h}" for s in ("sqr", "saw", "sub", "noise") for h in ("lo", "hi")},
     "la50": None,  # filled below: everything not on PAGES["la50"]
 }
+
+# Maquina BL-101 on Machinista: its pages plus one more for the Custom CHOP mask
+# bytes (Machinista wants every profile parameter on a page; crude by encoder,
+# but reachable from the Maschine and the Push)
+MACHINISTA_PAGES["bl101"] = PAGES["bl101"] + [
+    ("CHOP", [f"chop_bits_{s}_{h}" for s in ("sqr", "saw", "sub", "noise") for h in ("lo", "hi")]),
+]
 
 # parameters taking the "@bank"/"@patch" slots on CLAP pages (hosts browse presets themselves)
 CLAP_FILL = {
@@ -234,6 +255,7 @@ CLAP_FILL = {
     "bl101": ["modulator_sync", "modulator_fast"],
     "bl101_fx": ["rev_level", "rev_type"],
     "la50": ["u_p1_tvf_cutoff", "l_p1_tvf_cutoff"],
+    "strings": ["vibrato", "vib_delay"],
 }
 
 

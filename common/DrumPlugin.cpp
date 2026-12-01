@@ -31,6 +31,8 @@
 #include "Bl101Host.hpp"
 #elif MAQUINA_LA50
 #include "La50Host.hpp"
+#elif MAQUINA_STRINGS
+#include "StringsHost.hpp"
 #else
 #include "EngineHost.hpp"
 #endif
@@ -62,6 +64,8 @@ using Engine = maquina::AcidaHost; // Maquina Acida / Acida FX: OpenRB-338's 303
 using Engine = maquina::Bl101Host; // Maquina BL-101 / BL-101 FX: S1Vave's synth and effects
 #elif MAQUINA_LA50
 using Engine = maquina::La50Host; // Maquina LA-50: LA synthesis playing D-50 patches
+#elif MAQUINA_STRINGS
+using Engine = maquina::StringsHost; // Maquina Strings: string machine + wavetables
 #else
 using Engine = maquina::EngineHost;  // the LXR-02 firmware engine
 #endif
@@ -138,9 +142,16 @@ static const char* const kLa50PageNames[8] = { "Patch", "Upper Common", "Upper P
                                                "Lower Common", "Lower Partial 1", "Lower Partial 2", "Mix" };
 static const char* const kLa50PageSymbols[8] = { "patch", "upper", "upper_p1", "upper_p2", "lower", "lower_p1",
                                                  "lower_p2", "mix" };
+// Maquina Strings: 8 groups of 4 + MORE + MIXER (tools/gen_params.py STRINGS_PAGE_TITLES; Gain is on FX,
+// page 7)
+static const char* const kStringsPageNames[10] = { "Strings", "Vibrato / Blend", "Wave", "Wave Mod", "Filter",
+                                                   "Motion", "Amp", "FX", "More", "Mixer" };
+static const char* const kStringsPageSymbols[10] = { "strings", "vibrato", "wave", "wave_mod", "filter",
+                                                     "motion", "amp", "fx", "more", "mixer" };
 static bool isDredrum() { return voiceDef().voice == maquina::kDredrumVoice; }
 static bool isPlethora() { return voiceDef().voice == maquina::kPlethoraVoice; }
 static bool isOneiroi() { return maquina::isOneiroi(voiceDef().voice); }
+static bool isStrings() { return maquina::isStrings(voiceDef().voice); }
 static bool isKlang() { return voiceDef().voice == maquina::kKlangVoice; }
 static bool isKlong() { return maquina::isKlong(voiceDef().voice); }
 static bool isAcida() { return maquina::isAcida(voiceDef().voice); }
@@ -223,6 +234,10 @@ protected:
         if (voiceDef().voice == maquina::kAcidaFxVoice)
             return "Distortion, PCF filter, compressor and tempo delay from OpenRB-338, a reimplementation of "
                    "the ReBirth RB-338 engine (unofficial; not affiliated with Reason Studios or Roland).";
+        if (isStrings())
+            return "String machine after jpcima's string-machine layered with Plaits-style wavetables: register "
+                   "morph, blend / split, filter, ensemble and effects (unofficial; not affiliated with their "
+                   "authors or with Mutable Instruments).";
         if (isLa50())
             return "LA-synthesis synth that plays D-50 patches (import .syx banks): two tones of two partials, "
                    "synth waves after Munt's LA32 model, chorus, EQ, reverb (unofficial; not affiliated with Roland).";
@@ -248,6 +263,7 @@ protected:
                : isAcida()    ? "https://github.com/pingw33n/openrb-338"
                : isBl101()    ? "https://github.com/AndrewGG88/S1Vave"
                : isLa50()     ? "https://github.com/ngeiswei/dsynkant"
+               : isStrings()  ? "https://github.com/jpcima/string-machine"
                               : "https://github.com/erica-synths/lxr-desktop-app";
     }
     const char* getLicense() const override { return "GPL-3.0-only"; }
@@ -265,6 +281,11 @@ protected:
             const bool fx = voiceDef().voice == maquina::kAcidaFxVoice;
             group.name = (fx ? kAcidaFxPageNames : kAcidaPageNames)[page & 7];
             group.symbol = (fx ? kAcidaFxPageSymbols : kAcidaPageSymbols)[page & 7];
+            return;
+        }
+        if (isStrings()) {
+            group.name = kStringsPageNames[page % 10];
+            group.symbol = kStringsPageSymbols[page % 10];
             return;
         }
         if (isLa50()) {
@@ -522,16 +543,26 @@ protected:
             if (ev.size != 3)
                 continue;
             const uint8_t status = ev.data[0] & 0xF0;
-            if (status == 0x90 && ev.data[2] != 0)
+            if (status == 0x90 && ev.data[2] != 0) {
                 fEngine.noteOn(ev.frame, ev.data[1], ev.data[2]);
-            else if (status == 0x80 || status == 0x90)
+                uint8_t& held = fHeld[ev.data[1] & 127];
+                if (held < 255) ++held;
+            } else if (status == 0x80 || status == 0x90) {
                 fEngine.noteOff(ev.frame, ev.data[1]);
-#if MAQUINA_BL101 || MAQUINA_LA50
-            // Maquina BL-101 / LA-50: the bender, the mod wheel (vibrato), sustain, all notes off
+                uint8_t& held = fHeld[ev.data[1] & 127];
+                if (held > 0) --held;
+            }
+#if MAQUINA_BL101 || MAQUINA_LA50 || MAQUINA_STRINGS
+            // Maquina BL-101 / LA-50 / Strings: the bender, the mod wheel (vibrato), sustain, all notes off
             else if (status == 0xE0)
                 fEngine.pitchBend(ev.frame, int32_t(ev.data[1] | (ev.data[2] << 7)) - 8192);
             else if (status == 0xB0)
                 fEngine.controlChange(ev.frame, ev.data[1], ev.data[2]);
+#else
+            // All Sound Off (120) / All Notes Off (123), e.g. a host's stop:
+            // release every held note (the engines only know note-off)
+            else if (status == 0xB0 && (ev.data[1] == 120 || ev.data[1] == 123))
+                releaseHeld(ev.frame);
 #endif
         }
 #endif
@@ -546,6 +577,16 @@ protected:
     }
 
 private:
+    // All Notes Off / All Sound Off: a note-off for every note-on still open
+    // (a mono engine such as Acida stacks a note pressed again while held)
+    void releaseHeld(uint32_t frame)
+    {
+        for (uint8_t note = 0; note < 128; ++note) {
+            for (; fHeld[note] > 0; --fHeld[note])
+                fEngine.noteOff(frame, note);
+        }
+    }
+
     // ---- MIDI Bank Select / Program Change (ProgramMap.hpp)
 
     // a preset's sound parameters (the rest stays, as loadProgram()); notify =
@@ -641,6 +682,7 @@ private:
     String fRandLevels { maquina::RandSettings().toString().c_str() };
     String fPresetName { "Init" };
     float fGainDb = 0.f, fGainTarget = 1.f, fGain = 1.f;
+    uint8_t fHeld[128] = {}; // per note: note-ons without a note-off yet
 
     // MIDI Bank Select / Program Change
     std::vector<float> fScratch;                       // applyEntry()'s values

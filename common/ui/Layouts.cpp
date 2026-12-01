@@ -27,6 +27,9 @@ Credit creditOf(uint8_t v)
     if (maquina::isAcida(v)) return { "based on OpenRB-338 \xc2\xb7 unofficial", "OpenRB-338 \xc2\xb7 unofficial" };
     if (maquina::isBl101(v))
         return { "based on S1Vave by Andrew GG \xc2\xb7 unofficial", "after S1Vave \xc2\xb7 unofficial" };
+    if (maquina::isStrings(v))
+        return { "after jpcima string-machine \xc2\xb7 MI Plaits \xc2\xb7 unofficial",
+                 "string-machine, Plaits \xc2\xb7 unofficial" };
     if (maquina::isLa50(v))
         return { "LA synthesis \xc2\xb7 reads D-50 patches \xc2\xb7 dsynkant, Munt \xc2\xb7 unofficial",
                  "LA synthesis \xc2\xb7 dsynkant, Munt \xc2\xb7 unofficial" };
@@ -116,7 +119,7 @@ void makeDrawer(Layout& L, float panelBottom, bool channels = false)
     for (int i = 0; i < maquina::kNumRandGroups; ++i) {
         R.used[i] = false;
         for (uint32_t k = 0; k < voiceDef().numParams && !R.used[i]; ++k)
-            R.used[i] = maquina::randGroupOf(voiceDef().params[k].symbol) == i;
+            R.used[i] = maquina::randGroupOf(voiceDef().params[k].symbol, voiceDef().voice) == i;
         n += R.used[i];
     }
     float x = 16 + 104 + (n > 8 ? 18 : 26); // many groups (LXR: 10): tighter
@@ -223,6 +226,16 @@ void makeAcida(Layout& L)
 // ---------------------------------------------------------------------------
 // Mutable light grey: Klang (DESIGN-GUIDE §3.5; mockups/klang.html)
 
+// the knob rings' LED colours on the Mutable boards (Strings' scheme, used by Klang and Klong
+// too): amber = the sound source, cyan = its modulation / resonator / filter, green = level,
+// envelope, output
+constexpr Rgb kLedAmber { 0xf0, 0xa0, 0x30 }, kLedCyan { 0x3f, 0xc1, 0xc9 }, kLedGreen { 0x3f, 0xd3, 0x4a };
+inline void ledRing(Ctl& c, Rgb rgb)
+{
+    c.led = true;
+    c.ledRgb = rgb;
+}
+
 // a cluster: a row of LEDs / colour dots picking a value, round buttons, an LED
 Ctl& addCluster(Layout& L, const char* sym, const char* label, Box hit, float cy)
 {
@@ -262,25 +275,32 @@ void makeKlang(Layout& L)
     auto colX = [&](int k) { return x0 + k * (colW + gap) + colW / 2; };
     const float ky = gridY + 58, ly = gridY + 116 + 8, vy = ly + 14.5f;
     const float dy0 = vy + 13, dy1 = dy0 + 18, sy = dy1 + 26, sly = sy + 26 + 6.5f, svy = sly + 13.5f;
-    static const struct { const char* sym; const char* label; float size; const char* sub; const char* subLabel; bool win; } kCols[7] = {
-        { "coarse", "Frequency", 96, "fine", "Fine", false },
-        { "harmonics", "Harmonics", 96, "fm_env", "Env \xe2\x80\xba FM", false },
-        { "timbre", "Timbre", 70, "timbre_env", "Env \xe2\x80\xba Timbre", false },
-        { "morph", "Morph", 70, "morph_env", "Env \xe2\x80\xba Morph", false },
-        { "lpg_decay", "Decay", 70, "lpg_mode", "Mode", true },
-        { "lpg_colour", "Colour", 70, nullptr, nullptr, false },
-        { "gain", "Gain", 56, "output", "Output", true },
+    // ring colours: the oscillator amber, the envelope amounts cyan, the low-pass gate and gain green
+    static const struct { const char* sym; const char* label; float size; const char* sub; const char* subLabel; bool win;
+                          Rgb ring, subRing; } kCols[7] = {
+        { "coarse", "Frequency", 96, "fine", "Fine", false, kLedAmber, kLedAmber },
+        { "harmonics", "Harmonics", 96, "fm_env", "Env \xe2\x80\xba FM", false, kLedAmber, kLedCyan },
+        { "timbre", "Timbre", 70, "timbre_env", "Env \xe2\x80\xba Timbre", false, kLedAmber, kLedCyan },
+        { "morph", "Morph", 70, "morph_env", "Env \xe2\x80\xba Morph", false, kLedAmber, kLedCyan },
+        { "lpg_decay", "Decay", 70, "lpg_mode", "Mode", true, kLedGreen, kLedGreen },
+        { "lpg_colour", "Colour", 70, nullptr, nullptr, false, kLedGreen, kLedGreen },
+        { "gain", "Gain", 56, "output", "Output", true, kLedGreen, kLedGreen },
     };
     for (int k = 0; k < 7; ++k) {
         const float x = colX(k);
-        addKnob(L, kCols[k].sym, kCols[k].label, x, ly, ky, vy, kCols[k].size, colW);
+        ledRing(addKnob(L, kCols[k].sym, kCols[k].label, x, ly, ky, vy, kCols[k].size, colW), kCols[k].ring);
         if (!kCols[k].sub) continue;
         L.decos.push_back({ Deco::Dotted, { x, dy0, 0, dy1 - dy0 } });
         if (kCols[k].win) addWindow(L, kCols[k].sub, kCols[k].subLabel, x, sy, 104, 28, sly);
-        else addKnob(L, kCols[k].sub, kCols[k].subLabel, x, sly, sy, svy, 36, colW);
+        else ledRing(addKnob(L, kCols[k].sub, kCols[k].subLabel, x, sly, sy, svy, 36, colW), kCols[k].subRing);
     }
-    // LOW-PASS GATE over Decay and Colour
-    L.decos.push_back({ Deco::RuleText, { colX(4) - colW / 2, gridY + 2.5f, 2 * colW + gap, 0 }, "Low-pass gate" });
+    // LOW-PASS GATE over Decay and Colour, its LED in the gate's green
+    {
+        Deco d { Deco::RuleText, { colX(4) - colW / 2, gridY + 2.5f, 2 * colW + gap, 0 }, "Low-pass gate" };
+        d.led = true;
+        d.rgb = kLedGreen;
+        L.decos.push_back(d);
+    }
     makeDrawer(L, py + ph);
 }
 
@@ -310,16 +330,18 @@ void makeKlong(Layout& L)
     }
     // knobs (positions relative to the area under the top bar)
     const float ox = x0, oy = cy + 17 + 18;
-    addKnob(L, "coarse", "Frequency", ox + 110, oy + 140 + 7.8f, oy + 80, oy + 140 + 24.4f, 96, 140);
+    // ring colours: the pitch amber, the resonator cyan, gain green
+    ledRing(addKnob(L, "coarse", "Frequency", ox + 110, oy + 140 + 7.8f, oy + 80, oy + 140 + 24.4f, 96, 140), kLedAmber);
     {
         Ctl& f = addKnob(L, "fine", "Fine", ox + 182, oy + 126 + 6.5f, oy + 138, oy + 126 + 21.8f, 36, 40);
         f.labelX = ox + 182 + 28;
         f.w = ox + 182 + 28 + 50 - f.x;
+        ledRing(f, kLedAmber);
     }
-    addKnob(L, "structure", "Structure", ox + 370, oy + 140 + 7.8f, oy + 80, oy + 140 + 24.4f, 96, 140);
-    addKnob(L, "brightness", "Brightness", ox + 75, oy + 305 + 7.8f, oy + 258, oy + 305 + 24.4f, 70, 140);
-    addKnob(L, "damping", "Damping", ox + 240, oy + 305 + 7.8f, oy + 258, oy + 305 + 24.4f, 70, 140);
-    addKnob(L, "position", "Position", ox + 405, oy + 305 + 7.8f, oy + 258, oy + 305 + 24.4f, 70, 140);
+    ledRing(addKnob(L, "structure", "Structure", ox + 370, oy + 140 + 7.8f, oy + 80, oy + 140 + 24.4f, 96, 140), kLedCyan);
+    ledRing(addKnob(L, "brightness", "Brightness", ox + 75, oy + 305 + 7.8f, oy + 258, oy + 305 + 24.4f, 70, 140), kLedCyan);
+    ledRing(addKnob(L, "damping", "Damping", ox + 240, oy + 305 + 7.8f, oy + 258, oy + 305 + 24.4f, 70, 140), kLedCyan);
+    ledRing(addKnob(L, "position", "Position", ox + 405, oy + 305 + 7.8f, oy + 258, oy + 305 + 24.4f, 70, 140), kLedCyan);
     L.decos.push_back({ Deco::Dotted, { ox + 496, oy + 10, 0, py + ph - 20 - 10 - (oy + 10) } });
     // right column: OUTPUT (ODD | EVEN), NOTES (Klong FX), GAIN
     const float rc = ox + 520 + 120;
@@ -331,7 +353,158 @@ void makeKlong(Layout& L)
     }
     if (fx) addWindow(L, "note_source", "Notes", rc, oy + 150 + 14, 120, 28, oy + 178 + 8 + 7.8f);
     const float gy = oy + (fx ? 268 : 212);
-    addKnob(L, "gain", "Gain", ox + 640, gy + 40 + 7.8f, gy, gy + 40 + 24.4f, 52, 140);
+    ledRing(addKnob(L, "gain", "Gain", ox + 640, gy + 40 + 7.8f, gy, gy + 40 + 24.4f, 52, 140), kLedGreen);
+    makeDrawer(L, py + ph);
+}
+
+// ---------------------------------------------------------------------------
+// Maquina Strings: the Mutable grey at 1100 px (the approved mockup, Plugin Design "Strings
+// panel"): three rows, the strings on the left (5/12), the wave layer on the right (7/12).
+// Knob rings glow in their layer's colour: amber STRINGS, cyan WAVE + FILTER, the theme's green
+// BLEND, AMP, FX.
+
+constexpr Rgb kStrAmber = kLedAmber, kStrCyan = kLedCyan, kStrGreen = kLedGreen;
+
+void makeStrings(Layout& L)
+{
+    // ph 684 (the mockup's 683 + 1): the window stays an even number of pixels tall at 100 %
+    // (845 px drew garbage over the panel on a 2x XWayland desktop)
+    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset, ph = 684;
+    L.panel = { px, py, pw, ph };
+    auto Y = [&](float ry) { return py + ry; }; // panel rows (mockup y - 62)
+    const float lx0 = 44, lx1 = 450, rx0 = 476, rx1 = 1056; // the two columns
+
+    auto title = [&](float x0, float x1, float ry, const char* t, bool led, Rgb c) {
+        Deco d { Deco::Title, { x0, Y(ry), x1 - x0, 0 }, t };
+        d.led = led;
+        d.rgb = c;
+        L.decos.push_back(d);
+    };
+    // a knob with its layer's LED ring; label and value under it
+    auto knob = [&](const char* sym, const char* label, float cx, float ky, float size, Rgb ring) -> Ctl& {
+        const bool small = size < 45;
+        const float ly = ky + size / 2 + (small ? 11 : 16), vy = ly + 16;
+        Ctl& c = addKnob(L, sym, label, cx, Y(ly), Y(ky), Y(vy), size, small ? 70.f : 80.f);
+        c.led = true;
+        c.ledRgb = ring;
+        c.bigLabel = true;
+        return c;
+    };
+    auto seg = [&](const char* sym, Box b, int cols, const char* const* labels) -> Ctl* {
+        const int p = findParam(sym);
+        if (p < 0) return nullptr;
+        Ctl c { uint32_t(p), CtlType::Select, nullptr, b.x, b.y, b.w, b.h };
+        c.ax = b.x + b.w / 2; c.ay = b.y + b.h / 2; c.size = 1; c.bw = b.w; c.bh = b.h;
+        c.look = Ctl::Seg; c.cols = uint8_t(cols); c.segLabels = labels;
+        L.ctls.push_back(c);
+        return &L.ctls.back();
+    };
+    // an on / off switch drawn as an LED and its label (row ry; label left of the LED when labelX < 0)
+    auto onOff = [&](const char* sym, const char* label, float ry, float ledX, float labelX, Box hit, Rgb rgb) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        Ctl c { uint32_t(p), CtlType::Toggle, label, hit.x, hit.y, hit.w, hit.h };
+        c.ay = Y(ry); c.ledX = ledX; c.labelX = labelX; c.ledRgb = rgb; c.look = Ctl::LedLabel;
+        L.ctls.push_back(c);
+    };
+    auto graph = [&](GraphKind k, Box b, const char* a, const char* bb, const char* cc) {
+        Graph g { k, b.x, b.y, b.w, b.h };
+        g.p[0] = findParam(a); g.p[1] = findParam(bb); g.p[2] = findParam(cc);
+        L.graphs.push_back(g);
+    };
+
+    // title row: the logo, KEYS [LAYER | WAVE LOW | WAVE HIGH]
+    L.decos.push_back({ Deco::Logo, { lx0, Y(39) - 17, 200, 34 } });
+    { Deco d { Deco::Title, { 782, Y(39), 0, 0 }, "Keys" }; L.decos.push_back(d); }
+    static const char* const kKeys[] = { "Layer", "Wave Low", "Wave High" };
+    seg("keys", { 835, Y(24), 220, 30 }, 0, kKeys);
+
+    // ---- row 1: STRINGS | WAVE
+    title(lx0, lx1, 74, "Strings", true, kStrAmber);
+    title(rx0, rx1, 74, "Wave", true, kStrCyan);
+    {
+        Ctl& r = knob("register", "Register", 92, 168, 72, kStrAmber);
+        r.labelY = Y(223); r.valueY = 0; // the station list says where it is
+        r.y = Y(118); r.h = Y(232) - r.y;
+        const int p = findParam("register");
+        if (p >= 0) { // the stations: click = jump there
+            Ctl c { uint32_t(p), CtlType::Select, nullptr, 154, Y(110), 112, 94 };
+            c.ay = Y(119); c.ledX = 162; c.ledRgb = kStrAmber; c.look = Ctl::Stations;
+            L.ctls.push_back(c);
+        }
+    }
+    seg("shape", { 158, Y(208), 117, 26 }, 0, nullptr);
+    knob("detune", "Detune", 329, 110, 46, kStrAmber);
+    knob("tone", "Tone", 409, 110, 46, kStrAmber);
+    knob("vibrato", "Vibrato", 329, 201, 46, kStrAmber);
+    knob("vib_delay", "Vib Delay", 409, 201, 46, kStrAmber);
+
+    graph(GraphKind::WaveTerrain, { rx0, Y(101), 236, 112 }, "wave_bank", "wave_x", "wave_y");
+    if (const int p = findParam("wave_bank"); p >= 0) { // BANK (A) (B) (C) (D)
+        Ctl c { uint32_t(p), CtlType::Select, "Bank", rx0, Y(231) - 14, 170, 28 };
+        c.ay = Y(231); c.labelX = rx0; c.n = 4; c.look = Ctl::RoundSel;
+        for (int k = 0; k < 4; ++k) c.xs[k] = 536 + 30 * k;
+        L.ctls.push_back(c);
+    }
+    static const struct { const char* sym; const char* label; } kWave[2][4] = {
+        { { "wave_x", "Pos X" }, { "wave_y", "Morph Y" }, { "wave_octave", "Octave" }, { "wave_unison", "Unison" } },
+        { { "wave_lfo_rate", "LFO Rate" }, { "wave_lfo_depth", "LFO Depth" }, { "wave_env_pos", "Env \xe2\x80\xba Pos" },
+          { "wave_spread", "Spread" } },
+    };
+    for (int row = 0; row < 2; ++row)
+        for (int k = 0; k < 4; ++k)
+            knob(kWave[row][k].sym, kWave[row][k].label, 771 + 82 * k, row ? 201 : 110, 46, kStrCyan);
+
+    // ---- row 2: BLEND | FILTER
+    // BLEND, the mixer: [● STRINGS] (level) ═══ blend ═══ (level) [WAVE ●]; the LEDs switch the
+    // layers on / off (off: not computed), the levels act before the blend
+    title(lx0, lx1, 277, "Blend", false, {});
+    {
+        onOff("strings_on", "Strings", 318, 52, 62, { 44, Y(306), 80, 24 }, kStrAmber);
+        onOff("wave_on", "Wave", 318, 446, -1, { 392, Y(306), 58, 24 }, kStrCyan);
+        knob("strings_level", "Level", 146, 318, 28, kStrAmber);
+        knob("wave_level", "Level", 366, 318, 28, kStrCyan);
+        if (const int p = findParam("blend"); p >= 0) {
+            Ctl c { uint32_t(p), CtlType::Knob, nullptr, 168, Y(304), 164, 28 };
+            c.ax = 176; c.ay = Y(318); c.bw = 148; c.look = Ctl::HFader; // the cap at 100 clears the LEVEL knob
+            L.ctls.push_back(c);
+        }
+    }
+    graph(GraphKind::BlendCurve, { lx0, Y(383), 112, 62 }, "blend", "blend_shift", "blend_time");
+    knob("blend_shift", "Shift", 201, 400, 34, kStrGreen);
+    knob("blend_time", "Time", 273, 400, 34, kStrGreen);
+    knob("blend_velo", "Velo", 343, 400, 34, kStrGreen);
+    knob("layer_detune", "Detune", 413, 400, 34, kStrGreen);
+
+    title(rx0, rx1, 277, "Filter", true, kStrCyan);
+    seg("filter_mode", { rx0, Y(311), 236, 30 }, 0, nullptr);
+    graph(GraphKind::FilterResp, { rx0, Y(348), 236, 92 }, "filter_mode", "filter_cutoff", "filter_reso");
+    knob("filter_cutoff", "Cutoff", 766, 358, 46, kStrCyan);
+    knob("filter_reso", "Reso", 849, 358, 46, kStrCyan);
+    knob("filter_env", "Env", 931, 358, 46, kStrCyan);
+    knob("filter_keytrack", "Keytrack", 1015, 358, 46, kStrCyan);
+
+    // ---- row 3: AMP | ENSEMBLE / FX
+    title(lx0, lx1, 479, "Amp", false, {});
+    static const struct { const char* sym; const char* label; } kAmp[5] = {
+        { "attack", "Attack" }, { "decay", "Decay" }, { "sustain", "Sustain" }, { "release", "Release" },
+        { "velocity", "Velo" },
+    };
+    for (int k = 0; k < 5; ++k) knob(kAmp[k].sym, kAmp[k].label, 84 + 81 * k, 560, 46, kStrGreen);
+
+    // ROUTE: the layer(s) the effect slot works on (the reverb takes the sum); the LED switches the
+    // effects on / off (off: neither the slot nor the reverb is computed)
+    title(rx0, rx1, 479, "Ensemble / FX", false, {});
+    static const char* const kRoute[] = { "Strings", "Wave", "Both", "None" };
+    seg("fx_route", { rx0, Y(494), 236, 26 }, 0, kRoute);
+    onOff("fx_on", "FX On", 507, 1046, -1, { 960, Y(495), 96, 24 }, kStrGreen);
+    seg("fx_mode", { rx0, Y(547), 178, 61 }, 2, nullptr);
+    static const struct { const char* sym; const char* label; } kFx[5] = {
+        { "fx_amount", "Amount" }, { "fx_slow", "Slow" }, { "fx_fast", "Fast" }, { "reverb", "Reverb" },
+        { "gain", "Gain" },
+    };
+    for (int k = 0; k < 5; ++k) knob(kFx[k].sym, kFx[k].label, 706 + 77.75f * k, 560, 46, kStrGreen);
+
     makeDrawer(L, py + ph);
 }
 
@@ -1438,6 +1611,7 @@ void makeNewLayout(Layout& L)
     case maquina::kBl101Voice:
     case maquina::kBl101FxVoice: makeGraphene(L); break;
     case maquina::kLa50Voice: makeLa50New(L); break;
+    case maquina::kStringsVoice: makeStrings(L); break;
     case maquina::kOneiroiVoice:
     case maquina::kOneiroiFxVoice: makeOneiroi(L); break;
     case maquina::kPlethoraVoice: makePlethora(L); break;

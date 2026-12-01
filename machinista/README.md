@@ -16,18 +16,23 @@ dead:
 | Dredrum | MIX (bank, patch, levels, decays) · OSC 1 · OSC 2 · OSC 3 · SWITCHES (mode, click, track, mutes) · MIX / OUT (gain, levels, mutes, mode) |
 | Plethora | A (bank, patch, algorithm, X/Y, filter) · A ENV (envelope, level, mute, mode, gain) - channel A only |
 | Oneiroi | OSC / MIX (bank, patch, pitch, detune, levels, drone) · LOOPER · FILTER / RESO · ECHO / AMBIENCE · MOD / OSC · ENVELOPE (+ gain) |
+| Oneiroi FX | INPUT / LOOPER · LOOPER · FILTER / RESO · ECHO / AMBIENCE · MOD / MIX |
+| Acida FX | DIST / PCF · PCF / COMP · DELAY |
+| BL-101 FX | CHORUS / DELAY · REVERB / LO-FI |
+| Klong FX | RESONATOR · TUNE / MIX |
 
 The display shows the plugins' short host names uppercased (COARSE, T VOL,
 1 FREQ...); the full list of names, symbols and ranges, and every page knob by
 knob, is in the main README under [Parameters](../README.md#parameters).
 
-## Install (untested on a Pi so far)
+## Install (tested on a Pi 5 with Machinista, 2026-12-01)
 
 1. Build for the Pi: `make aarch64` (in the repository root).
 2. Copy the bundles to the Pi: `bin-aarch64/Maquina*.lv2` -> `~/.lv2/`
    (or the LV2 directory Machinista scans).
 3. Copy `profiles/maquina-*.json` into Machinista's `app/plugin_profiles_data/`.
-4. Restart Machinista; the Maquina instruments appear in the plugin list.
+4. Copy `banks/maquina-*` into Machinista's `presets/plugin-banks/`.
+5. Restart Machinista; the Maquina instruments and effects appear in the plugin list.
 
 ## Notes
 
@@ -35,9 +40,14 @@ knob, is in the main README under [Parameters](../README.md#parameters).
   centred (-60..67 / -63..64) as on the hardware display. Dredrum uses the
   module's 0..255 pot scales, Plethora 0..127.
 * **Oneiroi** is the whole module: pads open its envelope and set the pitch
-  (relative to C4), **DRONE** keeps it sounding. Oneiroi FX (an audio effect)
-  has no profile: Machinista hosts instruments. Its CPU use on a Pi is not
+  (relative to C4), **DRONE** keeps it sounding. Its CPU use on a Pi is not
   measured yet (about 3 % of one x86 laptop core per instance).
+* **The effects** (Acida FX, BL-101 FX, Klong FX, Oneiroi FX) have profiles too,
+  for Machinista versions that load effects into a chain.
+* Profiles are `controller_compact` and leave out MIDI PC / Program: Machinista
+  wants every profile parameter on a page. Regenerate the banks
+  (`python3 tools/gen_presets.py`) after every profile change: a bank patch
+  whose parameters differ from the profile makes Machinista drop the whole bank.
 * **Plethora on Machinista is channel A only**, to keep the Pi's CPU load to
   one channel. B and C stay at Level 0, so they are silent and not computed.
   The factory banks hold the presets that use channel A alone.

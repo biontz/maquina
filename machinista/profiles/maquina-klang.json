@@ -302,17 +302,6 @@
       "integer": true,
       "toggle": false,
       "log": false
-    },
-    {
-      "index": 20,
-      "symbol": "midi_pc",
-      "name": "MIDI PC",
-      "default": 1,
-      "min": 0,
-      "max": 1,
-      "integer": true,
-      "toggle": true,
-      "log": false
     }
   ],
   "pages": [
@@ -356,6 +345,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "Macro oscillator based on Mutable Instruments Plaits: 24 models (MODEL), HARMONICS/TIMBRE/MORPH.",
     "Notes ping the low-pass gate (LPG MODE VELOCITY: velocity opens it while the note is held).",

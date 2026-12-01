@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "id": "maquina-acida-fx",
+  "uri": "urn:maquina:acida-fx",
+  "title": "Maquina AcidaFX",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 7,
+      "symbol": "dist_on",
+      "name": "DIST",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 8,
+      "symbol": "dist_amount",
+      "name": "DIST AMT",
+      "default": 70,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 9,
+      "symbol": "dist_shape",
+      "name": "DIST SHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "pcf_on",
+      "name": "PCF",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "pcf_freq",
+      "name": "PCF FREQ",
+      "default": 70,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "pcf_reso",
+      "name": "PCF RESO",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "pcf_amount",
+      "name": "PCF AMT",
+      "default": 40,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "pcf_wave",
+      "name": "PCF WAVE",
+      "default": 25,
+      "min": 1,
+      "max": 55,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "pcf_decay",
+      "name": "PCF DECAY",
+      "default": 90,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "pcf_mode",
+      "name": "PCF MODE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "LOW PASS"
+        ],
+        [
+          1,
+          "BAND PASS"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 17,
+      "symbol": "comp_on",
+      "name": "COMP",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "comp_amount",
+      "name": "COMP AMT",
+      "default": 70,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "comp_threshold",
+      "name": "COMP THR",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 20,
+      "symbol": "delay_on",
+      "name": "DELAY",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "delay_send",
+      "name": "DLY SEND",
+      "default": 100,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "delay_steps",
+      "name": "DLY STEPS",
+      "default": 3,
+      "min": 1,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 23,
+      "symbol": "delay_mode",
+      "name": "DLY MODE",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRIPLETS"
+        ],
+        [
+          1,
+          "16THS"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 24,
+      "symbol": "delay_feedback",
+      "name": "DLY FDBK",
+      "default": 80,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 25,
+      "symbol": "delay_pan",
+      "name": "DLY PAN",
+      "default": 0,
+      "min": -64,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 26,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "DIST / PCF",
+      "controls": [
+        "@bank",
+        "@patch",
+        "dist_amount",
+        "dist_shape",
+        "pcf_freq",
+        "pcf_reso",
+        "pcf_amount",
+        "pcf_decay"
+      ]
+    },
+    {
+      "title": "PCF / COMP",
+      "controls": [
+        "dist_on",
+        "pcf_on",
+        "pcf_wave",
+        "pcf_mode",
+        "comp_on",
+        "comp_amount",
+        "comp_threshold",
+        "gain"
+      ]
+    },
+    {
+      "title": "DELAY",
+      "controls": [
+        "delay_on",
+        "delay_send",
+        "delay_steps",
+        "delay_mode",
+        "delay_feedback",
+        "delay_pan",
+        "dist_amount",
+        "pcf_freq"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Acida's effect chain for any audio: distortion, filter (PCF) and delay.",
+    "Notes are ignored; MIDI only selects presets (Bank Select + Program Change)."
+  ]
+}

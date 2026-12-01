@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "id": "maquina-klong-fx",
+  "uri": "urn:maquina:klong-fx",
+  "title": "Maquina KlongFX",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 7,
+      "symbol": "model",
+      "name": "MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 11,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "MODAL"
+        ],
+        [
+          1,
+          "SYMPATHETIC"
+        ],
+        [
+          2,
+          "INHARM STRING"
+        ],
+        [
+          3,
+          "FM VOICE"
+        ],
+        [
+          4,
+          "SYMPATH QUANT"
+        ],
+        [
+          5,
+          "STRING + VERB"
+        ],
+        [
+          6,
+          "PEACE FORMANT"
+        ],
+        [
+          7,
+          "PEACE CHORUS"
+        ],
+        [
+          8,
+          "PEACE REVERB"
+        ],
+        [
+          9,
+          "PEACE FORM 2"
+        ],
+        [
+          10,
+          "PEACE ENSEMBLE"
+        ],
+        [
+          11,
+          "PEACE REV 2"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 8,
+      "symbol": "polyphony",
+      "name": "POLY",
+      "default": 1,
+      "min": 1,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 9,
+      "symbol": "coarse",
+      "name": "COARSE",
+      "default": 0,
+      "min": -48,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "fine",
+      "name": "FINE",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "note_source",
+      "name": "NOTES",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "INTERNAL"
+        ],
+        [
+          1,
+          "MIDI"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 12,
+      "symbol": "structure",
+      "name": "STRUCTURE",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "brightness",
+      "name": "BRIGHT",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "damping",
+      "name": "DAMPING",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "position",
+      "name": "POSITION",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "output",
+      "name": "OUTPUT",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "ODD / EVEN"
+        ],
+        [
+          1,
+          "MONO"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 17,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "RESONATOR",
+      "controls": [
+        "@bank",
+        "@patch",
+        "model",
+        "polyphony",
+        "structure",
+        "brightness",
+        "damping",
+        "position"
+      ]
+    },
+    {
+      "title": "TUNE / MIX",
+      "controls": [
+        "coarse",
+        "fine",
+        "note_source",
+        "output",
+        "gain",
+        "structure",
+        "damping",
+        "position"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Klong's resonator as an audio effect: the input excites the strings.",
+    "NOTE SOURCE sets the pitch; MIDI selects presets (Bank Select + Program Change)."
+  ]
+}

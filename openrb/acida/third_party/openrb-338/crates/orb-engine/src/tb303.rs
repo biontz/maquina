@@ -356,6 +356,14 @@ impl Tb303 {
         };
         let accent = velocity >= ACCENT_VELOCITY;
         let legato = self.held_len > 0;
+        // Maquina: a key pressed again while held moves to the top instead of being held
+        // twice (hosts send on, on, off for overlapping same-pitch notes; the second
+        // instance kept the note sounding after its last note-off). Still legato: a tie.
+        let n = self.held_len as usize;
+        if let Some(i) = self.held[..n].iter().position(|h| h.0 == note) {
+            self.held.copy_within(i + 1..n, i);
+            self.held_len -= 1;
+        }
         if self.held_len as usize == HELD {
             self.held.copy_within(1.., 0);
             self.held_len -= 1;
