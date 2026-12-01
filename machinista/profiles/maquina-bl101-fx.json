@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "id": "maquina-bl101-fx",
+  "uri": "urn:maquina:bl101-fx",
+  "title": "Maquina BL101FX",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 7,
+      "symbol": "chorus_mode",
+      "name": "CHORUS",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "TYPE 1"
+        ],
+        [
+          2,
+          "TYPE 2"
+        ],
+        [
+          3,
+          "TYPE 3"
+        ],
+        [
+          4,
+          "TYPE 4"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 8,
+      "symbol": "dly_level",
+      "name": "DLY LEVEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 9,
+      "symbol": "dly_time",
+      "name": "DLY TIME",
+      "default": 14,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "dly_feedback",
+      "name": "DLY FDBK",
+      "default": 50,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "dly_sync",
+      "name": "DLY SYNC",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "rev_level",
+      "name": "REV LEVEL",
+      "default": 40,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "rev_time",
+      "name": "REV TIME",
+      "default": 100,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "rev_type",
+      "name": "REV TYPE",
+      "default": 5,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AMBIENCE"
+        ],
+        [
+          1,
+          "ROOM"
+        ],
+        [
+          2,
+          "HALL 1"
+        ],
+        [
+          3,
+          "HALL 2"
+        ],
+        [
+          4,
+          "PLATE"
+        ],
+        [
+          5,
+          "SPRING"
+        ],
+        [
+          6,
+          "MODULATED"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 15,
+      "symbol": "rev_predelay",
+      "name": "PRE-DELAY",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "lofi_mode",
+      "name": "LO-FI",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "REDUCE"
+        ],
+        [
+          1,
+          "DISTORT"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 17,
+      "symbol": "lofi_amount",
+      "name": "LO-FI AMT",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "lofi_mix",
+      "name": "LO-FI MIX",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "CHORUS / DELAY",
+      "controls": [
+        "@bank",
+        "@patch",
+        "chorus_mode",
+        "dly_level",
+        "dly_time",
+        "dly_feedback",
+        "dly_sync",
+        "lofi_mode"
+      ]
+    },
+    {
+      "title": "REVERB / LO-FI",
+      "controls": [
+        "rev_level",
+        "rev_time",
+        "rev_type",
+        "rev_predelay",
+        "lofi_amount",
+        "lofi_mix",
+        "lofi_mode",
+        "gain"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "BL-101's effects for any audio: chorus / delay and reverb.",
+    "Notes are ignored; MIDI only selects presets (Bank Select + Program Change)."
+  ]
+}

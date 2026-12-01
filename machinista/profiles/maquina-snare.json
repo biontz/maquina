@@ -958,6 +958,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "Drum voice from the LXR-02 firmware sound engine; parameters use the hardware's 0-127 scales.",
     "No graphical UI. Pages group the voice's firmware menu pages onto the eight encoders.",

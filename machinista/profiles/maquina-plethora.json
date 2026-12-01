@@ -439,6 +439,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "Channel A of the Befaco Noise Plethora (VCV port): 60 algorithms with X/Y, filter, envelope.",
     "Channels B and C of the desktop plugin are not on this profile; they stay off (level 0).",

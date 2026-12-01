@@ -620,6 +620,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "Ambient/drone voice from the Befaco Oneiroi firmware: sine + supersaw/wavetable, looper, filter,",
     "resonator, echo, reverb. Notes open the envelope and set the pitch; DRONE keeps it sounding.",

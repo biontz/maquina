@@ -170,6 +170,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "Acid bass line voice: OpenRB-338's 303 (a reimplementation of the ReBirth RB-338 engine).",
     "Velocity >= ACC VEL accents a note; a note played while another is held slides to it.",

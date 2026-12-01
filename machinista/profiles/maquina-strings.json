@@ -680,6 +680,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "String machine (REGISTER: Cello .. Organ) layered with a wavetable voice (BANK, POS X, MORPH Y).",
     "BLEND fades strings -> wave; SHIFT / TIME move it over each note; KEYS splits the keyboard.",

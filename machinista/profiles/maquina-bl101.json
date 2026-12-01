@@ -1261,6 +1261,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "8-voice analog-modelling synth from the S1Vave firmware: VCO (pulse, saw, sub, noise), 4-pole VCF, ADSR.",
     "VOICING MONO / UNISON / POLY / CHORD; DRAW 1-16 shape the drawn wave (DRAW STEP / SLOPE),",

@@ -11753,6 +11753,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "LA synthesis playing D-50 patches: Upper / Lower tone, 2 partials each (synth waves, PCM stand-ins).",
     "Pages: the main knobs per tone; the full D-50 parameter set is in the desktop editor.",

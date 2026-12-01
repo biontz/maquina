@@ -210,6 +210,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "Resonator based on Mutable Instruments Rings, played by its internal exciter: each note strums.",
     "POLY 1-4 voices; notes closer than 10 ms are strummed 10 ms apart (the module's strummer).",

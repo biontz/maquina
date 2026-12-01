@@ -488,6 +488,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "8-bit 3-oscillator voice from the Dredrum Eurorack firmware; knobs use the module's 0-255 scales.",
     "No graphical UI. One page per oscillator; any note triggers, TRACK makes an oscillator follow it.",

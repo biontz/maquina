@@ -345,6 +345,7 @@
       ]
     }
   ],
+  "controller_compact": true,
   "quirks": [
     "Macro oscillator based on Mutable Instruments Plaits: 24 models (MODEL), HARMONICS/TIMBRE/MORPH.",
     "Notes ping the low-pass gate (LPG MODE VELOCITY: velocity opens it while the note is held).",

@@ -32,11 +32,15 @@ BUNDLES = {
     "hihat": "MaquinaHiHat",
     "dredrum": "MaquinaDredrum",
     "plethora": "MaquinaPlethora",
-    "oneiroi": "MaquinaOneiroi",  # Oneiroi FX: Machinista hosts instruments only
+    "oneiroi": "MaquinaOneiroi",
+    "oneiroi_fx": "MaquinaOneiroiFX",  # the effects: Machinista loads them into a chain (Push 2 fork)
     "klang": "MaquinaKlang",
-    "klong": "MaquinaKlong",  # Klong FX: an effect, as Oneiroi FX
-    "acida": "MaquinaAcida",  # Acida FX: an effect, as Oneiroi FX
-    "bl101": "MaquinaBL101",  # BL-101 FX: an effect, as Oneiroi FX
+    "klong": "MaquinaKlong",
+    "klong_fx": "MaquinaKlongFX",
+    "acida": "MaquinaAcida",
+    "acida_fx": "MaquinaAcidaFX",
+    "bl101": "MaquinaBL101",
+    "bl101_fx": "MaquinaBL101FX",
     "la50": "MaquinaLA50",
     "strings": "MaquinaStrings",
 }
@@ -120,6 +124,22 @@ QUIRKS = {
         "8 voices; FILTER (LP/BP/HP/COMB) shapes the wave layer; ENSEMBLE / PHASER / CHORUS / FORMANT on",
         "the layer(s) FX ROUTE names, then reverb; FX off skips both.",
     ],
+    "oneiroi_fx": [
+        "Oneiroi as an audio effect: the input feeds the looper, filter, echo and ambience.",
+        "Notes are ignored; MIDI only selects presets (Bank Select + Program Change).",
+    ],
+    "klong_fx": [
+        "Klong's resonator as an audio effect: the input excites the strings.",
+        "NOTE SOURCE sets the pitch; MIDI selects presets (Bank Select + Program Change).",
+    ],
+    "acida_fx": [
+        "Acida's effect chain for any audio: distortion, filter (PCF) and delay.",
+        "Notes are ignored; MIDI only selects presets (Bank Select + Program Change).",
+    ],
+    "bl101_fx": [
+        "BL-101's effects for any audio: chorus / delay and reverb.",
+        "Notes are ignored; MIDI only selects presets (Bank Select + Program Change).",
+    ],
     "bl101": [
         "8-voice analog-modelling synth from the S1Vave firmware: VCO (pulse, saw, sub, noise), 4-pole VCF, ADSR.",
         "VOICING MONO / UNISON / POLY / CHORD; DRAW 1-16 shape the drawn wave (DRAW STEP / SLOPE),",
@@ -136,7 +156,9 @@ def main():
         ttl = os.path.join(ROOT, "bin", bundle + ".lv2", bundle + "_dsp.ttl")
         if not os.path.exists(ttl):
             sys.exit(f"{ttl} missing - build first (make)")
-        params = parse_ttl(ttl)
+        # MIDI PC / Program (common/ProgramMap.hpp) are set up once, not played: Machinista
+        # wants every profile parameter on a page, so they stay out (MIDI PC keeps its default)
+        params = [p for p in parse_ttl(ttl) if p["symbol"] not in ("midi_pc", "midi_program")]
         symbols = {p["symbol"] for p in params}
         layout = MACHINISTA_PAGES.get(pid, PAGES[pid])
         if pid in MACHINISTA_PAGES:
@@ -160,19 +182,24 @@ def main():
         if missing:
             print(f"{pid}: parameters on no page: {sorted(missing)}")
             errors += 1
+        slug = pid.replace("_", "-")  # acida_fx -> urn:maquina:acida-fx (the plugin URIs use hyphens)
         profile = {
             "schema": 1,
-            "id": f"maquina-{pid}",
-            "uri": f"urn:maquina:{pid}",
+            "id": f"maquina-{slug}",
+            "uri": f"urn:maquina:{slug}",
             "title": f"Maquina {bundle[7:]}",
             "provider": "parameter-bank",
             "bank_format": "json",
             "extensions": [".json"],
             "parameters": params,
             "pages": pages,
+            # only the named pages on the controllers: off-page parameters (MIDI PC, BL-101's
+            # CHOP mask bytes ...) would otherwise be appended as unnamed "PAGE n" pages;
+            # presets and banks still set them
+            "controller_compact": True,
             "quirks": QUIRKS.get(pid, QUIRKS_LXR),
         }
-        path = os.path.join(out_dir, f"maquina-{pid}.json")
+        path = os.path.join(out_dir, f"maquina-{slug}.json")
         with open(path, "w") as f:
             json.dump(profile, f, indent=2)
             f.write("\n")
