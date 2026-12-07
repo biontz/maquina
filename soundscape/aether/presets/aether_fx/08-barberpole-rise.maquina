@@ -1,0 +1,19 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Barberpole Rise
+category = Shifter
+tags = metallic, modulated, long
+fx_mode = Chamber
+in_gain = 0
+field = 0
+time = 54
+form = 58
+cell = 48
+seed = 52
+feed = -72
+mix = 62
+mod_norm = All LFO
+lfo_rate = 30
+lfo_wave = Sine
+lfo_depth = 40
+mod_cell = 28

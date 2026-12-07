@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:klong-fx",
+ "name": "Space",
+ "patches": [
+  {
+   "name": "String Verb",
+   "controls": {
+    "model": 5,
+    "polyphony": 2,
+    "coarse": 0,
+    "fine": 0,
+    "note_source": 0,
+    "structure": 50,
+    "brightness": 60,
+    "damping": 110,
+    "position": 40,
+    "output": 0,
+    "gain": 0
+   }
+  }
+ ]
+}

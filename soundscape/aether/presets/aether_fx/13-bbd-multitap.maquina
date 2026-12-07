@@ -1,0 +1,19 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = BBD Multitap
+category = Space
+tags = long, dark, lo-fi, modulated
+fx_mode = BBD Taps
+in_gain = 0
+input_mode = Stereo
+soft_clip = On
+fuse = -24
+field = -14
+time = 94
+form = 64
+cell = 0
+seed = 22
+feed = -64
+mix = 52
+sync = On
+shimmer_on = Off

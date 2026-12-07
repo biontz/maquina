@@ -1,0 +1,26 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Infinite Aether
+category = Space
+tags = long, soft, bright, modulated
+fx_mode = Diffuse
+in_gain = 0
+fuse = -42
+field = -6
+time = 88
+form = 90
+cell = 9
+seed = 39
+feed = 68
+mix = 68
+shimmer_on = On
+shimmer_mix = 46
+shimmer_pitch = 12
+shimmer_decay = 86
+shimmer_tone = 62
+mod_norm = All LFO
+lfo_rate = 18
+lfo_wave = Drift
+lfo_depth = 38
+mod_form = 26
+mod_field = 20

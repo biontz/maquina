@@ -33,6 +33,8 @@
 #include "La50Host.hpp"
 #elif MAQUINA_STRINGS
 #include "StringsHost.hpp"
+#elif MAQUINA_AETHER
+#include "AetherHost.hpp"
 #else
 #include "EngineHost.hpp"
 #endif
@@ -66,6 +68,8 @@ using Engine = maquina::Bl101Host; // Maquina BL-101 / BL-101 FX: S1Vave's synth
 using Engine = maquina::La50Host; // Maquina LA-50: LA synthesis playing D-50 patches
 #elif MAQUINA_STRINGS
 using Engine = maquina::StringsHost; // Maquina Strings: string machine + wavetables
+#elif MAQUINA_AETHER
+using Engine = maquina::AetherHost; // Maquina Aether / Aether FX: stereo texture synth + spatial/shimmer FX
 #else
 using Engine = maquina::EngineHost;  // the LXR-02 firmware engine
 #endif
@@ -148,10 +152,22 @@ static const char* const kStringsPageNames[10] = { "Strings", "Vibrato / Blend",
                                                    "Motion", "Amp", "FX", "More", "Mixer" };
 static const char* const kStringsPageSymbols[10] = { "strings", "vibrato", "wave", "wave_mod", "filter",
                                                      "motion", "amp", "fx", "more", "mixer" };
+// Maquina Aether / Aether FX pages (tools/gen_params.py AETHER_*PAGE_TITLES; Gain is on page 7)
+static const char* const kAetherPageNames[10] = { "Generator", "Field / VCA", "Processor", "Shimmer",
+                                                  "Mod Source", "Mod Quick", "Chaos Mod", "Mix",
+                                                  "Mod Matrix", "" };
+static const char* const kAetherPageSymbols[10] = { "generator", "field_vca", "processor", "shimmer",
+                                                    "mod_src", "mod_quick", "chaos_mod", "mix",
+                                                    "mod_mat", "" };
+static const char* const kAetherFxPageNames[8] = { "Input / Field", "Processor", "Shimmer", "Mod Source",
+                                                   "Mod Matrix", "", "", "Mix" };
+static const char* const kAetherFxPageSymbols[8] = { "input_field", "processor", "shimmer", "mod_src",
+                                                     "mod_mat", "", "", "mix" };
 static bool isDredrum() { return voiceDef().voice == maquina::kDredrumVoice; }
 static bool isPlethora() { return voiceDef().voice == maquina::kPlethoraVoice; }
 static bool isOneiroi() { return maquina::isOneiroi(voiceDef().voice); }
 static bool isStrings() { return maquina::isStrings(voiceDef().voice); }
+static bool isAether() { return maquina::isAether(voiceDef().voice); }
 static bool isKlang() { return voiceDef().voice == maquina::kKlangVoice; }
 static bool isKlong() { return maquina::isKlong(voiceDef().voice); }
 static bool isAcida() { return maquina::isAcida(voiceDef().voice); }
@@ -238,6 +254,12 @@ protected:
             return "String machine after jpcima's string-machine layered with Plaits-style wavetables: register "
                    "morph, blend / split, filter, ensemble and effects (unofficial; not affiliated with their "
                    "authors or with Mutable Instruments).";
+        if (voiceDef().voice == maquina::kAetherFxVoice)
+            return "Stereo spatial delay-to-reverb processor with DJ filter, Hilbert frequency shifter, "
+                   "optional shimmer reverb, and cascading modulation.";
+        if (isAether())
+            return "Stereo soundscape and texture synthesizer with multi-algorithm wavetable/cluster generator, "
+                   "DJ filter, spatial frequency-shifting processor, optional shimmer, and cascading modulation.";
         if (isLa50())
             return "LA-synthesis synth that plays D-50 patches (import .syx banks): two tones of two partials, "
                    "synth waves after Munt's LA32 model, chorus, EQ, reverb (unofficial; not affiliated with Roland).";
@@ -264,6 +286,7 @@ protected:
                : isBl101()    ? "https://github.com/AndrewGG88/S1Vave"
                : isLa50()     ? "https://github.com/ngeiswei/dsynkant"
                : isStrings()  ? "https://github.com/jpcima/string-machine"
+               : isAether()   ? "https://modularvoyage.com"
                               : "https://github.com/erica-synths/lxr-desktop-app";
     }
     const char* getLicense() const override { return "GPL-3.0-only"; }
@@ -286,6 +309,12 @@ protected:
         if (isStrings()) {
             group.name = kStringsPageNames[page % 10];
             group.symbol = kStringsPageSymbols[page % 10];
+            return;
+        }
+        if (isAether()) {
+            const bool fx = voiceDef().voice == maquina::kAetherFxVoice;
+            group.name = fx ? kAetherFxPageNames[page & 7] : kAetherPageNames[page % 10];
+            group.symbol = fx ? kAetherFxPageSymbols[page & 7] : kAetherPageSymbols[page % 10];
             return;
         }
         if (isLa50()) {
@@ -540,6 +569,13 @@ protected:
                 continue;
             }
 #endif
+#if MAQUINA_AETHER
+            // Maquina Aether: channel aftertouch (e.g. Push 2 pads)
+            if (ev.size == 2 && (ev.data[0] & 0xF0) == 0xD0) {
+                fEngine.aftertouch(ev.frame, ev.data[1]);
+                continue;
+            }
+#endif
             if (ev.size != 3)
                 continue;
             const uint8_t status = ev.data[0] & 0xF0;
@@ -552,8 +588,8 @@ protected:
                 uint8_t& held = fHeld[ev.data[1] & 127];
                 if (held > 0) --held;
             }
-#if MAQUINA_BL101 || MAQUINA_LA50 || MAQUINA_STRINGS
-            // Maquina BL-101 / LA-50 / Strings: the bender, the mod wheel (vibrato), sustain, all notes off
+#if MAQUINA_BL101 || MAQUINA_LA50 || MAQUINA_STRINGS || MAQUINA_AETHER
+            // Maquina BL-101 / LA-50 / Strings / Aether: the bender, mod wheel, sustain, all notes off
             else if (status == 0xE0)
                 fEngine.pitchBend(ev.frame, int32_t(ev.data[1] | (ev.data[2] << 7)) - 8192);
             else if (status == 0xB0)
@@ -567,7 +603,7 @@ protected:
         }
 #endif
 
-#if (MAQUINA_ONEIROI || MAQUINA_KLONG || MAQUINA_ACIDA || MAQUINA_BL101) && DISTRHO_PLUGIN_NUM_INPUTS == 2
+#if (MAQUINA_ONEIROI || MAQUINA_KLONG || MAQUINA_ACIDA || MAQUINA_BL101 || MAQUINA_AETHER) && DISTRHO_PLUGIN_NUM_INPUTS == 2
         fEngine.process(inputs[0], inputs[1], outputs[0], outputs[1], frames);
 #else
         (void)inputs;

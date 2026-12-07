@@ -116,7 +116,7 @@ inline PresetLibrary loadLibrary(const VoiceDef& d)
     const bool full = !lines.empty() && lines[0] == "#all";
     const VoiceCategories* vc = categoriesOf(d.id);
     if (!full)
-        for (int i = 0; vc && i < 10 && vc->names[i]; ++i) lib.cats.push_back(vc->names[i]);
+        for (int i = 0; vc && i < kMaxVoiceCategories && vc->names[i]; ++i) lib.cats.push_back(vc->names[i]);
     for (size_t k = full ? 1 : 0; k < lines.size(); ++k)
         if (std::find(lib.cats.begin(), lib.cats.end(), lines[k]) == lib.cats.end()) lib.cats.push_back(lines[k]);
     // tags.txt: the full tag list ("#all" first) or the user's own after the plugin's

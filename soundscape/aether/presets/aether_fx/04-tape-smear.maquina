@@ -1,0 +1,22 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Tape Smear
+category = Diffuse
+tags = long, dark, modulated
+fx_mode = Diffuse
+in_gain = 2
+soft_clip = On
+fuse = 34
+field = -28
+time = 84
+form = 76
+cell = -8
+seed = 44
+feed = 62
+mix = 56
+mod_norm = All LFO
+lfo_rate = 24
+lfo_wave = Drift
+lfo_depth = 45
+mod_time = 18
+mod_field = 22

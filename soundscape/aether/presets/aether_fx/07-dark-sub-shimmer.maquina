@@ -1,0 +1,19 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Dark Sub Shimmer
+category = Shimmer
+tags = long, dark, boomy
+fx_mode = Chamber
+in_gain = 0
+field = -24
+time = 76
+form = 74
+cell = -6
+seed = 63
+feed = 44
+mix = 40
+shimmer_on = On
+shimmer_mix = 52
+shimmer_pitch = -12
+shimmer_decay = 78
+shimmer_tone = 32

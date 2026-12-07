@@ -22,7 +22,8 @@ import tempfile
 from layout import ROOT
 
 VOICES = ["kick", "tom", "snare", "cymbal", "hihat", "dredrum", "plethora", "oneiroi", "oneiroi_fx",
-          "klang", "klong", "klong_fx", "acida", "acida_fx", "bl101", "bl101_fx", "la50"]
+          "klang", "klong", "klong_fx", "acida", "acida_fx", "bl101", "bl101_fx", "la50", "strings",
+          "aether", "aether_fx"]
 
 
 def main():
@@ -33,7 +34,8 @@ def main():
         for v in VOICES:
             m = json.loads(subprocess.check_output([tool, v], env=env))
             banks = {b["msb"]: b for b in m["banks"]}
-            for path in sorted(glob.glob(os.path.join(ROOT, "machinista", "banks", f"maquina-{v}", "*.json"))):
+            slug = v.replace("_", "-")
+            for path in sorted(glob.glob(os.path.join(ROOT, "machinista", "banks", f"maquina-{slug}", "*.json"))):
                 nn = int(re.match(r"(\d+)-", os.path.basename(path)).group(1))
                 bank = json.load(open(path))
                 if nn not in banks or banks[nn]["name"] != bank["name"]:

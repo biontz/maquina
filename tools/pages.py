@@ -211,6 +211,31 @@ PAGES["strings"] = [
     ("MIXER", ["strings_on", "strings_level", "wave_on", "wave_level", "blend", "fx_route", "fx_on", "gain"]),
 ]
 
+# Maquina Aether: generator, processor, shimmer, VCA/play, modulation, chaos mods, 4-slot matrix (10 pages)
+PAGES["aether"] = [
+    ("GENERATOR", ["@bank", "@patch", "algorithm", "basis", "morph", "warp", "span", "scan"]),
+    ("PROCESSOR", ["fuse", "field", "time", "form", "cell", "seed", "feed", "mix"]),
+    ("SHIMMER", ["shimmer_on", "shimmer_mix", "shimmer_pitch", "shimmer_decay", "shimmer_tone", "sync", "proc_mode",
+                 "gain"]),
+    ("VCA / PLAY", ["mode", "level", "attack", "release", "glide", "octave", "key_track", "tune_fine"]),
+    ("MOD SOURCE", ["lfo_on", "mod_norm", "lfo_rate", "lfo_wave", "lfo_depth", "env_depth", "velocity", "at_depth"]),
+    ("MOD QUICK", ["mod_morph", "mod_basis", "mod_field", "mod_time", "mod_form", "shimmer_on", "mix", "gain"]),
+    ("SHIFT / ATTRACT", ["rng_on", "rng_mode", "rng_rate", "rng_chaos", "rng_slew", "sloth_on", "sloth_speed",
+                         "sloth_bal"]),
+    ("WANDER", ["wog_on", "wog_mode", "wog_rate", "wog_ego", "wog_lag", "rng_on", "sloth_on", "gain"]),
+    ("MATRIX 1-2", ["m1_src", "m1_dst", "m1_amt", "m1_off", "m2_src", "m2_dst", "m2_amt", "m2_off"]),
+    ("MATRIX 3-4", ["m3_src", "m3_dst", "m3_amt", "m3_off", "m4_src", "m4_dst", "m4_amt", "m4_off"]),
+]
+# Maquina Aether FX: spatial/freq-shift processor, input/feedback, optional shimmer, modulation (5 pages)
+PAGES["aether_fx"] = [
+    ("PROCESSOR", ["@bank", "@patch", "fx_mode", "field", "time", "form", "cell", "mix"]),
+    ("INPUT / FB", ["in_gain", "input_mode", "soft_clip", "fuse", "seed", "feed", "sync", "gain"]),
+    ("SHIMMER", ["shimmer_on", "shimmer_mix", "shimmer_pitch", "shimmer_decay", "shimmer_tone", "field", "mix",
+                 "gain"]),
+    ("MOD SOURCE", ["lfo_on", "mod_norm", "lfo_rate", "lfo_wave", "lfo_depth", "env_sens", "soft_clip", "gain"]),
+    ("MOD MATRIX", ["mod_field", "mod_time", "mod_form", "mod_cell", "mod_feed", "shimmer_on", "mix", "gain"]),
+]
+
 # Machinista profiles that differ from PAGES: only these pages, and the
 # profile (and its preset banks) only holds the parameters on them; the rest
 # keep their defaults. Maquina Plethora on Machinista = channel A only (B and
@@ -256,6 +281,8 @@ CLAP_FILL = {
     "bl101_fx": ["rev_level", "rev_type"],
     "la50": ["u_p1_tvf_cutoff", "l_p1_tvf_cutoff"],
     "strings": ["vibrato", "vib_delay"],
+    "aether": ["field", "mix"],
+    "aether_fx": ["feed", "shimmer_on"],
 }
 
 

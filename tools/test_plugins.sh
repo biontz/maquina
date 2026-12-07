@@ -60,7 +60,7 @@ PY
 # output (the parameter is set before the first block, so no ramp)
 echo "== gain"
 for n in kick tom snare cymbal hihat dredrum plethora oneiroi oneiroi-fx klang klong klong-fx acida acida-fx \
-        bl-101 bl-101-fx la-50 strings; do
+        bl-101 bl-101-fx la-50 strings aether aether-fx; do
     for g in 0 6 -12; do
         $QEMU "$TOOLS/lv2_render" urn:maquina:$n 48000 2 "$OUT/$n-gain$g.wav" gain=$g >/dev/null
     done
@@ -72,7 +72,7 @@ def rms(n, g):
     return math.sqrt(sum(x * x for x in a) / len(a))
 ok = True
 for n in ("kick", "tom", "snare", "cymbal", "hihat", "dredrum", "plethora", "oneiroi", "oneiroi-fx", "klang",
-          "klong", "klong-fx", "acida", "acida-fx", "bl-101", "bl-101-fx", "la-50", "strings"):
+          "klong", "klong-fx", "acida", "acida-fx", "bl-101", "bl-101-fx", "la-50", "strings", "aether", "aether-fx"):
     dbs = [20 * math.log10(rms(n, g) / rms(n, 0)) for g in (6, -12)]
     good = abs(dbs[0] - 6) < 0.05 and abs(dbs[1] + 12) < 0.05
     ok &= good
@@ -249,19 +249,33 @@ for rate in 44100 48000 96000; do
     $QEMU "$TOOLS/lv2_render" urn:maquina:strings $rate 3 "$OUT/strings-$rate.wav" | sed 's/^/  /' || fail=1
 done
 
+# Maquina Aether / Aether FX: behaviour is tools/aether_test; here the built plugins: isolation, sample rates
+echo "== aether"
+$QEMU "$TOOLS/lv2_render" urn:maquina:aether 48000 3 "$OUT/aether-twin.wav" --twin \
+    twin:algorithm=3 twin:shimmer_on=1 twin:field=-30 twin:cell=40 | sed -n 's/^  twin/  twin/p' || fail=1
+$QEMU "$TOOLS/lv2_render" urn:maquina:aether-fx 48000 3 "$OUT/aether-fx-twin.wav" --twin \
+    twin:fx_mode=0 twin:shimmer_on=1 twin:feed=65 | sed -n 's/^  twin/  twin/p' || fail=1
+for rate in 44100 48000 96000; do
+    for n in aether aether-fx; do
+        $QEMU "$TOOLS/lv2_render" urn:maquina:$n $rate 3 "$OUT/$n-$rate.wav" | sed 's/^/  /' || fail=1
+    done
+done
+
 # All Notes Off: notes held without note-offs, then CC 123 at 2 s (a host's
 # stop, e.g. Machinista): 1.5 s later the instrument must be (nearly) silent.
 # Acida and Oneiroi kept their notes before DrumPlugin answered CC 123.
-# Strings: release=0, its default release (96) rings out for seconds.
+# Strings / Aether: release=0, mix=0 so long reverb/release tails don't obscure note-off.
 echo "== all notes off (CC 123)"
-for n in acida klang klong plethora oneiroi dredrum bl-101 la-50 strings; do
-    set --; [ $n = strings ] && set -- release=0
+for n in acida klang klong plethora oneiroi dredrum bl-101 la-50 strings aether; do
+    set --
+    [ $n = strings ] && set -- release=0
+    [ $n = aether ] && set -- release=0 mix=0
     $QEMU "$TOOLS/lv2_render" urn:maquina:$n 48000 4 "$OUT/$n-hold.wav" --hold 2 "$@" >/dev/null || fail=1
 done
 python3 - "$OUT" <<'PY' || fail=1
 import array, sys
 bad = 0
-for n in ("acida", "klang", "klong", "plethora", "oneiroi", "dredrum", "bl-101", "la-50", "strings"):
+for n in ("acida", "klang", "klong", "plethora", "oneiroi", "dredrum", "bl-101", "la-50", "strings", "aether"):
     a = array.array("f"); a.frombytes(open(f"{sys.argv[1]}/{n}-hold.wav", "rb").read()[44:])
     held = max(abs(x) for x in a[int(1.5 * 48000) * 2:int(2 * 48000) * 2])
     tail = max(abs(x) for x in a[int(3.5 * 48000) * 2:])

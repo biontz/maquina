@@ -1,0 +1,21 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Notch Resonator
+category = Comb
+tags = metallic, bright, modulated
+fx_mode = Chamber
+in_gain = 0
+fuse = 30
+field = 8
+time = 36
+form = 48
+cell = 22
+seed = 108
+feed = 78
+mix = 64
+mod_norm = All LFO
+lfo_rate = 38
+lfo_wave = Triangle
+lfo_depth = 52
+mod_time = 26
+mod_cell = 34

@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "id": "maquina-aether-fx",
+  "uri": "urn:maquina:aether-fx",
+  "title": "Maquina AetherFX",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 7,
+      "symbol": "in_gain",
+      "name": "IN GAIN",
+      "default": 0,
+      "min": -18,
+      "max": 18,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 8,
+      "symbol": "input_mode",
+      "name": "INPUT",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "STEREO"
+        ],
+        [
+          1,
+          "MONO"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 9,
+      "symbol": "soft_clip",
+      "name": "SOFT CLIP",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "fuse",
+      "name": "FUSE",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "field",
+      "name": "FIELD",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "fx_mode",
+      "name": "PROC MODE",
+      "default": 1,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "CHAMBER"
+        ],
+        [
+          1,
+          "DIFFUSE"
+        ],
+        [
+          2,
+          "BBD TAPS"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 13,
+      "symbol": "time",
+      "name": "TIME",
+      "default": 83,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "form",
+      "name": "FORM",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "cell",
+      "name": "CELL",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "seed",
+      "name": "SEED",
+      "default": 17,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "feed",
+      "name": "FEED",
+      "default": 42,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "mix",
+      "name": "MIX",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "sync",
+      "name": "SYNC",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 20,
+      "symbol": "shimmer_on",
+      "name": "SHIMMER",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "shimmer_mix",
+      "name": "SHM MIX",
+      "default": 35,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "shimmer_pitch",
+      "name": "SHM PITCH",
+      "default": 12,
+      "min": -12,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 23,
+      "symbol": "shimmer_decay",
+      "name": "SHM DECAY",
+      "default": 65,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 24,
+      "symbol": "shimmer_tone",
+      "name": "SHM TONE",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 25,
+      "symbol": "mod_norm",
+      "name": "MOD NORM",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "CASCADE"
+        ],
+        [
+          1,
+          "ALL LFO"
+        ],
+        [
+          2,
+          "ALL ENV"
+        ],
+        [
+          3,
+          "SPLIT"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 26,
+      "symbol": "lfo_rate",
+      "name": "LFO RATE",
+      "default": 53,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 27,
+      "symbol": "lfo_wave",
+      "name": "LFO WAVE",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SINE"
+        ],
+        [
+          1,
+          "TRIANGLE"
+        ],
+        [
+          2,
+          "DRIFT"
+        ],
+        [
+          3,
+          "CHAOS"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 28,
+      "symbol": "lfo_depth",
+      "name": "LFO AMT",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 29,
+      "symbol": "env_sens",
+      "name": "ENV SENS",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 30,
+      "symbol": "mod_field",
+      "name": ">FIELD",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 31,
+      "symbol": "mod_time",
+      "name": ">TIME",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 32,
+      "symbol": "mod_form",
+      "name": ">FORM",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 33,
+      "symbol": "mod_cell",
+      "name": ">CELL",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 34,
+      "symbol": "mod_feed",
+      "name": ">FEED",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 35,
+      "symbol": "lfo_on",
+      "name": "LFO ON",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 36,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "PROCESSOR",
+      "controls": [
+        "@bank",
+        "@patch",
+        "fx_mode",
+        "field",
+        "time",
+        "form",
+        "cell",
+        "mix"
+      ]
+    },
+    {
+      "title": "INPUT / FB",
+      "controls": [
+        "in_gain",
+        "input_mode",
+        "soft_clip",
+        "fuse",
+        "seed",
+        "feed",
+        "sync",
+        "gain"
+      ]
+    },
+    {
+      "title": "SHIMMER",
+      "controls": [
+        "shimmer_on",
+        "shimmer_mix",
+        "shimmer_pitch",
+        "shimmer_decay",
+        "shimmer_tone",
+        "field",
+        "mix",
+        "gain"
+      ]
+    },
+    {
+      "title": "MOD SOURCE",
+      "controls": [
+        "lfo_on",
+        "mod_norm",
+        "lfo_rate",
+        "lfo_wave",
+        "lfo_depth",
+        "env_sens",
+        "soft_clip",
+        "gain"
+      ]
+    },
+    {
+      "title": "MOD MATRIX",
+      "controls": [
+        "mod_field",
+        "mod_time",
+        "mod_form",
+        "mod_cell",
+        "mod_feed",
+        "shimmer_on",
+        "mix",
+        "gain"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Aether's stereo spatial processor as an audio effect: DJ FIELD filter, FUSE chorus/drive,",
+    "Chamber / Diffuse / 4-tap analog BBD delay with Hilbert frequency shifter, optional Shimmer & mod.",
+    "Notes are ignored; MIDI only selects presets (Bank Select + Program Change)."
+  ]
+}

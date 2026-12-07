@@ -43,6 +43,8 @@ BUNDLES = {
     "bl101_fx": "MaquinaBL101FX",
     "la50": "MaquinaLA50",
     "strings": "MaquinaStrings",
+    "aether": "MaquinaAether",
+    "aether_fx": "MaquinaAetherFX",
 }
 
 PORT_RE = re.compile(
@@ -144,6 +146,16 @@ QUIRKS = {
         "8-voice analog-modelling synth from the S1Vave firmware: VCO (pulse, saw, sub, noise), 4-pole VCF, ADSR.",
         "VOICING MONO / UNISON / POLY / CHORD; DRAW 1-16 shape the drawn wave (DRAW STEP / SLOPE),",
         "CHOP slices each source by its mask (Custom masks come with presets).",
+    ],
+    "aether": [
+        "Stereo soundscape and texture synth: 24 generator algorithms across 3 banks",
+        "(ORIGIN, ABYSS, XENOS incl. Scanned, Stochastic Walk, Terrain, Shift-Reg Chaos, Dual Drone, Organismic, CMOS),",
+        "Shift-Reg/Attractor/Wander mods, 4-slot Matrix, selectable Chamber/Diffuse/BBD Taps & Shimmer.",
+    ],
+    "aether_fx": [
+        "Aether's stereo spatial processor as an audio effect: DJ FIELD filter, FUSE chorus/drive,",
+        "Chamber / Diffuse / 4-tap analog BBD delay with Hilbert frequency shifter, optional Shimmer & mod.",
+        "Notes are ignored; MIDI only selects presets (Bank Select + Program Change).",
     ],
 }
 

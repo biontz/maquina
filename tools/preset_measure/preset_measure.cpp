@@ -28,6 +28,7 @@
 #include "Bl101Host.hpp"
 #include "La50Host.hpp"
 #include "StringsHost.hpp"
+#include "AetherHost.hpp"
 #include "ExtraParams.hpp"
 #include "VoiceTables.generated.hpp"
 
@@ -163,6 +164,10 @@ int main(int argc, char** argv)
     }
     if (isStrings(d.voice)) {
         StringsHost host(d, 7);
+        return measure(host, d, settings, wav);
+    }
+    if (isAether(d.voice)) {
+        AetherHost host(d, 7);
         return measure(host, d, settings, wav);
     }
     EngineHost host(d, 7);

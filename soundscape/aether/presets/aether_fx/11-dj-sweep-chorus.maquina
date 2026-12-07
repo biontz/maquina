@@ -1,0 +1,19 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = DJ Sweep Chorus
+category = Filter
+tags = clean, modulated
+fx_mode = Diffuse
+in_gain = 0
+fuse = -78
+field = -22
+time = 52
+form = 44
+cell = 0
+seed = 12
+feed = 24
+mix = 28
+mod_norm = All Env
+env_sens = 72
+mod_field = 68
+mod_form = 24

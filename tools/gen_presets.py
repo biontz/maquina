@@ -29,7 +29,8 @@ PRESETS_HPP = os.path.join(COMMON, "Presets.hpp")
 RANDOM_HPP = os.path.join(COMMON, "Randomizer.hpp")
 OUT_HPP = os.path.join(COMMON, "FactoryPresets.generated.hpp")
 VOICES = ["kick", "tom", "snare", "cymbal", "hihat", "dredrum", "plethora", "oneiroi", "oneiroi_fx",
-          "klang", "klong", "klong_fx", "acida", "acida_fx", "bl101", "bl101_fx", "la50", "strings"]
+          "klang", "klong", "klong_fx", "acida", "acida_fx", "bl101", "bl101_fx", "la50", "strings",
+          "aether", "aether_fx"]
 
 
 def c_str(s):
@@ -187,12 +188,13 @@ def main():
 
     # ---- Machinista banks: one per category, every profile parameter
     for v in VOICES:
-        prof_path = os.path.join(ROOT, "machinista", "profiles", f"maquina-{v}.json")
-        bank_dir = os.path.join(ROOT, "machinista", "banks", f"maquina-{v}")
+        slug = v.replace("_", "-")
+        prof_path = os.path.join(ROOT, "machinista", "profiles", f"maquina-{slug}.json")
+        bank_dir = os.path.join(ROOT, "machinista", "banks", f"maquina-{slug}")
         for old in glob.glob(os.path.join(bank_dir, "*.json")):
             os.remove(old)
         if not os.path.exists(prof_path):
-            continue  # no Machinista profile (Oneiroi FX)
+            continue  # no Machinista profile
         os.makedirs(bank_dir, exist_ok=True)
         prof = json.load(open(prof_path))
         for ci, cat in enumerate(cats[v]):

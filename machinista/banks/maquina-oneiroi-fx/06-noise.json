@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:oneiroi-fx",
+ "name": "Noise",
+ "patches": [
+  {
+   "name": "Chaos Bed",
+   "controls": {
+    "loop_speed": 32,
+    "loop_start": 0,
+    "loop_length": 127,
+    "loop_sos": 0,
+    "loop_filter": 0,
+    "loop_record": 0,
+    "loop_source": 0,
+    "loop_clear": 0,
+    "flt_cutoff": 80,
+    "flt_reso": 124,
+    "flt_mode": 0,
+    "flt_pos": 0,
+    "res_tune": 64,
+    "res_feedback": 64,
+    "res_dissonance": 0,
+    "echo_density": 64,
+    "echo_repeats": 64,
+    "echo_filter": 0,
+    "amb_spacetime": 40,
+    "amb_decay": 100,
+    "amb_autopan": 0,
+    "mod_level": 0,
+    "mod_speed": 64,
+    "mod_type": 0,
+    "vol_input": 127,
+    "vol_looper": 0,
+    "mix_filter": 100,
+    "mix_resonator": 0,
+    "mix_echo": 0,
+    "mix_ambience": 70,
+    "sync": 0,
+    "gain": 0
+   }
+  }
+ ]
+}

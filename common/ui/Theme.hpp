@@ -12,12 +12,12 @@
 #define MAQUINA_THEME_LXR 3       // Kick, Tom, Snare, Cymbal, HiHat
 #define MAQUINA_THEME_BEFACO 4    // Oneiroi, Oneiroi FX, Plethora
 #define MAQUINA_THEME_MUTABLE 5   // Klang, Klong, Klong FX, Strings
-#define MAQUINA_THEME_ERICA 6     // Dredrum
+#define MAQUINA_THEME_ERICA 6     // Dredrum, Aether, Aether FX
 
 #ifndef MAQUINA_THEME
 #if defined(MAQUINA_VOICE_INDEX) && MAQUINA_VOICE_INDEX >= 0 && MAQUINA_VOICE_INDEX <= 4 // Kick, Tom, Snare, Cymbal, HiHat
 #define MAQUINA_THEME MAQUINA_THEME_LXR
-#elif MAQUINA_VOICE_INDEX == 5 // Dredrum
+#elif MAQUINA_VOICE_INDEX == 5 || MAQUINA_VOICE_INDEX == 18 || MAQUINA_VOICE_INDEX == 19 // Dredrum, Aether, Aether FX
 #define MAQUINA_THEME MAQUINA_THEME_ERICA
 #elif MAQUINA_VOICE_INDEX >= 6 && MAQUINA_VOICE_INDEX <= 8 // Plethora, Oneiroi, Oneiroi FX
 #define MAQUINA_THEME MAQUINA_THEME_BEFACO

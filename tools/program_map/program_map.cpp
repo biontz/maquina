@@ -97,7 +97,7 @@ static int check()
         for (uint32_t k = 0; k < fp.count; ++k) CHECK(m.banks[0][1 + k].name == fp.presets[k].name);
         const VoiceCategories* vc = categoriesOf(d.id);
         int nc = 0;
-        while (vc && nc < 10 && vc->names[nc]) ++nc;
+        while (vc && nc < kMaxVoiceCategories && vc->names[nc]) ++nc;
         CHECK(int(m.banks.size()) == nc + 2);
         CHECK(m.bankNames.back() == "User" && m.banks.back().empty());
         // each factory preset sits in its category's bank, in compiled order

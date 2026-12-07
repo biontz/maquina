@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:acida-fx",
+ "name": "Filter",
+ "patches": [
+  {
+   "name": "PCF Gate",
+   "controls": {
+    "dist_on": 0,
+    "dist_amount": 70,
+    "dist_shape": 0,
+    "pcf_on": 1,
+    "pcf_freq": 40,
+    "pcf_reso": 70,
+    "pcf_amount": 90,
+    "pcf_wave": 1,
+    "pcf_decay": 40,
+    "pcf_mode": 0,
+    "comp_on": 0,
+    "comp_amount": 70,
+    "comp_threshold": 64,
+    "delay_on": 0,
+    "delay_send": 100,
+    "delay_steps": 3,
+    "delay_mode": 1,
+    "delay_feedback": 80,
+    "delay_pan": 0,
+    "gain": 0
+   }
+  },
+  {
+   "name": "PCF Wah",
+   "controls": {
+    "dist_on": 0,
+    "dist_amount": 70,
+    "dist_shape": 0,
+    "pcf_on": 1,
+    "pcf_freq": 50,
+    "pcf_reso": 90,
+    "pcf_amount": 70,
+    "pcf_wave": 14,
+    "pcf_decay": 100,
+    "pcf_mode": 1,
+    "comp_on": 0,
+    "comp_amount": 70,
+    "comp_threshold": 64,
+    "delay_on": 0,
+    "delay_send": 100,
+    "delay_steps": 3,
+    "delay_mode": 1,
+    "delay_feedback": 80,
+    "delay_pan": 0,
+    "gain": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,1745 @@
+{
+  "schema": 1,
+  "id": "maquina-aether",
+  "uri": "urn:maquina:aether",
+  "title": "Maquina Aether",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 5,
+      "symbol": "algorithm",
+      "name": "ALGO",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "DUAL ANALOG"
+        ],
+        [
+          1,
+          "WAVEFOLD PAIR"
+        ],
+        [
+          2,
+          "WT PHASE MOD"
+        ],
+        [
+          3,
+          "DIATONIC CLUSTER"
+        ],
+        [
+          4,
+          "FREE CLUSTER"
+        ],
+        [
+          5,
+          "VOSIM FORMANT"
+        ],
+        [
+          6,
+          "VECTOR PAD"
+        ],
+        [
+          7,
+          "ADDITIVE"
+        ],
+        [
+          8,
+          "SUPERSAW SWARM"
+        ],
+        [
+          9,
+          "BOWED STRING"
+        ],
+        [
+          10,
+          "MODAL RESONATOR"
+        ],
+        [
+          11,
+          "THROUGH-ZERO FM"
+        ],
+        [
+          12,
+          "PHASE DISTORTION"
+        ],
+        [
+          13,
+          "PULSAR CLOUD"
+        ],
+        [
+          14,
+          "CHAOS ATTRACTOR"
+        ],
+        [
+          15,
+          "AERO NOISE"
+        ],
+        [
+          16,
+          "SCANNED SYNTH"
+        ],
+        [
+          17,
+          "STOCHASTIC WALK"
+        ],
+        [
+          18,
+          "WAVE TERRAIN"
+        ],
+        [
+          19,
+          "FEEDBACK LOOP"
+        ],
+        [
+          20,
+          "SHIFT-REG CHAOS"
+        ],
+        [
+          21,
+          "DUAL DRONE"
+        ],
+        [
+          22,
+          "ORGANISMIC"
+        ],
+        [
+          23,
+          "BYTEBEAT CMOS"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 6,
+      "symbol": "basis",
+      "name": "BASIS",
+      "default": 0,
+      "min": -36,
+      "max": 36,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 7,
+      "symbol": "octave",
+      "name": "OCTAVE",
+      "default": 0,
+      "min": -2,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 8,
+      "symbol": "tune_fine",
+      "name": "FINE",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 9,
+      "symbol": "key_track",
+      "name": "TRACK",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "morph",
+      "name": "MORPH",
+      "default": 35,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "warp",
+      "name": "WARP",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "span",
+      "name": "SPAN",
+      "default": 25,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "scan",
+      "name": "SCAN",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "fuse",
+      "name": "FUSE",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "field",
+      "name": "FIELD",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "level",
+      "name": "LEVEL",
+      "default": 80,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "mode",
+      "name": "MODE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "GATE"
+        ],
+        [
+          1,
+          "DRONE"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 18,
+      "symbol": "attack",
+      "name": "ATTACK",
+      "default": 69,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "release",
+      "name": "RELEASE",
+      "default": 77,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 20,
+      "symbol": "glide",
+      "name": "GLIDE",
+      "default": 62,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "velocity",
+      "name": "VELOCITY",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "proc_mode",
+      "name": "PROC MODE",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AUTO"
+        ],
+        [
+          1,
+          "CHAMBER"
+        ],
+        [
+          2,
+          "DIFFUSE"
+        ],
+        [
+          3,
+          "BBD TAPS"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 23,
+      "symbol": "time",
+      "name": "TIME",
+      "default": 83,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 24,
+      "symbol": "form",
+      "name": "FORM",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 25,
+      "symbol": "cell",
+      "name": "CELL",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 26,
+      "symbol": "seed",
+      "name": "SEED",
+      "default": 17,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 27,
+      "symbol": "feed",
+      "name": "FEED",
+      "default": 38,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 28,
+      "symbol": "mix",
+      "name": "MIX",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 29,
+      "symbol": "sync",
+      "name": "SYNC",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 30,
+      "symbol": "shimmer_on",
+      "name": "SHIMMER",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 31,
+      "symbol": "shimmer_mix",
+      "name": "SHM MIX",
+      "default": 35,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 32,
+      "symbol": "shimmer_pitch",
+      "name": "SHM PITCH",
+      "default": 12,
+      "min": -12,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 33,
+      "symbol": "shimmer_decay",
+      "name": "SHM DECAY",
+      "default": 65,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 34,
+      "symbol": "shimmer_tone",
+      "name": "SHM TONE",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 35,
+      "symbol": "mod_norm",
+      "name": "MOD NORM",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "CASCADE"
+        ],
+        [
+          1,
+          "ALL LFO"
+        ],
+        [
+          2,
+          "ALL ENV"
+        ],
+        [
+          3,
+          "SPLIT"
+        ],
+        [
+          4,
+          "ALL SHIFT"
+        ],
+        [
+          5,
+          "ALL ATTRACT"
+        ],
+        [
+          6,
+          "ALL WANDER"
+        ],
+        [
+          7,
+          "CHAOS MIX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 36,
+      "symbol": "lfo_rate",
+      "name": "LFO RATE",
+      "default": 53,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 37,
+      "symbol": "lfo_wave",
+      "name": "LFO WAVE",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SINE"
+        ],
+        [
+          1,
+          "TRIANGLE"
+        ],
+        [
+          2,
+          "DRIFT"
+        ],
+        [
+          3,
+          "CHAOS"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 38,
+      "symbol": "lfo_depth",
+      "name": "LFO AMT",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 39,
+      "symbol": "env_depth",
+      "name": "ENV AMT",
+      "default": 35,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 40,
+      "symbol": "at_depth",
+      "name": "AT / MOD",
+      "default": 25,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 41,
+      "symbol": "mod_morph",
+      "name": ">MORPH",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 42,
+      "symbol": "mod_basis",
+      "name": ">BASIS",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 43,
+      "symbol": "mod_field",
+      "name": ">FIELD",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 44,
+      "symbol": "mod_time",
+      "name": ">TIME",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 45,
+      "symbol": "mod_form",
+      "name": ">FORM",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 46,
+      "symbol": "rng_mode",
+      "name": "SHF CLK",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 47,
+      "symbol": "rng_rate",
+      "name": "SHF RATE",
+      "default": 70,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 48,
+      "symbol": "rng_chaos",
+      "name": "SHF CHAOS",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 49,
+      "symbol": "rng_slew",
+      "name": "SHF SLEW",
+      "default": 15,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 50,
+      "symbol": "sloth_speed",
+      "name": "ATTR SPD",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FAST"
+        ],
+        [
+          1,
+          "SLOW"
+        ],
+        [
+          2,
+          "GLACIAL"
+        ],
+        [
+          3,
+          "EON"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 51,
+      "symbol": "sloth_bal",
+      "name": "ATTR BAL",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 52,
+      "symbol": "wog_mode",
+      "name": "WND CLK",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 53,
+      "symbol": "wog_rate",
+      "name": "WND RATE",
+      "default": 65,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 54,
+      "symbol": "wog_ego",
+      "name": "CLUSTER",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 55,
+      "symbol": "wog_lag",
+      "name": "JITTER",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 56,
+      "symbol": "m1_src",
+      "name": "M1 SRC",
+      "default": 0,
+      "min": 0,
+      "max": 13,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "LFO"
+        ],
+        [
+          2,
+          "ENV"
+        ],
+        [
+          3,
+          "SHIFT REG"
+        ],
+        [
+          4,
+          "SHIFT GATE"
+        ],
+        [
+          5,
+          "ATTR X"
+        ],
+        [
+          6,
+          "ATTR Y"
+        ],
+        [
+          7,
+          "ATTR Z"
+        ],
+        [
+          8,
+          "WND STEP"
+        ],
+        [
+          9,
+          "WND SMOOTH"
+        ],
+        [
+          10,
+          "WND JITTER"
+        ],
+        [
+          11,
+          "AT / MOD"
+        ],
+        [
+          12,
+          "VELOCITY"
+        ],
+        [
+          13,
+          "KEYTRACK"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 57,
+      "symbol": "m1_dst",
+      "name": "M1 DST",
+      "default": 0,
+      "min": 0,
+      "max": 21,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "MORPH"
+        ],
+        [
+          2,
+          "WARP"
+        ],
+        [
+          3,
+          "SPAN"
+        ],
+        [
+          4,
+          "SCAN"
+        ],
+        [
+          5,
+          "FUSE"
+        ],
+        [
+          6,
+          "BASIS"
+        ],
+        [
+          7,
+          "FIELD"
+        ],
+        [
+          8,
+          "TIME"
+        ],
+        [
+          9,
+          "FORM"
+        ],
+        [
+          10,
+          "CELL"
+        ],
+        [
+          11,
+          "FEED"
+        ],
+        [
+          12,
+          "MIX"
+        ],
+        [
+          13,
+          "SHM MIX"
+        ],
+        [
+          14,
+          "SHF RATE"
+        ],
+        [
+          15,
+          "SHF CHAOS"
+        ],
+        [
+          16,
+          "ATTR BAL"
+        ],
+        [
+          17,
+          "WND RATE"
+        ],
+        [
+          18,
+          "LEVEL"
+        ],
+        [
+          19,
+          "LFO RATE"
+        ],
+        [
+          20,
+          "SHM DECAY"
+        ],
+        [
+          21,
+          "SHM TONE"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 58,
+      "symbol": "m1_amt",
+      "name": "M1 AMT",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 59,
+      "symbol": "m1_off",
+      "name": "M1 OFF",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 60,
+      "symbol": "m2_src",
+      "name": "M2 SRC",
+      "default": 0,
+      "min": 0,
+      "max": 13,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "LFO"
+        ],
+        [
+          2,
+          "ENV"
+        ],
+        [
+          3,
+          "SHIFT REG"
+        ],
+        [
+          4,
+          "SHIFT GATE"
+        ],
+        [
+          5,
+          "ATTR X"
+        ],
+        [
+          6,
+          "ATTR Y"
+        ],
+        [
+          7,
+          "ATTR Z"
+        ],
+        [
+          8,
+          "WND STEP"
+        ],
+        [
+          9,
+          "WND SMOOTH"
+        ],
+        [
+          10,
+          "WND JITTER"
+        ],
+        [
+          11,
+          "AT / MOD"
+        ],
+        [
+          12,
+          "VELOCITY"
+        ],
+        [
+          13,
+          "KEYTRACK"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 61,
+      "symbol": "m2_dst",
+      "name": "M2 DST",
+      "default": 0,
+      "min": 0,
+      "max": 21,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "MORPH"
+        ],
+        [
+          2,
+          "WARP"
+        ],
+        [
+          3,
+          "SPAN"
+        ],
+        [
+          4,
+          "SCAN"
+        ],
+        [
+          5,
+          "FUSE"
+        ],
+        [
+          6,
+          "BASIS"
+        ],
+        [
+          7,
+          "FIELD"
+        ],
+        [
+          8,
+          "TIME"
+        ],
+        [
+          9,
+          "FORM"
+        ],
+        [
+          10,
+          "CELL"
+        ],
+        [
+          11,
+          "FEED"
+        ],
+        [
+          12,
+          "MIX"
+        ],
+        [
+          13,
+          "SHM MIX"
+        ],
+        [
+          14,
+          "SHF RATE"
+        ],
+        [
+          15,
+          "SHF CHAOS"
+        ],
+        [
+          16,
+          "ATTR BAL"
+        ],
+        [
+          17,
+          "WND RATE"
+        ],
+        [
+          18,
+          "LEVEL"
+        ],
+        [
+          19,
+          "LFO RATE"
+        ],
+        [
+          20,
+          "SHM DECAY"
+        ],
+        [
+          21,
+          "SHM TONE"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 62,
+      "symbol": "m2_amt",
+      "name": "M2 AMT",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 63,
+      "symbol": "m2_off",
+      "name": "M2 OFF",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 64,
+      "symbol": "m3_src",
+      "name": "M3 SRC",
+      "default": 0,
+      "min": 0,
+      "max": 13,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "LFO"
+        ],
+        [
+          2,
+          "ENV"
+        ],
+        [
+          3,
+          "SHIFT REG"
+        ],
+        [
+          4,
+          "SHIFT GATE"
+        ],
+        [
+          5,
+          "ATTR X"
+        ],
+        [
+          6,
+          "ATTR Y"
+        ],
+        [
+          7,
+          "ATTR Z"
+        ],
+        [
+          8,
+          "WND STEP"
+        ],
+        [
+          9,
+          "WND SMOOTH"
+        ],
+        [
+          10,
+          "WND JITTER"
+        ],
+        [
+          11,
+          "AT / MOD"
+        ],
+        [
+          12,
+          "VELOCITY"
+        ],
+        [
+          13,
+          "KEYTRACK"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 65,
+      "symbol": "m3_dst",
+      "name": "M3 DST",
+      "default": 0,
+      "min": 0,
+      "max": 21,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "MORPH"
+        ],
+        [
+          2,
+          "WARP"
+        ],
+        [
+          3,
+          "SPAN"
+        ],
+        [
+          4,
+          "SCAN"
+        ],
+        [
+          5,
+          "FUSE"
+        ],
+        [
+          6,
+          "BASIS"
+        ],
+        [
+          7,
+          "FIELD"
+        ],
+        [
+          8,
+          "TIME"
+        ],
+        [
+          9,
+          "FORM"
+        ],
+        [
+          10,
+          "CELL"
+        ],
+        [
+          11,
+          "FEED"
+        ],
+        [
+          12,
+          "MIX"
+        ],
+        [
+          13,
+          "SHM MIX"
+        ],
+        [
+          14,
+          "SHF RATE"
+        ],
+        [
+          15,
+          "SHF CHAOS"
+        ],
+        [
+          16,
+          "ATTR BAL"
+        ],
+        [
+          17,
+          "WND RATE"
+        ],
+        [
+          18,
+          "LEVEL"
+        ],
+        [
+          19,
+          "LFO RATE"
+        ],
+        [
+          20,
+          "SHM DECAY"
+        ],
+        [
+          21,
+          "SHM TONE"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 66,
+      "symbol": "m3_amt",
+      "name": "M3 AMT",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 67,
+      "symbol": "m3_off",
+      "name": "M3 OFF",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 68,
+      "symbol": "m4_src",
+      "name": "M4 SRC",
+      "default": 0,
+      "min": 0,
+      "max": 13,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "LFO"
+        ],
+        [
+          2,
+          "ENV"
+        ],
+        [
+          3,
+          "SHIFT REG"
+        ],
+        [
+          4,
+          "SHIFT GATE"
+        ],
+        [
+          5,
+          "ATTR X"
+        ],
+        [
+          6,
+          "ATTR Y"
+        ],
+        [
+          7,
+          "ATTR Z"
+        ],
+        [
+          8,
+          "WND STEP"
+        ],
+        [
+          9,
+          "WND SMOOTH"
+        ],
+        [
+          10,
+          "WND JITTER"
+        ],
+        [
+          11,
+          "AT / MOD"
+        ],
+        [
+          12,
+          "VELOCITY"
+        ],
+        [
+          13,
+          "KEYTRACK"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 69,
+      "symbol": "m4_dst",
+      "name": "M4 DST",
+      "default": 0,
+      "min": 0,
+      "max": 21,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "MORPH"
+        ],
+        [
+          2,
+          "WARP"
+        ],
+        [
+          3,
+          "SPAN"
+        ],
+        [
+          4,
+          "SCAN"
+        ],
+        [
+          5,
+          "FUSE"
+        ],
+        [
+          6,
+          "BASIS"
+        ],
+        [
+          7,
+          "FIELD"
+        ],
+        [
+          8,
+          "TIME"
+        ],
+        [
+          9,
+          "FORM"
+        ],
+        [
+          10,
+          "CELL"
+        ],
+        [
+          11,
+          "FEED"
+        ],
+        [
+          12,
+          "MIX"
+        ],
+        [
+          13,
+          "SHM MIX"
+        ],
+        [
+          14,
+          "SHF RATE"
+        ],
+        [
+          15,
+          "SHF CHAOS"
+        ],
+        [
+          16,
+          "ATTR BAL"
+        ],
+        [
+          17,
+          "WND RATE"
+        ],
+        [
+          18,
+          "LEVEL"
+        ],
+        [
+          19,
+          "LFO RATE"
+        ],
+        [
+          20,
+          "SHM DECAY"
+        ],
+        [
+          21,
+          "SHM TONE"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 70,
+      "symbol": "m4_amt",
+      "name": "M4 AMT",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 71,
+      "symbol": "m4_off",
+      "name": "M4 OFF",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 72,
+      "symbol": "lfo_on",
+      "name": "LFO ON",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 73,
+      "symbol": "rng_on",
+      "name": "SHF ON",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 74,
+      "symbol": "sloth_on",
+      "name": "ATTR ON",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 75,
+      "symbol": "wog_on",
+      "name": "WND ON",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 76,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "GENERATOR",
+      "controls": [
+        "@bank",
+        "@patch",
+        "algorithm",
+        "basis",
+        "morph",
+        "warp",
+        "span",
+        "scan"
+      ]
+    },
+    {
+      "title": "PROCESSOR",
+      "controls": [
+        "fuse",
+        "field",
+        "time",
+        "form",
+        "cell",
+        "seed",
+        "feed",
+        "mix"
+      ]
+    },
+    {
+      "title": "SHIMMER",
+      "controls": [
+        "shimmer_on",
+        "shimmer_mix",
+        "shimmer_pitch",
+        "shimmer_decay",
+        "shimmer_tone",
+        "sync",
+        "proc_mode",
+        "gain"
+      ]
+    },
+    {
+      "title": "VCA / PLAY",
+      "controls": [
+        "mode",
+        "level",
+        "attack",
+        "release",
+        "glide",
+        "octave",
+        "key_track",
+        "tune_fine"
+      ]
+    },
+    {
+      "title": "MOD SOURCE",
+      "controls": [
+        "lfo_on",
+        "mod_norm",
+        "lfo_rate",
+        "lfo_wave",
+        "lfo_depth",
+        "env_depth",
+        "velocity",
+        "at_depth"
+      ]
+    },
+    {
+      "title": "MOD QUICK",
+      "controls": [
+        "mod_morph",
+        "mod_basis",
+        "mod_field",
+        "mod_time",
+        "mod_form",
+        "shimmer_on",
+        "mix",
+        "gain"
+      ]
+    },
+    {
+      "title": "SHIFT / ATTRACT",
+      "controls": [
+        "rng_on",
+        "rng_mode",
+        "rng_rate",
+        "rng_chaos",
+        "rng_slew",
+        "sloth_on",
+        "sloth_speed",
+        "sloth_bal"
+      ]
+    },
+    {
+      "title": "WANDER",
+      "controls": [
+        "wog_on",
+        "wog_mode",
+        "wog_rate",
+        "wog_ego",
+        "wog_lag",
+        "rng_on",
+        "sloth_on",
+        "gain"
+      ]
+    },
+    {
+      "title": "MATRIX 1-2",
+      "controls": [
+        "m1_src",
+        "m1_dst",
+        "m1_amt",
+        "m1_off",
+        "m2_src",
+        "m2_dst",
+        "m2_amt",
+        "m2_off"
+      ]
+    },
+    {
+      "title": "MATRIX 3-4",
+      "controls": [
+        "m3_src",
+        "m3_dst",
+        "m3_amt",
+        "m3_off",
+        "m4_src",
+        "m4_dst",
+        "m4_amt",
+        "m4_off"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Stereo soundscape and texture synth: 24 generator algorithms across 3 banks",
+    "(ORIGIN, ABYSS, XENOS incl. Scanned, Stochastic Walk, Terrain, Shift-Reg Chaos, Dual Drone, Organismic, CMOS),",
+    "Shift-Reg/Attractor/Wander mods, 4-slot Matrix, selectable Chamber/Diffuse/BBD Taps & Shimmer."
+  ]
+}

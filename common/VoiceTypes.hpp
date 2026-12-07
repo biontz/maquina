@@ -44,6 +44,8 @@ constexpr uint8_t kBl101Voice = 25;     // Maquina BL-101 (s1vave/bl101/engine/,
 constexpr uint8_t kBl101FxVoice = 26;   // Maquina BL-101 FX (S1Vave's chorus, delay, reverb, lo-fi)
 constexpr uint8_t kLa50Voice = 27;      // Maquina LA-50 (lasynth/la50/engine/, LA synthesis playing D-50 patches)
 constexpr uint8_t kStringsVoice = 28;   // Maquina Strings (stringmachine/strings/engine/, string machine + wavetables)
+constexpr uint8_t kAetherVoice = 29;    // Maquina Aether (soundscape/aether/engine/, stereo texture synth + shimmer)
+constexpr uint8_t kAetherFxVoice = 30;  // Maquina Aether FX (soundscape/aether/engine/, spatial + freq-shift + shimmer FX)
 // the LXR-02 voices (EngineHost); everything else is a Maquina port of another device
 inline bool isLxrVoice(uint8_t voice) { return voice < kDredrumVoice; }
 inline bool isOneiroi(uint8_t voice) { return voice == kOneiroiVoice || voice == kOneiroiFxVoice; }
@@ -54,6 +56,7 @@ inline bool isAcida(uint8_t voice) { return voice == kAcidaVoice || voice == kAc
 inline bool isBl101(uint8_t voice) { return voice == kBl101Voice || voice == kBl101FxVoice; }
 inline bool isLa50(uint8_t voice) { return voice == kLa50Voice; }
 inline bool isStrings(uint8_t voice) { return voice == kStringsVoice; }
+inline bool isAether(uint8_t voice) { return voice == kAetherVoice || voice == kAetherFxVoice; }
 // voices built from 3 channels/oscillators with their own random ROLL/RND
 // switches; no extra (LXR) parameters
 inline bool hasChannels(uint8_t voice) { return voice == kDredrumVoice || voice == kPlethoraVoice; }

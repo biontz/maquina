@@ -1,0 +1,61 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:bl101-fx",
+ "name": "Chain",
+ "patches": [
+  {
+   "name": "Dotted Hall",
+   "controls": {
+    "chorus_mode": 0,
+    "dly_level": 100,
+    "dly_time": 116,
+    "dly_feedback": 94,
+    "dly_sync": 1,
+    "rev_level": 119,
+    "rev_time": 115,
+    "rev_type": 3,
+    "rev_predelay": 20,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Dotted Spring",
+   "controls": {
+    "chorus_mode": 0,
+    "dly_level": 115,
+    "dly_time": 116,
+    "dly_feedback": 68,
+    "dly_sync": 1,
+    "rev_level": 108,
+    "rev_time": 100,
+    "rev_type": 5,
+    "rev_predelay": 20,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Triplet Plate Chorus",
+   "controls": {
+    "chorus_mode": 1,
+    "dly_level": 87,
+    "dly_time": 108,
+    "dly_feedback": 88,
+    "dly_sync": 1,
+    "rev_level": 80,
+    "rev_time": 93,
+    "rev_type": 4,
+    "rev_predelay": 64,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:acida-fx",
+ "name": "Chain",
+ "patches": [
+  {
+   "name": "Full Chain",
+   "controls": {
+    "dist_on": 1,
+    "dist_amount": 60,
+    "dist_shape": 30,
+    "pcf_on": 1,
+    "pcf_freq": 60,
+    "pcf_reso": 64,
+    "pcf_amount": 50,
+    "pcf_wave": 9,
+    "pcf_decay": 80,
+    "pcf_mode": 0,
+    "comp_on": 1,
+    "comp_amount": 80,
+    "comp_threshold": 50,
+    "delay_on": 1,
+    "delay_send": 90,
+    "delay_steps": 3,
+    "delay_mode": 1,
+    "delay_feedback": 70,
+    "delay_pan": 0,
+    "gain": 0
+   }
+  }
+ ]
+}

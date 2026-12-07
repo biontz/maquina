@@ -38,9 +38,11 @@ constexpr size_t kPresetExtLen = sizeof(kPresetExt) - 1;
 // ---------------------------------------------------------------------------
 // categories and tags
 
+constexpr int kMaxVoiceCategories = 16;
+
 struct VoiceCategories {
     const char* voice;
-    const char* names[10];
+    const char* names[kMaxVoiceCategories];
 };
 static const VoiceCategories kPresetCategories[] = {
     { "kick", { "808", "909", "Acoustic", "Sub", "FM", "Distorted", "Lo-Fi", "FX" } },
@@ -61,6 +63,10 @@ static const VoiceCategories kPresetCategories[] = {
     { "bl101_fx", { "Chorus", "Delay", "Reverb", "Lo-Fi", "Chain" } },
     { "la50", { "Pad", "Brass", "Bass", "Bell", "Lead", "Keys", "Strings", "FX", "Imported" } },
     { "strings", { "Ensemble", "Wave", "Hybrid", "Experimental" } },
+    { "aether", { "Drone", "Texture", "Pad", "Chords", "Shimmer", "Metallic", "FX",
+                  "Techno Atmos", "Underwater", "Sub & Bass", "Rhythmic", "Organic",
+                  "Sci-Fi", "Dark" } },
+    { "aether_fx", { "Chamber", "Diffuse", "Shimmer", "Shifter", "Comb", "Filter", "Space" } },
 };
 static const char* const kPresetTags[] = { "short", "long", "punchy", "boomy", "soft", "bright", "dark",
                                            "clean", "dirty", "metallic", "noisy", "pitched", "lo-fi",

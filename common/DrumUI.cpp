@@ -19,6 +19,9 @@
 // AMOUNT, RANDOM, UNDO/REDO; Randomizer.hpp oneiroiRandomize).
 //
 // SPDX-License-Identifier: GPL-3.0-only
+#if defined(__linux__) && !defined(DISTRHO_OS_MAC)
+#include "ui/LinuxDisplay.hpp"
+#endif
 #include "DistrhoUI.hpp"
 
 #include <algorithm>
@@ -40,6 +43,13 @@
 
 #include "ExtraParams.hpp"
 #include "Randomizer.hpp"
+#if defined(_WIN32)
+#include <windows.h>
+#include <shellapi.h>
+#else
+#include <sys/wait.h>
+#include <unistd.h>
+#endif
 #ifdef DISTRHO_OS_MAC
 #include <objc/message.h>
 #include <objc/runtime.h>
@@ -51,6 +61,7 @@
 #include "ProgramMap.hpp"
 #include "VoiceTables.generated.hpp"
 #include "StringsUnits.hpp" // Maquina Strings: step -> Hz / s / ct (stringmachine/strings/engine/)
+#include "AetherUnits.hpp"  // Maquina Aether / Aether FX: units & algorithm metadata
 
 START_NAMESPACE_DISTRHO
 
@@ -181,6 +192,60 @@ bool stringsValueText(const VoiceParam& p, int iv, char* buf, size_t n)
     else if (is("fx_slow")) { fmtTrim(num, sizeof num, su::fxSlowHz(iv), 2); std::snprintf(buf, n, "%s Hz", num); }
     else if (is("fx_fast")) hz(su::fxFastHz(iv));
     else if (is("register")) std::snprintf(buf, n, "%s %d", su::kStationNames[su::nearestStation(iv)], iv);
+    else return false;
+    return true;
+}
+
+// Maquina Aether / Aether FX: physical units readout (AetherUnits.hpp)
+bool aetherValueText(const VoiceParam& p, int iv, bool syncOn, bool rngClocked, bool wogClocked, int algoIdx,
+                     char* buf, size_t n)
+{
+    namespace au = maquina::aether;
+    char num[24];
+    auto is = [&](const char* sym) { return std::strcmp(p.symbol, sym) == 0; };
+    auto hz = [&](double f) {
+        if (f >= 1000.0) { fmtTrim(num, sizeof num, f / 1000.0, 1); std::snprintf(buf, n, "%s kHz", num); return; }
+        fmtTrim(num, sizeof num, f, f < 0.1 ? 2 : f < 10.0 ? 1 : 0);
+        std::snprintf(buf, n, "%s Hz", num);
+    };
+    auto seconds = [&](double t) {
+        if (t < 1.0) { std::snprintf(buf, n, "%.0f ms", t * 1000.0); return; }
+        fmtTrim(num, sizeof num, t, 1);
+        std::snprintf(buf, n, "%s s", num);
+    };
+    if (is("basis") || is("shimmer_pitch")) std::snprintf(buf, n, "%+d st", iv);
+    else if (is("octave")) std::snprintf(buf, n, "%+d", iv);
+    else if (is("tune_fine")) std::snprintf(buf, n, "%+d ct", iv);
+    else if (is("in_gain")) std::snprintf(buf, n, "%+d dB", iv);
+    else if (is("attack")) seconds(au::logValue(au::kAttackCurve, iv));
+    else if (is("release")) seconds(au::logValue(au::kReleaseCurve, iv));
+    else if (is("glide")) { if (iv <= 0) std::snprintf(buf, n, "OFF"); else seconds(au::glideSeconds(iv)); }
+    else if (is("lfo_rate")) hz(au::logValue(au::kLfoRateCurve, iv));
+    else if (is("rng_rate")) {
+        if (rngClocked) std::snprintf(buf, n, "%s", au::kSyncDivs[au::rateSyncDivIndex(iv)].label);
+        else hz(au::logValue(au::kRngRateCurve, iv));
+    } else if (is("wog_rate")) {
+        if (wogClocked) std::snprintf(buf, n, "%s", au::kSyncDivs[au::rateSyncDivIndex(iv)].label);
+        else hz(au::logValue(au::kWogRateCurve, iv));
+    } else if (is("scan") && algoIdx == 20 && rngClocked) {
+        std::snprintf(buf, n, "%s", au::kSyncDivs[au::scanSyncDivIndex(float(iv) * 0.01f)].label);
+    } else if (is("time")) {
+        if (syncOn) std::snprintf(buf, n, "%s", au::kSyncDivs[au::syncDivIndex(iv)].label);
+        else seconds(au::logValue(au::kTimeCurve, iv));
+    } else if (is("field")) {
+        if (iv == 0) std::snprintf(buf, n, "FLAT");
+        else {
+            const float f = au::fieldCutoffHz(float(iv) * 0.01f);
+            if (f >= 1000.0f) { fmtTrim(num, sizeof num, f / 1000.0, 1); std::snprintf(buf, n, "%s %sk", iv < 0 ? "LP" : "HP", num); }
+            else std::snprintf(buf, n, "%s %.0f", iv < 0 ? "LP" : "HP", f);
+        }
+    } else if (is("cell")) {
+        if (iv == 0) std::snprintf(buf, n, "0 Hz");
+        else {
+            const float f = au::cellShiftHz(float(iv) * 0.01f);
+            std::snprintf(buf, n, std::fabs(f) < 10.f ? "%+.1f Hz" : "%+.0f Hz", f);
+        }
+    } else if (is("shimmer_tone")) hz(au::shimmerToneHz(iv));
     else return false;
     return true;
 }
@@ -393,6 +458,7 @@ struct Ctl {
     Rgb ledRgb {};
     bool led = false, bigLabel = false;
     uint8_t cols = 0; // Seg: options per row (0: all in one row)
+    uint8_t tabGroup = 0; // Aether Row 4 tab filter: 0 = always, 1 = CHAOS MOD, 2 = MOD MATRIX
     const char* const* segLabels = nullptr; // Seg: shown instead of the parameter's labels
     int alt = -1; // Befaco: the parameter this control edits while SHIFT is latched
     // Cluster: a row of n items (LEDs or colour dots) at xs[], picking a value of the bank
@@ -729,10 +795,10 @@ void uiConfSet(const char* key, const std::string& value)
     }
 }
 
-// macOS: sizes are in points, the zoom is relative to the size in points (the
-// Retina factor is applied on top, per screen); stored under its own key, as
-// "zoom" used to hold a size in pixels there (zoom=2.00 = 100% on Retina)
-#ifdef DISTRHO_OS_MAC
+// macOS & Linux: zoom is relative to the logical size in points/units (the
+// active monitor's backing scale is applied on top via pointScale()), stored
+// under "zoom_points" so legacy pixel-scaled "zoom" values don't double-scale.
+#if defined(DISTRHO_OS_MAC) || defined(__linux__)
 constexpr const char* kZoomKey = "zoom_points";
 #else
 constexpr const char* kZoomKey = "zoom";
@@ -804,11 +870,15 @@ public:
         loadPresetList();
 
         const int saved = loadZoom();
-       #ifdef DISTRHO_OS_MAC
-        fZoom = saved >= 0 ? saved : nearestZoom(1.0); // the Retina factor is in pointScale()
+       #if defined(DISTRHO_OS_MAC)
+        fDesiredZoom = saved >= 0 ? saved : nearestZoom(1.0); // the Retina factor is in pointScale()
+       #elif defined(__linux__)
+        refreshLinuxMonitor(true);
+        fDesiredZoom = saved >= 0 ? saved : nearestZoom(1.0); // monitor scale is in pointScale()
        #else
-        fZoom = saved >= 0 ? saved : nearestZoom(desktopScale(getScaleFactor()));
+        fDesiredZoom = saved >= 0 ? saved : nearestZoom(desktopScale(getScaleFactor()));
        #endif
+        fZoom = fDesiredZoom;
         fDrawerOpen = loadDrawerOpen();
         fHeight = layoutHeight();
         applyConstraints();
@@ -831,25 +901,63 @@ public:
         fHeight = layoutHeight();
         applyConstraints();
         applyZoom();
+       #if defined(__linux__) && !defined(DISTRHO_OS_MAC)
+        fLinuxSyncState = 1;
+        fLastLinuxProbe = std::chrono::steady_clock::now();
+       #endif
         repaint();
     }
 
-    // pixels per point: the screen's backing scale on macOS (2 on Retina, 1 on
-    // most external screens; it changes when the window moves between them),
-    // 1 elsewhere (there the zoom already includes the desktop scale)
+    // pixels per logical layout unit: the screen's backing scale on macOS (2 on
+    // Retina, 1 on non-Retina) and on Linux/Omarchy (per-monitor Hyprland/XRandR
+    // effective scale), 1 elsewhere (where zoom includes the desktop scale).
     double pointScale() const
     {
        #ifdef DISTRHO_OS_MAC
         const double s = getScaleFactor();
         return s > 0.0 ? s : 1.0;
+       #elif defined(__linux__)
+        return fLinuxMon.scale > 0.0 ? fLinuxMon.scale : 1.0;
        #else
         return 1.0;
        #endif
     }
 
+    bool activeScreenVisibleSize(double& w, double& h) const
+    {
+       #ifdef DISTRHO_OS_MAC
+        return screenVisibleSize(getWindow().getNativeWindowHandle(), w, h);
+       #elif defined(__linux__)
+        if (fLinuxMon.visW > 0.0 && fLinuxMon.visH > 0.0) {
+            w = fLinuxMon.visW;
+            h = fLinuxMon.visH;
+            return true;
+        }
+        return false;
+       #else
+        (void)w; (void)h;
+        return false;
+       #endif
+    }
+
+   #if defined(__linux__) && !defined(DISTRHO_OS_MAC)
+    bool refreshLinuxMonitor(bool initial)
+    {
+        ::maquina_ui::LinuxMonitorMetrics m;
+        const uintptr_t win = initial ? 0 : getWindow().getNativeWindowHandle();
+        fLinuxProbe.probe(win, desktopScale(getScaleFactor()), m);
+        const bool changed = std::fabs(m.scale - fLinuxMon.scale) > 0.01 ||
+                             std::fabs(m.visW - fLinuxMon.visW) > 1.0 ||
+                             std::fabs(m.visH - fLinuxMon.visH) > 1.0;
+        fLinuxMon = m;
+        fLastLinuxProbe = std::chrono::steady_clock::now();
+        return changed;
+    }
+   #endif
+
     // pixels per layout unit for drawing and mouse input: from the window's
     // actual size, width and height, so the whole editor stays visible when
-    // the host or macOS makes the window smaller than the zoom asked for
+    // the host or OS makes the window smaller than the zoom asked for
     // (e.g. a zoom taller than the screen)
     float drawScale() const
     {
@@ -866,26 +974,37 @@ public:
 
     void applyZoom()
     {
-       #ifdef DISTRHO_OS_MAC
-        // macOS keeps a window on its screen and the host clips a bigger view:
-        // use the largest zoom that fits the screen (title bar included)
-        double sw, sh;
-        if (screenVisibleSize(getWindow().getNativeWindowHandle(), sw, sh))
-            while (fZoom > 0 && (kWidth * kZooms[fZoom] > sw - 16.0 || fHeight * kZooms[fZoom] > sh - 40.0))
-                --fZoom;
-       #endif
+        int zIdx = fDesiredZoom;
+        // Keep the editor inside the active screen (macOS & Linux/Omarchy):
+        // clamp temporarily without discarding fDesiredZoom so moving back to
+        // a larger monitor or closing the drawer restores the user's zoom.
+        double sw = 0.0, sh = 0.0;
+        if (activeScreenVisibleSize(sw, sh)) {
+           #ifdef DISTRHO_OS_MAC
+            constexpr double kPadH = 40.0;
+           #else
+            // Linux: reserved[] already subtracts top/bottom bars, so only leave room for the host titlebar
+            constexpr double kPadH = 34.0;
+           #endif
+            while (zIdx > 0 && (kWidth * kZooms[zIdx] > sw - 16.0 || fHeight * kZooms[zIdx] > sh - kPadH))
+                --zIdx;
+        }
+        fZoom = zIdx;
         const double z = kZooms[fZoom] * pointScale();
         setSize(uint(std::lround(kWidth * z)), uint(std::lround(fHeight * z)));
     }
 
 protected:
     // ------------------------------------------------------- screen changes
-    // macOS: the window moved to a screen with another backing scale. The
-    // size in points stays; the size in pixels follows on the next idle (not
-    // from inside the configure event that reported the change).
+    // macOS & Linux: the window moved to a screen with another backing scale
+    // (e.g. Retina <-> non-Retina, or Omarchy eDP-1 2x <-> DP-5 1x). Re-size
+    // on the next idle (not from inside the configure callback).
     void uiScaleFactorChanged(double) override
     {
-       #ifdef DISTRHO_OS_MAC
+       #if defined(DISTRHO_OS_MAC)
+        fRescale = true;
+       #elif defined(__linux__)
+        fLastLinuxProbe = {};
         fRescale = true;
        #endif
     }
@@ -893,18 +1012,62 @@ protected:
     void uiIdle() override
     {
        #ifdef DISTRHO_OS_MAC
-        // a new screen scale, however it came (window moved, or the host put
-        // a new view onto a screen other than the main one): size again
+        // a new screen scale or screen visible size (window moved between
+        // Retina & non-Retina or differently sized monitors): size again
         const double sc = pointScale();
-        if (sc != fLastScale) {
+        double sw = 0.0, sh = 0.0;
+        activeScreenVisibleSize(sw, sh);
+        if (sc != fLastScale || std::fabs(sw - fLastVisW) > 1.0 || std::fabs(sh - fLastVisH) > 1.0) {
             fLastScale = sc;
+            fLastVisW = sw;
+            fLastVisH = sh;
             fRescale = true;
+        }
+       #elif defined(__linux__)
+        const auto now = std::chrono::steady_clock::now();
+        if (now - fLastLinuxProbe >= std::chrono::milliseconds(200)) {
+            if (refreshLinuxMonitor(false)) {
+                fRescale = true;
+            } else if (fLinuxMon.embedded && fLinuxMon.parentW > 64 && fLinuxMon.parentH > 64) {
+                const int dw = std::abs(fLinuxMon.parentW - int(getWidth()));
+                const int dh = std::abs(fLinuxMon.parentH - int(getHeight()));
+                if (dw > 4 || dh > 4) {
+                    if (fLinuxSyncState == 1) {
+                        // Host may have raced our monitor-move resize (e.g. Bitwig scaling 1x->2x right after):
+                        // re-request our desired size once so the host container settles cleanly.
+                        fLinuxSyncState = 2;
+                        applyConstraints();
+                        applyZoom();
+                        repaint();
+                    } else {
+                        // Host kept or resized its own container (e.g. user dragged host window edge or host
+                        // ignored/clamped request_resize): fit our child GL view to the host container so
+                        // there is never a black L-shaped void.
+                        fLinuxSyncState = 0;
+                        fLinuxProbe.resizeChildWindow(getWindow().getNativeWindowHandle(),
+                                                      unsigned(fLinuxMon.parentW), unsigned(fLinuxMon.parentH));
+                        const double sc = pointScale();
+                        if (sc > 0.0 && fHeight > 0.f) {
+                            const double eff = std::min(double(fLinuxMon.parentW) / (kWidth * sc),
+                                                        double(fLinuxMon.parentH) / (fHeight * sc));
+                            fZoom = nearestZoom(eff);
+                        }
+                        repaint();
+                    }
+                } else {
+                    fLinuxSyncState = 0;
+                }
+            }
         }
        #endif
         if (fRescale) {
             fRescale = false;
             applyConstraints();
             applyZoom();
+           #if defined(__linux__) && !defined(DISTRHO_OS_MAC)
+            fLinuxSyncState = 1;
+            fLastLinuxProbe = std::chrono::steady_clock::now();
+           #endif
             repaint();
         }
     }
@@ -990,6 +1153,17 @@ protected:
         const VoiceParam& p = paramAt(voiceDef(), i);
         const int iv = int(std::lround(v));
         if (maquina::isStrings(voiceDef().voice) && stringsValueText(p, iv, buf, n)) return;
+        if (maquina::isAether(voiceDef().voice)) {
+            const int sp = findParam("sync");
+            const int rp = findParam("rng_mode");
+            const int wp = findParam("wog_mode");
+            const int ap = findParam("algorithm");
+            const bool syncOn = sp >= 0 && intOf(sp) != 0;
+            const bool rngClk = rp >= 0 && intOf(rp) != 0;
+            const bool wogClk = wp >= 0 && intOf(wp) != 0;
+            const int algoIdx = ap >= 0 ? intOf(ap) : 0;
+            if (aetherValueText(p, iv, syncOn, rngClk, wogClk, algoIdx, buf, n)) return;
+        }
         if (p.kind == ParamKind::Int && !std::strcmp(p.symbol, "osc_pitch")) {
             std::snprintf(buf, n, "%+.1f st", double(iv) / 10.0); // Oneiroi: tenths of a semitone
         } else if (!std::strcmp(p.symbol, "env_attack")) { // Oneiroi's envelope (OneiroiControls.hpp)
@@ -1022,6 +1196,8 @@ protected:
             if (const char* want = std::getenv("MAQUINA_UI_PRESET"))
                 for (size_t i = 0; i < fPresets.size(); ++i)
                     if (!fPresets[i].user && strcasecmp(fPresets[i].name.c_str(), want) == 0) { loadPreset(int(i)); break; }
+            if (const char* tab = std::getenv("MAQUINA_AETHER_TAB"))
+                fAetherTab = std::atoi(tab) ? 1 : 0;
         }
         const float s = drawScale();
         scale(s, s);
@@ -1073,9 +1249,20 @@ protected:
         if (L.la50.used) drawLa50New();
         if (L.lxr.used) drawLxrStrip();
         if (L.bf.used) drawBefacoPanel();
-        if (L.oled.w > 0) drawDredrumOled();
+        if (L.oled.w > 0) {
+            if (maquina::isAether(voiceDef().voice)) drawAetherOled();
+            else drawDredrumOled();
+        }
+        if (maquina::isAether(voiceDef().voice)) {
+            drawAetherBadges();
+            if (voiceDef().voice == maquina::kAetherVoice) drawAetherModStrip();
+        }
+        drawPanelFooter();
         for (const Graph& g : fGraphs) drawGraph(g);
-        for (const Ctl& c : fCtls) drawCtlNew(c);
+        for (const Ctl& c : fCtls) {
+            if (c.tabGroup != 0 && int(c.tabGroup) != (fAetherTab + 1)) continue;
+            drawCtlNew(c);
+        }
         if (!L.noDrawer) drawDrawerNew();
     }
 
@@ -1459,19 +1646,25 @@ protected:
                 useFace(*this, "mono");
                 break;
             }
-            if (kTheme == ThemeId::Erica) { // DREDRUM / 8-BIT PERCUSSION · 3 OSC
+            if (kTheme == ThemeId::Erica) { // DREDRUM or AETHER / AETHER FX
                 const float top = d.b.y + (d.b.h - 52) / 2;
+                const bool aether = maquina::isAether(voiceDef().voice);
+                const bool aetherFx = voiceDef().voice == maquina::kAetherFxVoice;
                 useFace(*this, "pixel-b");
-                fontPx(*this, 30);
-                textLetterSpacing(30 * 0.02f);
+                fontPx(*this, aether ? 34.f : 30.f);
+                textLetterSpacing((aether ? 34.f : 30.f) * 0.02f);
                 textAlign(ALIGN_LEFT | ALIGN_MIDDLE);
                 fillColor(col({ 0xff, 0xff, 0xff }));
-                text(d.b.x, top + 15, "DREDRUM", nullptr);
+                text(d.b.x, top + 15, aether ? "AETHER" : "DREDRUM", nullptr);
                 useFace(*this, "print");
                 fontPx(*this, 12);
-                textLetterSpacing(12 * 0.16f);
+                textLetterSpacing(12 * 0.14f);
                 fillColor(col({ 0xbd, 0xbd, 0xbd }));
-                text(d.b.x, top + 30 + 8 + 7, "8-BIT PERCUSSION \xc2\xb7 3 OSC", nullptr);
+                char subBuf[40];
+                if (!aether) std::snprintf(subBuf, sizeof subBuf, "8-BIT PERCUSSION \xc2\xb7 3 OSC");
+                else if (aetherFx) std::snprintf(subBuf, sizeof subBuf, "FX \xc2\xb7 STEREO SPACE");
+                else std::snprintf(subBuf, sizeof subBuf, "TEXTURE VOICE \xc2\xb7 %d ALGOS", maquina::aether::kNumAlgos);
+                text(d.b.x, top + 30 + 8 + 7, subBuf, nullptr);
                 textLetterSpacing(0);
                 useFace(*this, "mono");
                 break;
@@ -1876,7 +2069,11 @@ protected:
     // the display follows the last parameter touched: its page and half
     void lxrTouch(uint32_t param)
     {
-        if (layout().oled.w > 0) { // Dredrum: the OLED shows the oscillator touched last
+        if (layout().oled.w > 0) {
+            if (maquina::isAether(voiceDef().voice)) {
+                fAetherLast = int(param);
+                return;
+            }
             const char* sym = paramAt(voiceDef(), param).symbol;
             if (!std::strncmp(sym, "osc", 3) && sym[3] >= '1' && sym[3] <= '3') fDreOsc = sym[3] - '1';
             return;
@@ -2500,29 +2697,94 @@ protected:
         char buf[48];
         valueText(c.param, buf, sizeof buf);
         const Rgb white { 0xf2, 0xf2, 0xf2 }, val { 0xbd, 0xbd, 0xbd };
+        const VoiceParam& vp = paramAt(voiceDef(), c.param);
         switch (c.look) {
-        case Ctl::ErKnob:
-            drawErKnob(*this, c.ax, c.ay, c.size, valueFraction(c.param), hot);
+        case Ctl::ErKnob: {
+            const bool bip = maquina::isAether(voiceDef().voice) && vp.kind == ParamKind::Int && vp.offset < 0 &&
+                             std::strcmp(vp.symbol, "gain") != 0 && std::strcmp(vp.symbol, "in_gain") != 0;
+            drawErKnob(*this, c.ax, c.ay, c.size, valueFraction(c.param), hot, bip);
             erText(c.label, c.ax, c.labelY, c.n ? 11.f : 13.f, white, "print");
             erText(buf, c.ax, c.valueY, 11, val, "pixel", ALIGN_CENTER, 0);
             break;
+        }
         case Ctl::ErButton:
-            drawErButton(*this, c.ax, c.ay, c.size, fValues[c.param] >= 0.5f, hot);
-            erText(c.label, c.ax, c.labelY, 11, white, "print");
+            if (c.n == 1) { // Compact Erica inline header ON/OFF pill (Aether LFO / Shift Reg / Attractor / Wander)
+                const bool on = fValues[c.param] >= 0.5f;
+                beginPath();
+                roundedRect(c.x, c.y, c.w, c.h, 2.f);
+                fillColor(col(on ? Rgb { 0x1b, 0x1b, 0x1b } : Rgb { 0x11, 0x11, 0x11 }));
+                fill();
+                strokeColor(col(hot ? Rgb { 0xff, 0xff, 0xff } : (on ? Rgb { 0x8e, 0x8e, 0x8e } : Rgb { 0x3e, 0x3e, 0x3e })));
+                strokeWidth(1.f);
+                stroke();
+                const float lx = c.x + 9.f, ly = c.ay;
+                if (on) {
+                    beginPath();
+                    circle(lx, ly, 6.5f);
+                    fillPaint(radialGradient(lx, ly, 1.5f, 6.5f, Color(1.f, 1.f, 1.f, 0.55f), Color(1.f, 1.f, 1.f, 0.f)));
+                    fill();
+                }
+                beginPath();
+                circle(lx, ly, 3.f);
+                fillColor(col(on ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0x3a, 0x3a, 0x3a }));
+                fill();
+                char plbl[16];
+                if (c.label) std::snprintf(plbl, sizeof plbl, "%s %s", c.label, on ? "ON" : "OFF");
+                else std::snprintf(plbl, sizeof plbl, "%s", on ? "ON" : "OFF");
+                erText(plbl, c.x + 15.f + (c.w - 17.f) * 0.5f, c.ay + 0.5f, 9.5f,
+                       on ? Rgb { 0xf4, 0xf4, 0xf4 } : Rgb { 0x6e, 0x6e, 0x6e }, "pixel", ALIGN_CENTER, 0.03f);
+            } else {
+                drawErButton(*this, c.ax, c.ay, c.size, fValues[c.param] >= 0.5f, hot);
+                erText(c.label, c.ax, c.labelY, 11, white, "print");
+            }
             break;
-        case Ctl::ErBat: { // MODE: TRIG / GATE
+        case Ctl::ErBat: { // 2-position bat toggle (TRIG/GATE, GATE/DRONE, STEREO/MONO)
             const int cur = intOf(int(c.param));
+            const char* topLbl = (vp.labels && vp.numLabels >= 2) ? vp.labels[0] : "TRIG";
+            const char* botLbl = (vp.labels && vp.numLabels >= 2) ? vp.labels[1] : "GATE";
             erText(c.label, c.labelX, c.labelY, 13, white, "print");
             drawErBat(*this, c.ax, c.ay, cur != 0, hot);
-            erText("TRIG", c.ax - 17, c.ay - 12, 11, cur == 0 ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0x8a, 0x8a, 0x8a }, "print", ALIGN_RIGHT);
-            erText("GATE", c.ax - 17, c.ay + 12, 11, cur == 1 ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0x8a, 0x8a, 0x8a }, "print", ALIGN_RIGHT);
+            erText(topLbl, c.ax - 17, c.ay - 12, 11, cur == 0 ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0x8a, 0x8a, 0x8a }, "print", ALIGN_RIGHT);
+            erText(botLbl, c.ax - 17, c.ay + 12, 11, cur == 1 ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0x8a, 0x8a, 0x8a }, "print", ALIGN_RIGHT);
             break;
         }
-        case Ctl::LxrSel: { // the wave: [o] OLED window [o]
+        case Ctl::LxrSel: { // [o] OLED window [o], optional label above (Aether BANK 1 / PROC)
+            if (c.label) {
+                char hdr[24];
+                if (maquina::isAether(voiceDef().voice) && !std::strcmp(vp.symbol, "algorithm")) {
+                    const auto& info = maquina::aether::algoInfo(intOf(int(c.param)));
+                    std::snprintf(hdr, sizeof hdr, "BANK %d", int(info.bank));
+                    erText(hdr, c.ax, c.labelY, 12, white, "print");
+                    std::snprintf(buf, sizeof buf, "%s", info.bankName);
+                } else {
+                    erText(c.label, c.ax, c.labelY, 12, white, "print");
+                }
+            }
             drawErButton(*this, c.ax - c.bw / 2 - 12.5f, c.ay, 13, false, false);
             drawErButton(*this, c.ax + c.bw / 2 + 12.5f, c.ay, 13, false, false);
             drawErOled(*this, c.ax - c.bw / 2, c.ay - c.bh / 2, c.bw, c.bh, hot);
-            erText(buf, c.ax, c.ay + 1, 12, { 0xff, 0xff, 0xff }, "pixel", ALIGN_CENTER, 0.06f);
+            erText(buf, c.ax, c.ay + 1, 11.5f, { 0xff, 0xff, 0xff }, "pixel", ALIGN_CENTER, 0.05f);
+            break;
+        }
+        case Ctl::Window: { // Aether Erica monochrome OLED selector window (proc_mode, sloth_speed, M1..M4 SRC/DST)
+            if (maquina::isAether(voiceDef().voice) && !std::strcmp(vp.symbol, "proc_mode") && intOf(int(c.param)) == 0) {
+                const int ap = findParam("algorithm");
+                const auto& info = maquina::aether::algoInfo(ap >= 0 ? intOf(ap) : 0);
+                std::snprintf(buf, sizeof buf, "AUTO\xc2\xb7%s",
+                              info.proc == maquina::aether::ProcMode::Chamber ? "CHM" : "DIF");
+            }
+            const float x = c.ax - c.bw / 2, y = c.ay - c.bh / 2;
+            drawErOled(*this, x, y, c.bw, c.bh, hot);
+            const bool active = std::strcmp(buf, "Off") != 0;
+            const float fpx = std::strlen(buf) >= 9 ? 9.5f : 10.5f;
+            erText(buf, c.ax - 5, c.ay + 1, fpx, active ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0x78, 0x78, 0x78 },
+                   "pixel", ALIGN_CENTER, 0.02f);
+            const float ax = x + c.bw - 8.5f;
+            beginPath();
+            moveTo(ax - 3.f, c.ay - 1.5f); lineTo(ax + 3.f, c.ay - 1.5f); lineTo(ax, c.ay + 2.5f); closePath();
+            fillColor(col(hot ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0x90, 0x90, 0x90 }));
+            fill();
+            if (c.label) erText(c.label, c.ax, c.labelY, 10.5f, white, "print");
             break;
         }
         default: break;
@@ -2592,6 +2854,377 @@ protected:
         strokeWidth(2);
         lineJoin(MITER);
         stroke();
+    }
+
+    // Aether & Aether FX read-only section OLED badges on GENERATOR and PROCESSOR title rows (§3.6a)
+    void drawAetherBadges()
+    {
+        const bool fx = voiceDef().voice == maquina::kAetherFxVoice;
+        const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset;
+        const float x0 = px + 28, x1 = px + pw - 28, cy0 = py + 20 + 150 + 16;
+        auto badge = [&](float rightX, const char* text) {
+            const float bw = 114, bh = 22, bx = rightX - bw, by = cy0 + 12;
+            drawErOled(*this, bx, by, bw, bh, false);
+            erText(text, bx + bw / 2, by + bh / 2 + 1, 10.5f, { 0xd8, 0xd8, 0xd8 }, "pixel", ALIGN_CENTER, 0.04f);
+        };
+        if (!fx) {
+            const int ap = findParam("algorithm");
+            const auto& info = maquina::aether::algoInfo(ap >= 0 ? intOf(ap) : 0);
+            badge(x0 + 404, info.genTag);
+            // PROCESSOR badge on Synth is now the clickable proc_mode Ctl::Window in Layouts.cpp
+        } else {
+            const int fp = findParam("fx_mode");
+            const int m = std::clamp(fp >= 0 ? intOf(fp) : 1, 0, 2);
+            badge(x1, maquina::aether::kFxProcTags[m]);
+        }
+        useFace(*this, "mono");
+    }
+
+    Box panelFooterBox() const
+    {
+        const Layout& L = layout();
+        const Box& p = L.panel;
+        const float w = 156.f, h = 16.f;
+        if (L.bf.used) {
+            // Befaco panels print "MAQUINA" centered at the bottom; place footer cleanly at bottom-right
+            const float cy = L.bf.plethora ? (L.bf.oy + 562.f) : (L.bf.oy + 806.f);
+            return { p.x + p.w - w - 20.f, cy - h * 0.5f, w, h };
+        }
+        return { p.x + (p.w - w) * 0.5f, p.y + p.h - 21.f, w, h };
+    }
+
+    static void openExternalUrl(const char* url)
+    {
+    #if defined(_WIN32)
+        ShellExecuteA(nullptr, "open", url, nullptr, nullptr, SW_SHOWNORMAL);
+    #elif defined(DISTRHO_OS_MAC)
+        const pid_t pid = fork();
+        if (pid == 0) {
+            setsid();
+            const pid_t pid2 = fork();
+            if (pid2 == 0) {
+                execlp("open", "open", url, static_cast<char*>(nullptr));
+                _exit(127);
+            }
+            _exit(0);
+        } else if (pid > 0) {
+            waitpid(pid, nullptr, 0);
+        }
+    #else
+        const pid_t pid = fork();
+        if (pid == 0) {
+            setsid();
+            const pid_t pid2 = fork();
+            if (pid2 == 0) {
+                execlp("xdg-open", "xdg-open", url, static_cast<char*>(nullptr));
+                _exit(127);
+            }
+            _exit(0);
+        } else if (pid > 0) {
+            waitpid(pid, nullptr, 0);
+        }
+    #endif
+    }
+
+    void drawPanelFooter()
+    {
+        const Box b = panelFooterBox();
+        const float cx = b.x + b.w * 0.5f;
+        const float cy = b.y + b.h * 0.5f;
+        const bool light = (kTheme == ThemeId::Silver303 || kTheme == ThemeId::Mutable);
+        const Rgb fg = light
+            ? (fFooterHover ? Rgb { 0x18, 0x18, 0x18 } : Rgb { 0x55, 0x55, 0x50 })
+            : (fFooterHover ? Rgb { 0xf0, 0xf0, 0xf0 } : Rgb { 0x8a, 0x8a, 0x8a });
+        useFace(*this, "mono");
+        fontPx(*this, 10.5f);
+        textLetterSpacing(10.5f * 0.08f);
+        textAlign(ALIGN_CENTER | ALIGN_MIDDLE);
+        fillColor(col(fg));
+        static constexpr const char* kText = "by modular voyage";
+        text(cx, cy, kText, nullptr);
+        const float tw = monoWidth(kText, 10.5f, 0.08f);
+        textLetterSpacing(0);
+        if (fFooterHover) {
+            beginPath();
+            rect(cx - tw * 0.5f, cy + 7.f, tw, 1.f);
+            fillColor(col(fg));
+            fill();
+        }
+    }
+
+    // Aether Synth Row 4 tabbed strip geometry ([ CHAOS MOD ] | [ MOD MATRIX (n) ])
+    void aetherTabBoxes(Box& tab0, Box& tab1, float& ry4) const
+    {
+        const float px = kChromeInset, py = kChromeHeaderH + kChromeInset;
+        const float x0 = px + 28, y0 = py + 20;
+        const float cy0 = y0 + 150 + 16, ky = cy0 + 12 + 26 + 12, by = ky + 106 + 12;
+        const float ry0 = by + 76 + 18, rky = ry0 + 38;
+        ry4 = rky + 76 + 18;
+        tab0 = { x0, ry4 + 2, 128, 22 };
+        tab1 = { x0 + 136, ry4 + 2, 152, 22 };
+    }
+
+    Box aetherMatrixResetBox(int slot) const
+    {
+        Box tab0, tab1;
+        float ry4 = 0.f;
+        aetherTabBoxes(tab0, tab1, ry4);
+        const float px = kChromeInset, pw = kWidth - 2 * kChromeInset;
+        const float x0 = px + 28, x1 = px + pw - 28;
+        const float slotW = (x1 - x0) / 4.f;
+        const float sx = x0 + float(slot) * slotW;
+        const float subY = ry4 + 36;
+        return { sx + 74.f, subY - 9.f, 54.f, 16.f };
+    }
+
+    bool aetherMatrixSlotDirty(int slot) const
+    {
+        static const char* const kSyms[4][4] = {
+            { "m1_src", "m1_dst", "m1_amt", "m1_off" },
+            { "m2_src", "m2_dst", "m2_amt", "m2_off" },
+            { "m3_src", "m3_dst", "m3_amt", "m3_off" },
+            { "m4_src", "m4_dst", "m4_amt", "m4_off" },
+        };
+        for (int k = 0; k < 4; ++k) {
+            const int p = findParam(kSyms[slot][k]);
+            if (p >= 0 && intOf(p) != 0) return true;
+        }
+        return false;
+    }
+
+    void resetAetherMatrixSlot(int slot)
+    {
+        static const char* const kSyms[4][4] = {
+            { "m1_src", "m1_dst", "m1_amt", "m1_off" },
+            { "m2_src", "m2_dst", "m2_amt", "m2_off" },
+            { "m3_src", "m3_dst", "m3_amt", "m3_off" },
+            { "m4_src", "m4_dst", "m4_amt", "m4_off" },
+        };
+        if (slot < 0 || slot >= 4) return;
+        endRun();
+        fPopup = -1;
+        for (int k = 0; k < 4; ++k) {
+            const int p = findParam(kSyms[slot][k]);
+            if (p >= 0 && fValues[uint32_t(p)] != 0.f) setValue(uint32_t(p), 0.f, true);
+        }
+        repaint();
+    }
+
+    void drawAetherModStrip()
+    {
+        Box tab0, tab1;
+        float ry4 = 0.f;
+        aetherTabBoxes(tab0, tab1, ry4);
+        const float px = kChromeInset, pw = kWidth - 2 * kChromeInset;
+        const float x0 = px + 28, x1 = px + pw - 28;
+
+        // Count active routing matrix slots for subtle badge on MOD MATRIX tab
+        int activeRoutes = 0;
+        static const char* const kDstSyms[4] = { "m1_dst", "m2_dst", "m3_dst", "m4_dst" };
+        static const char* const kSrcSyms[4] = { "m1_src", "m2_src", "m3_src", "m4_src" };
+        static const char* const kOffSyms[4] = { "m1_off", "m2_off", "m3_off", "m4_off" };
+        for (int i = 0; i < 4; ++i) {
+            const int dp = findParam(kDstSyms[i]), sp = findParam(kSrcSyms[i]), op = findParam(kOffSyms[i]);
+            if (dp >= 0 && intOf(dp) > 0 && ((sp >= 0 && intOf(sp) > 0) || (op >= 0 && intOf(op) != 0)))
+                ++activeRoutes;
+        }
+        char matLbl[24];
+        if (activeRoutes > 0) std::snprintf(matLbl, sizeof matLbl, "MOD MATRIX (%d)", activeRoutes);
+        else std::snprintf(matLbl, sizeof matLbl, "MOD MATRIX");
+
+        auto drawTab = [&](const Box& b, const char* lbl, bool on) {
+            beginPath();
+            roundedRect(b.x, b.y, b.w, b.h, 2);
+            fillColor(col(on ? Rgb { 0xf0, 0xf0, 0xf0 } : Rgb { 0x16, 0x16, 0x16 }));
+            fill();
+            strokeColor(col(on ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0x60, 0x60, 0x60 }));
+            strokeWidth(1.2f);
+            stroke();
+            erText(lbl, b.x + b.w / 2, b.y + b.h / 2 + 1, 10.5f,
+                   on ? Rgb { 0x10, 0x10, 0x10 } : Rgb { 0xb8, 0xb8, 0xb8 }, "pixel", ALIGN_CENTER, 0.04f);
+        };
+        drawTab(tab0, "CHAOS MOD", fAetherTab == 0);
+        drawTab(tab1, matLbl, fAetherTab == 1);
+
+        // White rule extending right of the tabs
+        beginPath();
+        rect(tab1.x + tab1.w + 12, ry4 + 12, x1 - (tab1.x + tab1.w + 12), 1.5f);
+        fillColor(col({ 0xff, 0xff, 0xff }));
+        fill();
+
+        const float subY = ry4 + 36;
+        if (fAetherTab == 0) {
+            const float wRng = 375, wSlo = 210, gap4 = 22;
+            const float xRng = x0, xSlo = xRng + wRng + gap4, xWog = xSlo + wSlo + gap4;
+            erText("SHIFT REG", xRng, subY, 11.f, { 0xd8, 0xd8, 0xd8 }, "print", ALIGN_LEFT);
+            erText("ATTRACTOR", xSlo, subY, 11.f, { 0xd8, 0xd8, 0xd8 }, "print", ALIGN_LEFT);
+            erText("WANDER", xWog, subY, 11.f, { 0xd8, 0xd8, 0xd8 }, "print", ALIGN_LEFT);
+            // Subtle vertical separators between the 3 chaos modulators
+            beginPath();
+            rect(xSlo - gap4 * 0.5f, subY - 4, 1.f, 88);
+            rect(xWog - gap4 * 0.5f, subY - 4, 1.f, 88);
+            fillColor(col({ 0x38, 0x38, 0x38 }));
+            fill();
+        } else {
+            const float slotW = (x1 - x0) / 4.f;
+            const float ky4 = ry4 + 36;
+            for (int i = 0; i < 4; ++i) {
+                const float sx = x0 + float(i) * slotW;
+                char sLbl[8];
+                std::snprintf(sLbl, sizeof sLbl, "M%d", i + 1);
+                erText(sLbl, sx + 4, subY, 11.f, { 0xe6, 0xe6, 0xe6 }, "print", ALIGN_LEFT);
+                const Box rb = aetherMatrixResetBox(i);
+                const bool dirty = aetherMatrixSlotDirty(i);
+                const bool rhot = (fAetherResetHover == i);
+                beginPath();
+                roundedRect(rb.x, rb.y, rb.w, rb.h, 2.f);
+                fillColor(col(rhot ? Rgb { 0x2c, 0x2c, 0x2c } : (dirty ? Rgb { 0x1b, 0x1b, 0x1b } : Rgb { 0x11, 0x11, 0x11 })));
+                fill();
+                strokeColor(col(rhot ? Rgb { 0xff, 0xff, 0xff } : (dirty ? Rgb { 0x8e, 0x8e, 0x8e } : Rgb { 0x38, 0x38, 0x38 })));
+                strokeWidth(1.f);
+                stroke();
+                erText("RESET", rb.x + rb.w * 0.5f, rb.y + rb.h * 0.5f + 0.5f, 9.f,
+                       rhot ? Rgb { 0xff, 0xff, 0xff } : (dirty ? Rgb { 0xe8, 0xe8, 0xe8 } : Rgb { 0x58, 0x58, 0x58 }),
+                       "pixel", ALIGN_CENTER, 0.04f);
+                erText("SRC", sx + 4, ky4 + 26, 9.5f, { 0xa8, 0xa8, 0xa8 }, "print", ALIGN_LEFT);
+                erText("DST", sx + 4, ky4 + 58, 9.5f, { 0xa8, 0xa8, 0xa8 }, "print", ALIGN_LEFT);
+                if (i > 0) {
+                    beginPath();
+                    rect(sx - 4, subY - 4, 1.f, 88);
+                    fillColor(col({ 0x38, 0x38, 0x38 }));
+                    fill();
+                }
+            }
+        }
+        useFace(*this, "mono");
+    }
+
+    // Aether / Aether FX OLED (400 x 136): 3 values top + bottom, last-touched in center,
+    // overlaid fading sine cluster lines (Aether) or falling smeared delay-tap bars (Aether FX)
+    void drawAetherOled()
+    {
+        const Box& o = layout().oled;
+        drawErOled(*this, o.x, o.y, o.w, o.h, false);
+        const bool fx = voiceDef().voice == maquina::kAetherFxVoice;
+        const Rgb w { 0xff, 0xff, 0xff }, dim { 0x9a, 0x9a, 0x9a };
+        const float l = o.x + 14, r = o.x + o.w - 14, cx = o.x + o.w / 2;
+        const float t1 = o.y + 15, t2 = t1 + 13, b = o.y + o.h - 15;
+        char vbuf[40];
+        auto valOf = [&](const char* sym) -> std::string {
+            const int p = findParam(sym);
+            if (p < 0) return "";
+            valueText(uint32_t(p), vbuf, sizeof vbuf);
+            return vbuf;
+        };
+
+        // Top-left: ALGO 1·n + tag (Synth) or PROC mode (FX)
+        if (!fx) {
+            const int ap = findParam("algorithm");
+            const auto& info = maquina::aether::algoInfo(ap >= 0 ? intOf(ap) : 0);
+            char aStr[24];
+            std::snprintf(aStr, sizeof aStr, "ALGO %d\xc2\xb7%d", int(info.bank), int(info.slot));
+            erText(aStr, l, t1, 11.5f, w, "pixel", ALIGN_LEFT, 0.05f);
+            erText(info.genTag, l, t2, 10.5f, dim, "pixel", ALIGN_LEFT, 0.04f);
+        } else {
+            const int fp = findParam("fx_mode");
+            const int m = std::clamp(fp >= 0 ? intOf(fp) : 1, 0, 2);
+            erText("SPACE FX", l, t1, 11.5f, w, "pixel", ALIGN_LEFT, 0.05f);
+            erText(maquina::aether::kFxProcTags[m], l, t2, 10.5f, dim, "pixel", ALIGN_LEFT, 0.04f);
+        }
+
+        // Top-center: last-touched parameter name + value (or full M1..M4 route summary)
+        const int lp = (fAetherLast >= 0 && uint32_t(fAetherLast) < maquina::numAllParams(voiceDef()))
+                           ? fAetherLast
+                           : findParam(fx ? "form" : "morph");
+        if (lp >= 0) {
+            const VoiceParam& vp = paramAt(voiceDef(), uint32_t(lp));
+            valueText(uint32_t(lp), vbuf, sizeof vbuf);
+            if (!fx && vp.symbol[0] == 'm' && vp.symbol[1] >= '1' && vp.symbol[1] <= '4' && vp.symbol[2] == '_') {
+                char sSym[12], dSym[12], routeStr[48], valStr[48];
+                std::snprintf(sSym, sizeof sSym, "m%c_src", vp.symbol[1]);
+                std::snprintf(dSym, sizeof dSym, "m%c_dst", vp.symbol[1]);
+                std::snprintf(routeStr, sizeof routeStr, "M%c %s > %s", vp.symbol[1],
+                              valOf(sSym).c_str(), valOf(dSym).c_str());
+                std::snprintf(valStr, sizeof valStr, "%s %s", vp.name, vbuf);
+                erText(routeStr, cx, t1, 10.5f, w, "pixel", ALIGN_CENTER, 0.03f);
+                erText(valStr, cx, t2, 10.5f, dim, "pixel", ALIGN_CENTER, 0.04f);
+            } else {
+                erText(vp.name, cx, t1, 11.5f, w, "pixel", ALIGN_CENTER, 0.05f);
+                erText(vbuf, cx, t2, 11.5f, w, "pixel", ALIGN_CENTER, 0.05f);
+            }
+        }
+
+        // Top-right: Shimmer status + Mode/Input
+        const int sp = findParam("shimmer_on");
+        const bool shmOn = sp >= 0 && intOf(sp) != 0;
+        erText(shmOn ? "SHIM ON" : "SHIM OFF", r, t1, 11.5f, shmOn ? w : dim, "pixel", ALIGN_RIGHT, 0.05f);
+        erText(valOf(fx ? "input_mode" : "mode").c_str(), r, t2, 10.5f, dim, "pixel", ALIGN_RIGHT, 0.04f);
+
+        // Bottom row: FIELD, TIME, MIX
+        erText(("FLD " + valOf("field")).c_str(), l, b, 10.5f, w, "pixel", ALIGN_LEFT, 0.04f);
+        erText(("T " + valOf("time")).c_str(), cx, b, 10.5f, w, "pixel", ALIGN_CENTER, 0.04f);
+        erText(("MIX " + valOf("mix") + "%").c_str(), r, b, 10.5f, w, "pixel", ALIGN_RIGHT, 0.04f);
+
+        // Center OLED graphic
+        const float gy0 = t2 + 12, gy1 = b - 12, mid = 0.5f * (gy0 + gy1), amp = 0.44f * (gy1 - gy0);
+        beginPath();
+        for (float x = l; x < r; x += 6) rect(x, mid, 3, 1);
+        fillColor(col({ 0x45, 0x45, 0x45 }));
+        fill();
+
+        if (!fx) {
+            // Overlaid fading sine cluster lines (one per oscillator)
+            const int mp = findParam("morph"), wp = findParam("warp"), spn = findParam("span");
+            const float morph = mp >= 0 ? valueFraction(uint32_t(mp)) : 0.35f;
+            const float warp = wp >= 0 ? (valueFraction(uint32_t(wp)) * 2.f - 1.f) : 0.f;
+            const float span = spn >= 0 ? (valueFraction(uint32_t(spn)) * 2.f - 1.f) : 0.25f;
+            static constexpr float kAlphas[4] = { 1.0f, 0.65f, 0.42f, 0.25f };
+            for (int k = 3; k >= 0; --k) {
+                const float fk = 2.5f + float(k) * (0.45f + 1.8f * std::fabs(span)) + 2.f * morph;
+                const float ph0 = float(k) * 0.9f + warp * 1.4f;
+                beginPath();
+                for (int i = 0; i <= 140; ++i) {
+                    const float tt = float(i) / 140.f;
+                    const float env = std::sin(float(M_PI) * tt);
+                    const float wv = std::sin(2.f * float(M_PI) * fk * tt + ph0 + warp * 1.5f * std::sin(2.f * float(M_PI) * (fk * 0.5f) * tt));
+                    const float x = l + tt * (r - l);
+                    const float y = mid - wv * env * amp;
+                    if (i == 0) moveTo(x, y);
+                    else lineTo(x, y);
+                }
+                strokeColor(Color(1.f, 1.f, 1.f, kAlphas[k]));
+                strokeWidth(k == 0 ? 1.8f : 1.2f);
+                stroke();
+            }
+        } else {
+            // Falling stereo delay taps with a faint smear (reacting to TIME, FORM, FEED, SEED)
+            const int tp = findParam("time"), fp = findParam("form"), fdp = findParam("feed"), sdp = findParam("seed");
+            const float form = fp >= 0 ? valueFraction(uint32_t(fp)) : 0.5f;
+            const float feed = fdp >= 0 ? std::fabs(valueFraction(uint32_t(fdp)) * 2.f - 1.f) : 0.4f;
+            const int seed = sdp >= 0 ? intOf(sdp) : 17;
+            const float timeF = tp >= 0 ? valueFraction(uint32_t(tp)) : 0.4f;
+            const int taps = 12;
+            const float spanW = r - l - 8.f;
+            for (int i = 0; i < taps; ++i) {
+                const float frac = float(i) / float(taps - 1);
+                const float jitter = float(((seed * 37 + i * 73) & 31) - 16) / 16.f * 0.03f;
+                const float x = l + 4.f + std::clamp(frac * (0.45f + 0.55f * timeF) + jitter, 0.f, 1.f) * spanW;
+                const float h = (gy1 - gy0) * 0.85f * std::pow(0.52f + 0.42f * feed, float(i));
+                // Faint diffuse smear proportional to FORM
+                if (form > 0.05f) {
+                    const float sw = 4.f + 16.f * form;
+                    beginPath();
+                    rect(x, gy1 - h, sw, h);
+                    fillColor(Color(1.f, 1.f, 1.f, 0.14f * form));
+                    fill();
+                }
+                beginPath();
+                rect(x, gy1 - h, 4.f, h);
+                fillColor(Color(1.f, 1.f, 1.f, 0.35f + 0.65f * (1.f - frac * 0.6f)));
+                fill();
+            }
+        }
+        useFace(*this, "mono");
     }
 
     void drawCtlNew(const Ctl& c)
@@ -3113,6 +3746,10 @@ protected:
             fn(14, fBrowseCat - 1, g.catX + g.catW - 36, g.y + 30 + sel * kCatRowH + 1, 16, kCatRowH - 4);
         }
         const int shown = std::min(nc + 3 - top, vis);
+        if (catScrollMax(g) > 0) {
+            fn(18, 0, g.catX + g.catW - 34, g.y + 6, 16, 16);
+            fn(19, 0, g.catX + g.catW - 16, g.y + 6, 16, 16);
+        }
         for (int r = 0; r < shown; ++r)
             fn(0, top + r, g.catX, g.y + 30 + r * kCatRowH, g.catW, kCatRowH - 2);
         fn(6, 0, g.catX, g.y + 30 + shown * kCatRowH + 6, g.catW, kCatRowH - 2);
@@ -3182,6 +3819,11 @@ protected:
         fListShown = n;
         fListFirst = std::min(n, skip + 1);
         fListLast = std::min(n, skip + rows * cols);
+        if (fListScrollMax > 0) {
+            const float prRight = g.x + g.w - 10 - (fHidden.empty() ? 0 : kRestoreW + 12);
+            fn(25, 0, prRight - 36, g.y + g.h - 27, 16, 16);
+            fn(26, 0, prRight - 18, g.y + g.h - 27, 16, 16);
+        }
     }
 
     void drawBrowser()
@@ -3196,13 +3838,6 @@ protected:
         textAlign(ALIGN_LEFT | ALIGN_MIDDLE);
         fillColor(col(kDim));
         text(g.catX, g.y + 14, "CATEGORY", nullptr);
-        if (catScrollMax(g) > 0) { // more rows than fit: show which way the wheel goes
-            const int top = catScroll(g);
-            const char* hint = top == 0 ? "scroll v" : top >= catScrollMax(g) ? "scroll ^" : "scroll ^ v";
-            textAlign(ALIGN_RIGHT | ALIGN_MIDDLE);
-            text(g.catX + g.catW, g.y + 14, hint, nullptr);
-            textAlign(ALIGN_LEFT | ALIGN_MIDDLE);
-        }
         text(g.rightX, g.y + 14, "PRESETS", nullptr);
         const int nc = numCats();
         const Color kRed(0xe0, 0x5a, 0x4a);
@@ -3217,7 +3852,7 @@ protected:
                     fontSize(11);
                     textAlign(ALIGN_LEFT | ALIGN_MIDDLE);
                     fillColor(col(kText));
-                    text(x + 8, y + h / 2 + 1, (fCatName + "|").c_str(), nullptr);
+                    fitText(x + 8, y + h / 2 + 1, w - 14, fCatName + "|");
                     break;
                 }
                 if (on || (fBrowseHoverKind == 0 && fBrowseHover == i)) {
@@ -3227,7 +3862,8 @@ protected:
                 fontSize(11);
                 textAlign(ALIGN_LEFT | ALIGN_MIDDLE);
                 fillColor(on ? col(kBg) : col(kText));
-                text(x + 8, y + h / 2 + 1, label, nullptr);
+                const float rightPad = (on && i >= 1 && i <= nc) ? 40.f : (i >= 1 ? 24.f : 8.f);
+                fitText(x + 8, y + h / 2 + 1, w - 8 - rightPad, label);
                 // the category's MIDI bank (CC 0, ProgramMap.hpp); not under the pen / x icons
                 if (i >= 1 && i <= nc + 1 && !(on && i <= nc)) {
                     char num[8];
@@ -3383,8 +4019,56 @@ protected:
                 break;
             }
             case 7: break; // drawn with its row
+            case 18:
+            case 19: {
+                const int top = catScroll(g), mx = catScrollMax(g);
+                const bool enabled = kind == 18 ? top > 0 : top < mx;
+                const bool hot = enabled && fBrowseHoverKind == kind;
+                frame(x, y, w, h, col(kWell), hot ? col(kAccent) : col(kBorder));
+                const float cx = x + w / 2, cy = y + h / 2;
+                beginPath();
+                if (kind == 18) { moveTo(cx - 3.5f, cy + 2.f); lineTo(cx + 3.5f, cy + 2.f); lineTo(cx, cy - 2.5f); }
+                else { moveTo(cx - 3.5f, cy - 2.f); lineTo(cx + 3.5f, cy - 2.f); lineTo(cx, cy + 2.5f); }
+                closePath();
+                fillColor(enabled ? (hot ? col(kAccent) : col(kText)) : col(kDim, 100));
+                fill();
+                break;
+            }
+            case 25:
+            case 26: {
+                const bool enabled = kind == 25 ? fListScroll > 0 : fListScroll < fListScrollMax;
+                const bool hot = enabled && fBrowseHoverKind == kind;
+                frame(x, y, w, h, col(kWell), hot ? col(kAccent) : col(kBorder));
+                const float cx = x + w / 2, cy = y + h / 2;
+                beginPath();
+                if (kind == 25) { moveTo(cx + 2.f, cy - 3.5f); lineTo(cx + 2.f, cy + 3.5f); lineTo(cx - 2.5f, cy); }
+                else { moveTo(cx - 2.f, cy - 3.5f); lineTo(cx - 2.f, cy + 3.5f); lineTo(cx + 2.5f, cy); }
+                closePath();
+                fillColor(enabled ? (hot ? col(kAccent) : col(kText)) : col(kDim, 100));
+                fill();
+                break;
+            }
             }
         });
+        // subtle vertical scrollbar for the category list when it scrolls
+        if (catScrollMax(g) > 0) {
+            const int vis = catVisibleRows(g), total = numCats() + 3, top = catScroll(g);
+            const float sx = g.catX + g.catW + 3, sy = g.y + 30, sh = vis * kCatRowH - 2;
+            const float th = std::max(16.f, sh * float(vis) / float(total));
+            const float ty = sy + (sh - th) * float(top) / float(catScrollMax(g));
+            beginPath(); rect(sx, sy, 3.f, sh); fillColor(col(kTrack, 120)); fill();
+            beginPath(); rect(sx, ty, 3.f, th); fillColor(col(kAccent, 180)); fill();
+        }
+        // subtle horizontal scrollbar under the preset columns when it scrolls
+        if (fListScrollMax > 0) {
+            const int totalCols = fListScrollMax + std::max(1, int(g.rightW / kListColW));
+            const int visCols = std::max(1, totalCols - fListScrollMax);
+            const float sx = fListRect[0], sy = fListRect[1] + fListRect[3] + 4, sw = fListRect[2];
+            const float tw = std::max(28.f, sw * float(visCols) / float(totalCols));
+            const float tx = sx + (sw - tw) * float(fListScroll) / float(fListScrollMax);
+            beginPath(); rect(sx, sy, sw, 3.f); fillColor(col(kTrack, 120)); fill();
+            beginPath(); rect(tx, sy, tw, 3.f); fillColor(col(kAccent, 180)); fill();
+        }
         // the action bar's note
         {
             fontSize(10);
@@ -3400,22 +4084,25 @@ protected:
                 else if (fDelArm >= 0) note = std::string("Click the red bin again to delete \"") + fPresets[size_t(fDelArm)].name + "\".";
                 else note = "Stars: rate 1-5 (click the same star again to clear).  Pen: edit name, category, tags.  Bin: delete (factory presets are only hidden).";
             }
-            text(g.rightX, ny, note.c_str(), nullptr);
+            const float statusReserve = (fListShown == 0 || fListHidden > 0 ? 185.f : 0.f) + (fHidden.empty() ? 0.f : kRestoreW + 12.f);
+            fitText(g.rightX, ny, std::max(60.f, g.rightW - statusReserve), note);
         }
         if (fListShown == 0 || fListHidden > 0) {
             char buf[64];
             if (fListShown == 0) std::snprintf(buf, sizeof buf, "No presets match.");
-            else std::snprintf(buf, sizeof buf, "%d-%d of %d - scroll for more", fListFirst, fListLast, fListShown);
+            else std::snprintf(buf, sizeof buf, "%d-%d of %d", fListFirst, fListLast, fListShown);
             fontSize(10);
             textAlign(ALIGN_RIGHT | ALIGN_MIDDLE);
             fillColor(col(kDim));
-            text(g.x + g.w - 10 - (fHidden.empty() ? 0 : kRestoreW + 12), g.y + g.h - 19, buf, nullptr);
+            const float btnReserve = fListScrollMax > 0 ? 44.f : 0.f;
+            text(g.x + g.w - 10 - (fHidden.empty() ? 0 : kRestoreW + 12) - btnReserve, g.y + g.h - 19, buf, nullptr);
         }
     }
 
     bool browserClick(float x, float y)
     {
         bool hit = false;
+        const BrowserGeo g = browserGeo();
         browserItems([&](int kind, int i, float bx, float by, float w, float h) {
             if (hit || x < bx || x >= bx + w || y < by || y >= by + h) return;
             hit = true;
@@ -3443,6 +4130,10 @@ protected:
             case 17:
                 if (!fTagInput) { fTagInput = true; fTagEditIdx = -1; fTagName.clear(); }
                 break;
+            case 18: fCatScroll = std::max(0, catScroll(g) - 1); break;
+            case 19: fCatScroll = std::min(catScrollMax(g), catScroll(g) + 1); break;
+            case 25: fListScroll = std::max(0, fListScroll - 1); break;
+            case 26: fListScroll = std::min(fListScrollMax, fListScroll + 1); break;
             case 3: loadPreset(i); break;
             case 4: fBrowser = false; break;
             case 5: fTagMask = 0; break;
@@ -3468,7 +4159,8 @@ protected:
     {
         int kind = -1, idx = -1;
         browserItems([&](int k, int i, float bx, float by, float w, float h) {
-            if ((k == 0 || k == 3 || k >= 10) && (kind < 10 || kind == 13) && x >= bx && x < bx + w && y >= by && y < by + h) { kind = k; idx = i; }
+            if ((k == 0 || k == 3 || k >= 10) && (kind < 10 || kind == 13 || kind == 18 || kind == 19 || kind == 25 || kind == 26)
+                && x >= bx && x < bx + w && y >= by && y < by + h) { kind = k; idx = i; }
         });
         if (kind != fBrowseHoverKind || idx != fBrowseHover) {
             fBrowseHoverKind = kind;
@@ -3486,9 +4178,10 @@ protected:
     template <class F> void dialogItems(F&& fn)
     {
         const DlgGeo g = dlgGeo();
-        const float fx = g.x + 96, fw = g.w - 112;
+        const float fx = g.x + 96, fw = g.w - 116;
+        const float bodyTop = g.y + 62, bodyBot = g.y + g.h - 46;
         fn(0, 0, fx, g.y + 34, fw, 22);
-        float cx = fx, cy = g.y + 66;
+        float cx = fx, cy = g.y + 66 - fDlgScroll;
         auto place = [&](float& x, float& y, float w) {
             if (x + w > fx + fw) { x = fx; y += 24; }
             const float x0 = x;
@@ -3498,19 +4191,22 @@ protected:
         auto editW = [&](const std::string& label, bool editing, bool withX) {
             return std::max(chipWidth((label + (editing ? "|" : "")).c_str()), 30.f) + (withX ? 14 : 0);
         };
+        auto emitBody = [&](int kind, int i, float x, float y, float w, float h) {
+            if (y + h > bodyTop && y < bodyBot) fn(kind, i, x, y, w, h);
+        };
         for (int i = 0; i <= numCats(); ++i) {
             const bool editing = fCatInput && fCatEditIdx == i && i < numCats();
             const bool withX = fDlgEdit && i < numCats() && !editing;
             const float w = editW(editing ? fCatName : std::string(saveCatName(i)), editing, withX);
             const float x0 = place(cx, cy, w);
-            if (withX) fn(8, i, x0 + w - 16, cy, 16, 18);
-            fn(1, i, x0, cy, w, 18);
+            if (withX) emitBody(8, i, x0 + w - 16, cy, 16, 18);
+            emitBody(1, i, x0, cy, w, 18);
         }
         {
             const bool adding = fCatInput && fCatEditIdx < 0;
             const float w = std::max(chipWidth(adding ? (fCatName + "|").c_str() : "+ CATEGORY"), 60.f);
             const float x0 = place(cx, cy, w); // before cy is read: place() may wrap
-            fn(5, 0, x0, cy, w, 18);
+            emitBody(5, 0, x0, cy, w, 18);
         }
         float tx = fx, ty = cy + 32;
         fDlgTagsY = ty;
@@ -3519,22 +4215,22 @@ protected:
             const bool withX = fDlgEdit && !editing;
             const float w = editW(editing ? fTagName : fTagList[size_t(t)], editing, withX);
             const float x0 = place(tx, ty, w);
-            if (withX) fn(9, t, x0 + w - 16, ty, 16, 18);
-            fn(2, t, x0, ty, w, 18);
+            if (withX) emitBody(9, t, x0 + w - 16, ty, 16, 18);
+            emitBody(2, t, x0, ty, w, 18);
         }
         if (numTags() < 32) {
             const bool adding = fTagInput && fTagEditIdx < 0;
             const float w = std::max(chipWidth(adding ? (fTagName + "|").c_str() : "+ TAG"), 40.f);
             const float x0 = place(tx, ty, w);
-            fn(6, 0, x0, ty, w, 18);
+            emitBody(6, 0, x0, ty, w, 18);
         }
         {
             const char* lbl = fDlgEdit ? "done" : "edit categories & tags";
             const float w = chipWidth(lbl);
             const float x0 = place(tx, ty, w);
-            fn(7, 0, x0, ty, w, 18);
+            emitBody(7, 0, x0, ty, w, 18);
         }
-        fDlgContentH = ty + 18 - g.y;
+        fDlgContentH = (ty + fDlgScroll) + 18 - g.y;
         fn(3, 0, g.x + g.w - 16 - 80 - 8 - 80, g.y + g.h - 38, 80, 24);
         fn(4, 0, g.x + g.w - 16 - 80, g.y + g.h - 38, 80, 24);
     }
@@ -3569,8 +4265,13 @@ protected:
     void drawSaveDialog()
     {
         dialogItems([](int, int, float, float, float, float) {}); // measure: the height follows the content
-        fDlgH = std::max(250.f, fDlgContentH + 80);
+        const float maxH = std::max(250.f, fHeight - kHeaderH - 28.f);
+        const float wantH = std::max(250.f, fDlgContentH + 80.f);
+        fDlgH = std::min(wantH, maxH);
+        fDlgScrollMax = std::max(0.f, wantH - fDlgH);
+        fDlgScroll = std::clamp(fDlgScroll, 0.f, fDlgScrollMax);
         const DlgGeo g = dlgGeo();
+        const float bodyTop = g.y + 62, bodyBot = g.y + g.h - 46;
         beginPath();
         rect(0, 0, kWidth, fHeight);
         fillColor(col(kBg, 170));
@@ -3583,19 +4284,12 @@ protected:
         fontSize(10);
         fillColor(col(kDim));
         text(g.x + 16, g.y + 45, "Name", nullptr);
-        text(g.x + 16, g.y + 75, "Category", nullptr);
+        scissor(g.x + 8, bodyTop, g.w - 16, bodyBot - bodyTop);
+        text(g.x + 16, g.y + 75 - fDlgScroll, "Category", nullptr);
         text(g.x + 16, fDlgTagsY + 9, "Tags", nullptr);
         dialogItems([&](int kind, int i, float x, float y, float w, float h) {
+            if (kind == 0 || kind == 3 || kind == 4) return;
             switch (kind) {
-            case 0: {
-                frame(x, y, w, h, col(kWell), col(kAccent));
-                fontSize(12);
-                textAlign(ALIGN_LEFT | ALIGN_MIDDLE);
-                fillColor(col(kText));
-                const std::string t = fSaveName + "|";
-                text(x + 7, y + h / 2 + 1, t.c_str(), nullptr);
-                break;
-            }
             case 1: {
                 const bool field = fCatInput && fCatEditIdx == i && i < numCats();
                 editChip(x, y, w, h, field ? fCatName : std::string(saveCatName(i)), fSaveCat == i, field,
@@ -3620,6 +4314,27 @@ protected:
                 break;
             }
             case 7: chip(x, y, fDlgEdit ? "done" : "edit categories & tags", fDlgEdit); break;
+            }
+        });
+        resetScissor();
+        if (fDlgScrollMax > 0.f) {
+            const float sh = bodyBot - bodyTop;
+            const float th = std::max(20.f, sh * sh / (sh + fDlgScrollMax));
+            const float ty = bodyTop + (sh - th) * (fDlgScroll / fDlgScrollMax);
+            beginPath(); rect(g.x + g.w - 10, bodyTop, 3.f, sh); fillColor(col(kTrack, 120)); fill();
+            beginPath(); rect(g.x + g.w - 10, ty, 3.f, th); fillColor(col(kAccent, 180)); fill();
+        }
+        dialogItems([&](int kind, int, float x, float y, float w, float h) {
+            switch (kind) {
+            case 0: {
+                frame(x, y, w, h, col(kWell), col(kAccent));
+                fontSize(12);
+                textAlign(ALIGN_LEFT | ALIGN_MIDDLE);
+                fillColor(col(kText));
+                const std::string t = fSaveName + "|";
+                text(x + 7, y + h / 2 + 1, t.c_str(), nullptr);
+                break;
+            }
             case 3:
                 frame(x, y, w, h, col(kAccent), col(kAccent));
                 fontSize(11); textAlign(ALIGN_CENTER | ALIGN_MIDDLE); fillColor(col(kBg));
@@ -3659,6 +4374,7 @@ protected:
         fBrowser = false;
         fEditIdx = -1;
         fSaveDlg = true;
+        fDlgScroll = 0.f;
         fSaveMsg.clear();
         fSaveError = false;
         fSaveName = fPresetName == "Init" ? std::string("My ") + voiceDef().name : fPresetName;
@@ -3681,7 +4397,7 @@ protected:
     {
         const maquina::VoiceCategories* vc = maquina::categoriesOf(voiceDef().id);
         int nc = 0;
-        while (vc && nc < 10 && vc->names[nc]) ++nc;
+        while (vc && nc < maquina::kMaxVoiceCategories && vc->names[nc]) ++nc;
         return nc;
     }
     int numCats() const { return int(fCats.size()); }
@@ -3972,6 +4688,7 @@ protected:
         closeSaveDialog();
         const PresetEntry& e = fPresets[size_t(idx)];
         fSaveDlg = true;
+        fDlgScroll = 0.f;
         fEditIdx = idx;
         fSaveMsg.clear();
         fSaveError = false;
@@ -5249,8 +5966,10 @@ protected:
     }
     const Ctl* ctlAt(float x, float y) const
     {
-        for (const Ctl& c : fCtls)
+        for (const Ctl& c : fCtls) {
+            if (c.tabGroup != 0 && int(c.tabGroup) != (fAetherTab + 1)) continue;
             if (x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h) return &c;
+        }
         return nullptr;
     }
     const Graph* graphAt(float x, float y) const
@@ -5337,9 +6056,14 @@ protected:
             if (H.minus.hit(x, y) || H.plus.hit(x, y)) {
                 const int z = H.minus.hit(x, y) ? std::max(0, fZoom - 1) : std::min(kNumZooms - 1, fZoom + 1);
                 if (z != fZoom) {
-                    fZoom = z;
-                    saveZoom(fZoom);
+                    fDesiredZoom = z;
                     applyZoom();
+                    fDesiredZoom = fZoom;
+                    saveZoom(fZoom);
+                   #if defined(__linux__) && !defined(DISTRHO_OS_MAC)
+                    fLinuxSyncState = 1;
+                    fLastLinuxProbe = std::chrono::steady_clock::now();
+                   #endif
                 }
                 return true;
             }
@@ -5379,6 +6103,21 @@ protected:
         }
 
         if (randomBox().hit(x, y)) { doRandom(); return true; }
+        if (panelFooterBox().hit(x, y)) {
+            openExternalUrl("https://modularvoyage.com");
+            return true;
+        }
+        if (voiceDef().voice == maquina::kAetherVoice) {
+            Box tab0, tab1;
+            float ry4 = 0.f;
+            aetherTabBoxes(tab0, tab1, ry4);
+            if (tab0.hit(x, y)) { fAetherTab = 0; fAetherResetHover = -1; fPopup = -1; repaint(); return true; }
+            if (tab1.hit(x, y)) { fAetherTab = 1; fAetherResetHover = -1; fPopup = -1; repaint(); return true; }
+            if (fAetherTab == 1) {
+                for (int i = 0; i < 4; ++i)
+                    if (aetherMatrixResetBox(i).hit(x, y)) { resetAetherMatrixSlot(i); return true; }
+            }
+        }
         if (maquina::isOneiroi(voiceDef().voice)) {
             const RandPanel& R = layout().rand;
             for (int k = 0; k < 2; ++k) {
@@ -5519,6 +6258,15 @@ protected:
             return true;
         }
         if (const int h = randCellAt(x, y); h != fRandHover) { fRandHover = h; repaint(); }
+        const bool fh = panelFooterBox().hit(x, y);
+        if (fh != fFooterHover) { fFooterHover = fh; repaint(); }
+        if (voiceDef().voice == maquina::kAetherVoice) {
+            int rh = -1;
+            if (fAetherTab == 1)
+                for (int i = 0; i < 4; ++i)
+                    if (aetherMatrixResetBox(i).hit(x, y)) { rh = i; break; }
+            if (rh != fAetherResetHover) { fAetherResetHover = rh; repaint(); }
+        }
         if (fRangeDrag >= 0) {
             setRangeFromX(x);
             return true;
@@ -5563,14 +6311,23 @@ protected:
     {
         const float s = drawScale();
         const float x = float(ev.pos.getX()) / s, y = float(ev.pos.getY()) / s;
+        if (fSaveDlg) {
+            if (fDlgScrollMax > 0.f && ev.delta.getY() != 0.f) {
+                const float ns = std::clamp(fDlgScroll + (ev.delta.getY() > 0 ? -24.f : 24.f), 0.f, fDlgScrollMax);
+                if (ns != fDlgScroll) { fDlgScroll = ns; repaint(); }
+            }
+            return true;
+        }
         if (fBrowser && !fSaveDlg) {
             const BrowserGeo g = browserGeo();
-            if (x >= fListRect[0] && x <= fListRect[0] + fListRect[2] && y >= fListRect[1] && y <= fListRect[1] + fListRect[3]
+            if (x >= g.rightX && x <= g.rightX + g.rightW && y >= g.y + 30 && y <= g.y + g.h
                 && fListScrollMax > 0) {
-                const int d = ev.delta.getY() > 0 ? -1 : ev.delta.getY() < 0 ? 1 : 0;
+                const int dy = ev.delta.getY() > 0 ? -1 : ev.delta.getY() < 0 ? 1 : 0;
+                const int dx = ev.delta.getX() > 0 ? 1 : ev.delta.getX() < 0 ? -1 : 0;
+                const int d = dy != 0 ? dy : dx;
                 const int ns = std::clamp(fListScroll + d, 0, fListScrollMax);
                 if (ns != fListScroll) { fListScroll = ns; repaint(); }
-            } else if (x >= g.catX && x <= g.catX + g.catW && y >= g.y + 30 && y <= g.y + g.h && catScrollMax(g) > 0) {
+            } else if (x >= g.catX && x <= g.catX + g.catW + 8 && y >= g.y + 20 && y <= g.y + g.h && catScrollMax(g) > 0) {
                 const int d = ev.delta.getY() > 0 ? -1 : ev.delta.getY() < 0 ? 1 : 0;
                 const int ns = std::clamp(catScroll(g) + d, 0, catScrollMax(g));
                 if (ns != fCatScroll) { fCatScroll = ns; repaint(); }
@@ -5645,9 +6402,16 @@ private:
     float fEnvX = 0, fEnvY = 0, fEnvT0 = 0, fEnvL0 = 0, fEnvH = 1;
     float fPopupAX = 0, fPopupAY = 0; // the popup's place when its control isn't a layout control
     int fZoom = 1;
+    int fDesiredZoom = 1;
    #ifdef DISTRHO_OS_MAC
     bool fRescale = true; // once on the first idle: the view is in its window (and on its screen) by then
-    double fLastScale = 0.0;
+    double fLastScale = 0.0, fLastVisW = 0.0, fLastVisH = 0.0;
+   #elif defined(__linux__)
+    bool fRescale = false;
+    ::maquina_ui::LinuxDisplayProbe fLinuxProbe;
+    ::maquina_ui::LinuxMonitorMetrics fLinuxMon;
+    std::chrono::steady_clock::time_point fLastLinuxProbe {};
+    int fLinuxSyncState = 0; // 0 = settled, 1 = waiting after resize, 2 = retried once
    #else
     bool fRescale = false;
    #endif
@@ -5686,7 +6450,7 @@ private:
     int fTagEditIdx = -1, fTagDelArm = -1;   // renaming this tag (-1: adding) / a tag delete waiting for its confirm
     std::string fTagName;
     bool fDlgEdit = false;             // the save dialog's categories / tags in edit mode
-    float fDlgH = 250, fDlgContentH = 0, fDlgTagsY = 0;
+    float fDlgH = 250, fDlgContentH = 0, fDlgTagsY = 0, fDlgScroll = 0, fDlgScrollMax = 0;
     int fDlgHover = -1, fDlgHoverKind = -1;
     int fCatDelArm = -1, fDelArm = -1; // a category / preset delete waiting for its confirm click
     int fEditIdx = -1;                 // the save dialog edits this user preset (-1: saves a new one)
@@ -5712,6 +6476,13 @@ private:
     bool fRedo = false;           // Oneiroi: the next UNDO press is a REDO
     bool fShift = false;          // Oneiroi (new look): SHIFT latched
     int fDreOsc = 0;              // Dredrum (new look): the OLED's oscillator
+    int fAetherLast = -1;         // Aether / Aether FX: last-touched parameter shown on OLED
+    int fAetherTab = []() {
+        const char* e = std::getenv("MAQUINA_AETHER_TAB");
+        return (e && std::strcmp(e, "1") == 0) ? 1 : 0;
+    }();                          // Aether Synth Row 4 tab: 0 = CHAOS MOD, 1 = MOD MATRIX
+    int fAetherResetHover = -1;   // hovered M1..M4 reset button (-1 = none)
+    bool fFooterHover = false;       // hovered "by modular voyage" panel footer link
     int fPleSel = 0;              // Plethora (new look): the program display's channel (A / B)
     bool fPleBank = false;        //   bank mode (PROGRAM held)
     uint fPleDown = 0;            //   PROGRAM pressed at (0: not pressed)

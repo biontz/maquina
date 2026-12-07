@@ -33,7 +33,9 @@ acida-fx AcidaFX|Full Chain
 bl101 BL101|Warm Reso Poly
 bl101-fx BL101FX|Dotted Hall
 la50 LA50|Glass Pad
-strings Strings|Glass Orchestra'
+strings Strings|Glass Orchestra
+aether Aether|Halo Clouds
+aether-fx AetherFX|Infinite Aether'
 
 echo "$list" | while IFS='|' read -r ids preset; do
     id=${ids% *}; bin=bin/Maquina${ids#* }
@@ -60,6 +62,9 @@ echo "$list" | while IFS='|' read -r ids preset; do
         w=$(echo "$size $scale" | awk '{ printf "%d", $1 / $3 + 0.5 }')
         h=$(echo "$size $scale" | awk '{ printf "%d", $2 / $3 + 0.5 }')
         hyprctl dispatch "hl.dsp.window.resize({ x = $w, y = $h, exact = true, window = \"pid:$pid\" })" >/dev/null
+        mx=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .x')
+        my=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .y')
+        hyprctl dispatch "hl.dsp.window.move({ x = $((mx + 80)), y = $((my + 80)), exact = true, window = \"pid:$pid\" })" >/dev/null 2>&1 || true
         sleep 0.3
     fi
     win=$(hyprctl clients -j | jq -r --argjson p "$pid" \

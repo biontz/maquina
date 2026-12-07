@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:aether-fx",
+ "name": "Filter",
+ "patches": [
+  {
+   "name": "DJ Sweep Chorus",
+   "controls": {
+    "in_gain": 0,
+    "input_mode": 0,
+    "soft_clip": 0,
+    "fuse": -78,
+    "field": -22,
+    "fx_mode": 1,
+    "time": 52,
+    "form": 44,
+    "cell": 0,
+    "seed": 12,
+    "feed": 24,
+    "mix": 28,
+    "sync": 0,
+    "shimmer_on": 0,
+    "shimmer_mix": 35,
+    "shimmer_pitch": 12,
+    "shimmer_decay": 65,
+    "shimmer_tone": 60,
+    "mod_norm": 2,
+    "lfo_rate": 53,
+    "lfo_wave": 0,
+    "lfo_depth": 30,
+    "env_sens": 72,
+    "mod_field": 68,
+    "mod_time": 0,
+    "mod_form": 24,
+    "mod_cell": 0,
+    "mod_feed": 0,
+    "lfo_on": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

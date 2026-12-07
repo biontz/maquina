@@ -130,6 +130,25 @@ static const ClapRemotePage k_strings_remote_pages[] = {
     { "VIBRATO / MORE", { "vibrato", "vib_depth", "vib_delay", "velocity", "fx_slow", "fx_fast", "wave_unison", "wave_spread" } },
     { "MIXER", { "strings_on", "strings_level", "wave_on", "wave_level", "blend", "fx_route", "fx_on", "gain" } },
 };
+static const ClapRemotePage k_aether_remote_pages[] = {
+    { "GENERATOR", { "algorithm", "basis", "morph", "warp", "span", "scan", "field", "mix" } },
+    { "PROCESSOR", { "fuse", "field", "time", "form", "cell", "seed", "feed", "mix" } },
+    { "SHIMMER", { "shimmer_on", "shimmer_mix", "shimmer_pitch", "shimmer_decay", "shimmer_tone", "sync", "proc_mode", "gain" } },
+    { "VCA / PLAY", { "mode", "level", "attack", "release", "glide", "octave", "key_track", "tune_fine" } },
+    { "MOD SOURCE", { "lfo_on", "mod_norm", "lfo_rate", "lfo_wave", "lfo_depth", "env_depth", "velocity", "at_depth" } },
+    { "MOD QUICK", { "mod_morph", "mod_basis", "mod_field", "mod_time", "mod_form", "shimmer_on", "mix", "gain" } },
+    { "SHIFT / ATTRACT", { "rng_on", "rng_mode", "rng_rate", "rng_chaos", "rng_slew", "sloth_on", "sloth_speed", "sloth_bal" } },
+    { "WANDER", { "wog_on", "wog_mode", "wog_rate", "wog_ego", "wog_lag", "rng_on", "sloth_on", "gain" } },
+    { "MATRIX 1-2", { "m1_src", "m1_dst", "m1_amt", "m1_off", "m2_src", "m2_dst", "m2_amt", "m2_off" } },
+    { "MATRIX 3-4", { "m3_src", "m3_dst", "m3_amt", "m3_off", "m4_src", "m4_dst", "m4_amt", "m4_off" } },
+};
+static const ClapRemotePage k_aether_fx_remote_pages[] = {
+    { "PROCESSOR", { "fx_mode", "field", "time", "form", "cell", "mix", "feed", "shimmer_on" } },
+    { "INPUT / FB", { "in_gain", "input_mode", "soft_clip", "fuse", "seed", "feed", "sync", "gain" } },
+    { "SHIMMER", { "shimmer_on", "shimmer_mix", "shimmer_pitch", "shimmer_decay", "shimmer_tone", "field", "mix", "gain" } },
+    { "MOD SOURCE", { "lfo_on", "mod_norm", "lfo_rate", "lfo_wave", "lfo_depth", "env_sens", "soft_clip", "gain" } },
+    { "MOD MATRIX", { "mod_field", "mod_time", "mod_form", "mod_cell", "mod_feed", "shimmer_on", "mix", "gain" } },
+};
 
 static const ClapRemotePages k_remote_pages[] = {
     { k_kick_remote_pages, sizeof(k_kick_remote_pages) / sizeof(k_kick_remote_pages[0]) },
@@ -150,4 +169,6 @@ static const ClapRemotePages k_remote_pages[] = {
     { k_bl101_fx_remote_pages, sizeof(k_bl101_fx_remote_pages) / sizeof(k_bl101_fx_remote_pages[0]) },
     { k_la50_remote_pages, sizeof(k_la50_remote_pages) / sizeof(k_la50_remote_pages[0]) },
     { k_strings_remote_pages, sizeof(k_strings_remote_pages) / sizeof(k_strings_remote_pages[0]) },
+    { k_aether_remote_pages, sizeof(k_aether_remote_pages) / sizeof(k_aether_remote_pages[0]) },
+    { k_aether_fx_remote_pages, sizeof(k_aether_fx_remote_pages) / sizeof(k_aether_fx_remote_pages[0]) },
 };

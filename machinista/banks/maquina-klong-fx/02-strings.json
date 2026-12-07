@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:klong-fx",
+ "name": "Strings",
+ "patches": [
+  {
+   "name": "Chord Strings",
+   "controls": {
+    "model": 4,
+    "polyphony": 4,
+    "coarse": 0,
+    "fine": 0,
+    "note_source": 0,
+    "structure": 60,
+    "brightness": 75,
+    "damping": 100,
+    "position": 50,
+    "output": 0,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Sympathetic Strings",
+   "controls": {
+    "model": 1,
+    "polyphony": 2,
+    "coarse": 0,
+    "fine": 0,
+    "note_source": 0,
+    "structure": 70,
+    "brightness": 80,
+    "damping": 95,
+    "position": 40,
+    "output": 0,
+    "gain": 0
+   }
+  }
+ ]
+}

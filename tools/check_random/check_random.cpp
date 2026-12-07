@@ -93,6 +93,11 @@ int main()
                                  : maquina::isStrings(d.voice) ? p.page == 7 || !std::strcmp(p.symbol, "strings_on") ||
                                                                      !std::strcmp(p.symbol, "wave_on") ||
                                                                      !std::strcmp(p.symbol, "fx_on")
+                                 // Aether / Aether FX: modulator on / off switches (performance, never randomized)
+                                 : maquina::isAether(d.voice) ? p.page == 7 || !std::strcmp(p.symbol, "lfo_on") ||
+                                                                    !std::strcmp(p.symbol, "rng_on") ||
+                                                                    !std::strcmp(p.symbol, "sloth_on") ||
+                                                                    !std::strcmp(p.symbol, "wog_on")
                                  : maquina::hasChannels(d.voice)
                                      ? !std::strcmp(p.symbol, "trig_mode") || std::strstr(p.symbol, "_mute") != nullptr
                                      : p.page == 7;

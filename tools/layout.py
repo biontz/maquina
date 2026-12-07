@@ -9,6 +9,7 @@
   s1vave/bl101/           S1Vave (SH-101-style firmware): bl101 + bl101_fx
   lasynth/la50/           LA synthesis playing D-50 patches (dsynkant + Munt): la50
   stringmachine/strings/  string machine (after jpcima's string-machine) + Plaits wavetables: strings
+  soundscape/aether/      stereo texture/drone synth + spatial/shimmer processor: aether + aether_fx
 
 each with engine/, third_party/, plugins/<plugin>/ and presets/<voice>/.
 """
@@ -27,6 +28,7 @@ ACIDA = os.path.join(ROOT, "openrb", "acida")
 BL101 = os.path.join(ROOT, "s1vave", "bl101")
 LA50 = os.path.join(ROOT, "lasynth", "la50")
 STRINGS = os.path.join(ROOT, "stringmachine", "strings")
+AETHER = os.path.join(ROOT, "soundscape", "aether")
 
 LXR_FW = os.path.join(DRUM02, "third_party", "lxr-firmware")
 
@@ -42,6 +44,7 @@ MODULE_OF = {
     "bl101": BL101, "bl101_fx": BL101,
     "la50": LA50,
     "strings": STRINGS,
+    "aether": AETHER, "aether_fx": AETHER,
 }
 
 

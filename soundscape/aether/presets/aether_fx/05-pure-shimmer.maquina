@@ -1,0 +1,19 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Pure Shimmer
+category = Shimmer
+tags = long, bright, clean, soft
+fx_mode = Diffuse
+in_gain = 0
+field = 0
+time = 64
+form = 60
+cell = 0
+seed = 17
+feed = 0
+mix = 0
+shimmer_on = On
+shimmer_mix = 64
+shimmer_pitch = 12
+shimmer_decay = 80
+shimmer_tone = 64

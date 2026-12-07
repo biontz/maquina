@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:klong-fx",
+ "name": "Resonant",
+ "patches": [
+  {
+   "name": "Low Body",
+   "controls": {
+    "model": 0,
+    "polyphony": 1,
+    "coarse": -24,
+    "fine": 0,
+    "note_source": 0,
+    "structure": 35,
+    "brightness": 55,
+    "damping": 95,
+    "position": 50,
+    "output": 0,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Tuned Body",
+   "controls": {
+    "model": 0,
+    "polyphony": 1,
+    "coarse": 0,
+    "fine": 0,
+    "note_source": 0,
+    "structure": 40,
+    "brightness": 70,
+    "damping": 70,
+    "position": 30,
+    "output": 0,
+    "gain": 0
+   }
+  }
+ ]
+}

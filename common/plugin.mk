@@ -34,7 +34,7 @@ FILES_DSP += Engine.cpp
 endif
 # Maquina Klang / Klong: the host with the Mutable headers in its own
 # translation unit; the Mutable code itself is libklang.a / libklong.a
-ifneq ($(MAQUINA_KLANG)$(MAQUINA_KLONG)$(MAQUINA_ACIDA)$(MAQUINA_BL101)$(MAQUINA_LA50)$(MAQUINA_STRINGS),)
+ifneq ($(MAQUINA_KLANG)$(MAQUINA_KLONG)$(MAQUINA_ACIDA)$(MAQUINA_BL101)$(MAQUINA_LA50)$(MAQUINA_STRINGS)$(MAQUINA_AETHER),)
 FILES_DSP += Engine.cpp
 endif
 
@@ -99,6 +99,12 @@ ifeq ($(MAQUINA_STRINGS),1)
 BUILD_CXX_FLAGS += -DMAQUINA_STRINGS=1
 LINK_FLAGS += $(ENGINE_BUILD)/libstrings.a $(ENGINE_BUILD)/libklang.a
 $(lv2_dsp) $(clap) $(vst3) $(jack): $(ENGINE_BUILD)/libstrings.a $(ENGINE_BUILD)/libklang.a
+endif
+# MAQUINA_AETHER=1: Maquina Aether / Aether FX (AetherHost); the engine is libaether.a (soundscape/Makefile)
+ifeq ($(MAQUINA_AETHER),1)
+BUILD_CXX_FLAGS += -DMAQUINA_AETHER=1
+LINK_FLAGS += $(ENGINE_BUILD)/libaether.a
+$(lv2_dsp) $(clap) $(vst3) $(jack): $(ENGINE_BUILD)/libaether.a
 endif
 BUILD_CXX_FLAGS += -std=gnu++17 -DMAQUINA_VOICE_INDEX=$(MAQUINA_VOICE_INDEX) $(MAQUINA_INCLUDES)
 LINK_FLAGS += $(ENGINE_BUILD)/libmaquinaengine.a -lm

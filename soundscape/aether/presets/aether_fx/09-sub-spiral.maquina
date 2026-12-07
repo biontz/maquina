@@ -1,0 +1,21 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Sub Spiral
+category = Shifter
+tags = dark, metallic, modulated
+fx_mode = Diffuse
+in_gain = 0
+field = -18
+time = 68
+form = 68
+cell = -38
+seed = 77
+feed = -68
+mix = 58
+mod_norm = Cascade
+lfo_rate = 22
+lfo_wave = Chaos
+lfo_depth = 42
+env_sens = 55
+mod_field = -26
+mod_cell = -30

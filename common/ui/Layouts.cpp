@@ -30,6 +30,10 @@ Credit creditOf(uint8_t v)
     if (maquina::isStrings(v))
         return { "after jpcima string-machine \xc2\xb7 MI Plaits \xc2\xb7 unofficial",
                  "string-machine, Plaits \xc2\xb7 unofficial" };
+    if (v == maquina::kAetherFxVoice)
+        return { "spatial shimmer & shift FX", "shimmer & shift FX" };
+    if (maquina::isAether(v))
+        return { "stereo soundscape & texture synth", "soundscape & texture synth" };
     if (maquina::isLa50(v))
         return { "LA synthesis \xc2\xb7 reads D-50 patches \xc2\xb7 dsynkant, Munt \xc2\xb7 unofficial",
                  "LA synthesis \xc2\xb7 dsynkant, Munt \xc2\xb7 unofficial" };
@@ -669,7 +673,8 @@ void makeLxr(Layout& L)
     const size_t nSpecs = snare ? std::size(kLxrSnareBoxes) : metal ? std::size(kLxrMetalBoxes) : std::size(kLxrDrumBoxes);
     const LxrPageSpec* pages = snare ? kLxrSnarePages : metal ? kLxrMetalPages : kLxrDrumPages;
 
-    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset, ph = 568;
+    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset, ph = 586;
+    const float ch = ph - 18;
     L.panel = { px, py, pw, ph };
     const float x0 = px + 16, x1 = px + pw - 16, top = py + 14;
 
@@ -699,7 +704,7 @@ void makeLxr(Layout& L)
 
     // rows
     const float rowY[3] = { top + 96 + 20, top + 96 + 20 + 132 + 20, top + 96 + 20 + 132 + 20 + 124 + 20 };
-    const float rowH[3] = { 132, 124, py + ph - 16 - (top + 96 + 20 + 132 + 20 + 124 + 20) };
+    const float rowH[3] = { 132, 124, py + ch - 16 - (top + 96 + 20 + 132 + 20 + 124 + 20) };
     constexpr float kKnobD = 52, kMini = 14, kMiniGap = 5, kItemGap = 8, kPadX = 10;
     struct Placed { const LxrItem* it; int p, p2; float w; };
     auto itemWidth = [&](const LxrItem& it, int p, int p2) -> float {
@@ -893,13 +898,14 @@ void makeGraphene(Layout& L)
     const GrSecSpec* specs = fx ? kBl101FxSecs : kBl101Secs;
     const size_t nSpecs = fx ? std::size(kBl101FxSecs) : std::size(kBl101Secs);
     const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset;
-    const float ph = fx ? 358 : 698;
+    const float ph = fx ? 376 : 716;
+    const float ch = ph - 18;
     L.panel = { px, py, pw, ph };
     const float x0 = px + 8, x1 = px + pw - 8;
     std::vector<float> rowH = fx ? std::vector<float> { 212 } : std::vector<float> { 212, 118, 112 };
     float used = 0;
     for (float h : rowH) used += h + 6;
-    rowH.push_back(ph - 16 - used);
+    rowH.push_back(ch - 16 - used);
     float ry = py + 8;
     for (size_t r = 0; r < rowH.size(); ++r) {
         struct Unit { std::vector<std::pair<const GrItem*, int>> items; float w; };
@@ -1087,11 +1093,12 @@ void makeLa50New(Layout& L)
 {
     La50Panel& P = L.la50;
     P.used = true;
-    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset, ph = 638;
+    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset, ph = 656;
+    const float ch = ph - 18;
     L.panel = { px, py, pw, ph };
     const float x0 = px + 8, y0 = py + 8, colPatch = 186;
     // PATCH column
-    L.decos.push_back({ Deco::GrSection, { x0, y0, colPatch, ph - 16 }, "PATCH" });
+    L.decos.push_back({ Deco::GrSection, { x0, y0, colPatch, ch - 16 }, "PATCH" });
     const float lx = x0 + 10, lw = colPatch - 20;
     float y = y0 + kGrTitleH + 8;
     P.lcd = { lx, y, lw, 56 };
@@ -1113,7 +1120,7 @@ void makeLa50New(Layout& L)
     P.import = { lx + 66, y, lw - 66, 26 };
     y += 26 + 10;
     {
-        const float bottom = y0 + ph - 16 - 10, gap = 8, eh = (bottom - y - 2 * gap) / 3;
+        const float bottom = y0 + ch - 16 - 10, gap = 8, eh = (bottom - y - 2 * gap) / 3;
         for (int k = 0; k < 3; ++k) P.env[k] = { lx, y + k * (eh + gap), lw, eh };
     }
     // the rows: sections (first column, last column, title, width, slots: 0 centred,
@@ -1126,7 +1133,7 @@ void makeLa50New(Layout& L)
     };
     const float rx0 = x0 + colPatch + 6, rx1 = px + pw - 8;
     const float rowY[3] = { y0, y0 + 202 + 6, y0 + 2 * (202 + 6) };
-    const float rowH[3] = { 202, 202, y0 + ph - 16 - (y0 + 2 * (202 + 6)) };
+    const float rowH[3] = { 202, 202, y0 + ch - 16 - (y0 + 2 * (202 + 6)) };
     const La50SlotSpec* rows[3] = { kLa50Row1, kLa50Row2, kLa50Row3 };
     const int counts[3] = { int(std::size(kLa50Row1)), int(std::size(kLa50Row2)), int(std::size(kLa50Row3)) };
     static const char* const kPartial[4] = { "u_p1_", "u_p2_", "l_p1_", "l_p2_" };
@@ -1446,12 +1453,13 @@ void makePlethora(Layout& L)
 // edge to edge in each section (space-between), each centred vertically
 void makeAcidaFx(Layout& L)
 {
-    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset, ph = 358;
+    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset, ph = 376;
+    const float ch = ph - 18;
     L.panel = { px, py, pw, ph };
     const float x0 = px + 20, x1 = px + pw - 20, col3 = 165, gap = 6;
     const float x3 = x1 - col3, vr2 = x3 - gap, avail = vr2 - gap - x0 - 2 * gap - 1.5f;
     const float w1 = avail * 2.6f / 9.6f, vr1 = x0 + w1 + gap, x2 = vr1 + 1.5f + gap, w2 = vr2 - gap - x2;
-    const float rowH = ph / 2;
+    const float rowH = ch / 2;
     L.decos.push_back({ Deco::Seam, { px, py + rowH, pw, 1 } });
     enum K { Kn, On, Mode };
     struct It { K k; const char* sym; const char* label; float size; };
@@ -1600,6 +1608,256 @@ void makeDredrum(Layout& L)
     makeDrawer(L, py + ph, true);
 }
 
+// Erica black & white - Aether & Aether FX (DESIGN-GUIDE §3.6a + compact bottom Modulation / Shimmer strip)
+void makeAether(Layout& L)
+{
+    const bool fx = voiceDef().voice == maquina::kAetherFxVoice;
+    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset;
+    const float ph = fx ? 596.f : 736.f;
+    L.panel = { px, py, pw, ph };
+    static const float kPix[][2] = { { 226, 18 }, { 235, 18 }, { 235, 27 }, { 646, 14 }, { 646, 23 }, { 655, 23 },
+                                     { 444, 160 }, { 453, 160 }, { 453, 169 }, { 1004, 165 }, { 1013, 156 }, { 1013, 165 },
+                                     { 696, 444 }, { 705, 444 }, { 705, 453 } };
+    for (const auto& q : kPix) L.decos.push_back({ Deco::Pixel, { px + q[0], py + q[1], 7, 7 } });
+
+    const float x0 = px + 28, x1 = px + pw - 28, y0 = py + 20;
+    L.decos.push_back({ Deco::Logo, { x0, y0, 198, 150 } });
+    L.oled = { x0 + 206, y0 + 7, 400, 136 };
+
+    // Top-right strip: BANK / PROC selector, bat-toggle (MODE or INPUT), GAIN (58 px)
+    if (const int p = findParam(fx ? "fx_mode" : "algorithm"); p >= 0) {
+        const float cx = px + 738, top = y0 + (150 - 52) / 2;
+        Ctl c { uint32_t(p), CtlType::Select, fx ? "PROC" : "BANK 1", cx - 54 - 19, top, 108 + 38, 52 };
+        c.ax = cx; c.ay = top + 21 + 14; c.size = 1; c.bw = 108; c.bh = 28; c.labelY = top + 7.f; c.look = Ctl::LxrSel;
+        L.ctls.push_back(c);
+    }
+    if (const int p = findParam(fx ? "input_mode" : "mode"); p >= 0) {
+        const float cx = px + 876, top = y0 + (150 - 67) / 2;
+        Ctl c { uint32_t(p), CtlType::Switch, fx ? "Input" : "Mode", cx - 42, top, 84, 67 };
+        c.ax = cx + 22; c.ay = top + 21 + 23; c.size = 1; c.bw = 18; c.bh = 46; c.labelY = top + 6.5f; c.labelX = cx + 4;
+        c.look = Ctl::ErBat;
+        L.ctls.push_back(c);
+    }
+    if (const int p = findParam("gain"); p >= 0) {
+        const float cx = px + 992, top = y0 + (150 - 94) / 2;
+        Ctl c { uint32_t(p), CtlType::Knob, "Gain", cx - 40, top, 80, 94 };
+        c.ax = cx; c.ay = top + 19 + 29; c.size = 58; c.labelY = top + 6.5f; c.valueY = top + 19 + 58 + 6 + 5.5f;
+        c.look = Ctl::ErKnob;
+        L.ctls.push_back(c);
+    }
+
+    auto addBigKnob = [&](const char* sym, const char* label, float cx, float ky, float slotW) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        Ctl c { uint32_t(p), CtlType::Knob, label, cx - slotW / 2, ky, slotW, 106 };
+        c.ax = cx; c.ay = ky + 19 + 35; c.size = 70; c.labelY = ky + 6.5f; c.valueY = ky + 19 + 70 + 6 + 5.5f;
+        c.look = Ctl::ErKnob;
+        L.ctls.push_back(c);
+    };
+    auto addSmallKnob = [&](const char* sym, const char* label, float cx, float by) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        Ctl c { uint32_t(p), CtlType::Knob, label, cx - 30, by, 60, 76 };
+        c.ax = cx; c.ay = by + 22; c.size = 44; c.labelY = by + 48 + 6.5f; c.valueY = by + 48 + 13 + 4 + 5.5f;
+        c.n = 1; c.look = Ctl::ErKnob;
+        L.ctls.push_back(c);
+    };
+    auto addBtn = [&](const char* sym, const char* label, float cx, float by) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        const float top = by + 76 - 63;
+        Ctl c { uint32_t(p), CtlType::Toggle, label, cx - 28, top, 56, 50 };
+        c.ax = cx; c.ay = top + 13; c.size = 26; c.labelY = top + 26 + 8 + 6.5f; c.look = Ctl::ErButton;
+        L.ctls.push_back(c);
+    };
+
+    const float cy0 = y0 + 150 + 16;
+    const float ky = cy0 + 12 + 26 + 12;
+    const float by = ky + 106 + 12;
+
+    if (!fx) {
+        // 3 columns under white rules: GENERATOR (404) | FIELD · VCA (224) | PROCESSOR (352)
+        const float wGen = 404, wFv = 224, gap = 22;
+        const float xGen = x0, xFv = xGen + wGen + gap, xProc = xFv + wFv + gap, wProc = x1 - xProc;
+
+        // GENERATOR
+        L.decos.push_back({ Deco::HRule, { xGen, cy0, wGen, 1.5f } });
+        L.decos.push_back({ Deco::RuleText, { xGen, cy0 + 25, 0, 0 }, "GENERATOR" });
+        static const char* const kGenBig[4][2] = { { "warp", "Warp" }, { "span", "Span" }, { "morph", "Morph" }, { "fuse", "Fuse" } };
+        for (int i = 0; i < 4; ++i)
+            addBigKnob(kGenBig[i][0], kGenBig[i][1], xGen + (i + 0.5f) * wGen / 4, ky, wGen / 4);
+        static const char* const kGenSm[4][2] = { { "basis", "Basis" }, { "scan", "Scan" }, { "octave", "Octave" }, { "tune_fine", "Fine" } };
+        for (int i = 0; i < 4; ++i)
+            addSmallKnob(kGenSm[i][0], kGenSm[i][1], xGen + (i + 0.5f) * wGen / 5, by);
+        addBtn("key_track", "Track", xGen + 4.5f * wGen / 5, by);
+
+        // FIELD · VCA
+        L.decos.push_back({ Deco::HRule, { xFv, cy0, wFv, 1.5f } });
+        L.decos.push_back({ Deco::RuleText, { xFv, cy0 + 25, 0, 0 }, "FIELD \xc2\xb7 VCA" });
+        addBigKnob("field", "Field", xFv + 0.25f * wFv, ky, wFv / 2);
+        addBigKnob("level", "Level", xFv + 0.75f * wFv, ky, wFv / 2);
+        static const char* const kFvSm[4][2] = { { "attack", "Attack" }, { "release", "Release" }, { "glide", "Glide" }, { "velocity", "Velo" } };
+        for (int i = 0; i < 4; ++i)
+            addSmallKnob(kFvSm[i][0], kFvSm[i][1], xFv + (i + 0.5f) * wFv / 4, by);
+
+        // PROCESSOR
+        L.decos.push_back({ Deco::HRule, { xProc, cy0, wProc, 1.5f } });
+        L.decos.push_back({ Deco::RuleText, { xProc, cy0 + 25, 0, 0 }, "PROCESSOR" });
+        if (const int pm = findParam("proc_mode"); pm >= 0) {
+            const float bw = 114, bh = 22, bx = x1 - bw, byp = cy0 + 12;
+            Ctl c { uint32_t(pm), CtlType::Select, nullptr, bx, byp, bw, bh };
+            c.ax = bx + bw / 2; c.ay = byp + bh / 2; c.size = 1; c.bw = bw; c.bh = bh;
+            c.look = Ctl::Window;
+            L.ctls.push_back(c);
+        }
+        static const char* const kPrBig[4][2] = { { "form", "Form" }, { "cell", "Cell" }, { "feed", "Feed" }, { "mix", "Mix" } };
+        for (int i = 0; i < 4; ++i)
+            addBigKnob(kPrBig[i][0], kPrBig[i][1], xProc + (i + 0.5f) * wProc / 4, ky, wProc / 4);
+        addSmallKnob("time", "Time", xProc + 0.5f * wProc / 3, by);
+        addSmallKnob("seed", "Seed", xProc + 1.5f * wProc / 3, by);
+        addBtn("sync", "Sync", xProc + 2.5f * wProc / 3, by);
+    } else {
+        // Aether FX: 2 columns under white rules: INPUT · FIELD (294) | PROCESSOR (708)
+        const float wIn = 294, gap = 22, xIn = x0, xProc = xIn + wIn + gap, wProc = x1 - xProc;
+        L.decos.push_back({ Deco::HRule, { xIn, cy0, wIn, 1.5f } });
+        L.decos.push_back({ Deco::RuleText, { xIn, cy0 + 25, 0, 0 }, "INPUT \xc2\xb7 FIELD" });
+        addBigKnob("in_gain", "In Gain", xIn + 0.25f * wIn, ky, wIn / 2);
+        addBigKnob("field", "Field", xIn + 0.75f * wIn, ky, wIn / 2);
+        addSmallKnob("fuse", "Fuse", xIn + 0.28f * wIn, by);
+        addBtn("soft_clip", "Soft Clip", xIn + 0.72f * wIn, by);
+
+        L.decos.push_back({ Deco::HRule, { xProc, cy0, wProc, 1.5f } });
+        L.decos.push_back({ Deco::RuleText, { xProc, cy0 + 25, 0, 0 }, "PROCESSOR" });
+        static const char* const kFxBig[6][2] = { { "time", "Time" }, { "form", "Form" }, { "cell", "Cell" },
+                                                  { "feed", "Feed" }, { "seed", "Seed" }, { "mix", "Mix" } };
+        for (int i = 0; i < 6; ++i)
+            addBigKnob(kFxBig[i][0], kFxBig[i][1], xProc + (i + 0.5f) * wProc / 6, ky, wProc / 6);
+        addBtn("sync", "Sync", xProc + 0.5f * wProc / 6, by);
+    }
+
+    // Bottom strip (under white rules): MODULATION (left 672) | SHIMMER (right 330)
+    const float ry0 = by + 76 + 18;
+    const float wMod = 672, gap2 = 22, xMod = x0, xShm = xMod + wMod + gap2, wShm = x1 - xShm;
+    const float rky = ry0 + 38;
+
+    L.decos.push_back({ Deco::HRule, { xMod, ry0, wMod, 1.5f } });
+    L.decos.push_back({ Deco::RuleText, { xMod, ry0 + 22, 0, 0 }, "MODULATION" });
+    if (const int p = findParam("lfo_on"); p >= 0) {
+        const float px0 = xMod + 160, py0 = ry0 + 12, pw0 = 68, ph0 = 18;
+        Ctl c { uint32_t(p), CtlType::Toggle, "LFO", px0, py0, pw0, ph0 };
+        c.ax = px0 + pw0 / 2; c.ay = py0 + ph0 / 2; c.bw = pw0; c.bh = ph0; c.n = 1; c.look = Ctl::ErButton;
+        L.ctls.push_back(c);
+    }
+    if (const int p = findParam("mod_norm"); p >= 0) {
+        const float wcx = xMod + wMod - 13 - 6 - 48 - 148;
+        Ctl c { uint32_t(p), CtlType::Select, nullptr, wcx - 48 - 19, ry0 + 9, 96 + 38, 24 };
+        c.ax = wcx; c.ay = ry0 + 21; c.size = 1; c.bw = 96; c.bh = 24; c.look = Ctl::LxrSel;
+        L.ctls.push_back(c);
+    }
+    if (const int p = findParam("lfo_wave"); p >= 0) {
+        const float wcx = xMod + wMod - 13 - 6 - 48;
+        Ctl c { uint32_t(p), CtlType::Select, nullptr, wcx - 48 - 19, ry0 + 9, 96 + 38, 24 };
+        c.ax = wcx; c.ay = ry0 + 21; c.size = 1; c.bw = 96; c.bh = 24; c.look = Ctl::LxrSel;
+        L.ctls.push_back(c);
+    }
+    if (!fx) {
+        static const char* const kModK[9][2] = {
+            { "lfo_rate", "Rate" }, { "lfo_depth", "LFO" }, { "env_depth", "Env" }, { "at_depth", "AT/Mod" },
+            { "mod_morph", ">Morph" }, { "mod_basis", ">Basis" }, { "mod_field", ">Field" },
+            { "mod_time", ">Time" }, { "mod_form", ">Form" }
+        };
+        for (int i = 0; i < 9; ++i)
+            addSmallKnob(kModK[i][0], kModK[i][1], xMod + (i + 0.5f) * wMod / 9, rky);
+    } else {
+        static const char* const kFxModK[8][2] = {
+            { "lfo_rate", "Rate" }, { "lfo_depth", "LFO" }, { "env_sens", "Env" },
+            { "mod_field", ">Field" }, { "mod_time", ">Time" }, { "mod_form", ">Form" },
+            { "mod_cell", ">Cell" }, { "mod_feed", ">Feed" }
+        };
+        for (int i = 0; i < 8; ++i)
+            addSmallKnob(kFxModK[i][0], kFxModK[i][1], xMod + (i + 0.5f) * wMod / 8, rky);
+    }
+
+    L.decos.push_back({ Deco::HRule, { xShm, ry0, wShm, 1.5f } });
+    L.decos.push_back({ Deco::RuleText, { xShm, ry0 + 22, 0, 0 }, "SHIMMER" });
+    addBtn("shimmer_on", "On", xShm + 0.5f * wShm / 5, rky);
+    static const char* const kShmK[4][2] = {
+        { "shimmer_mix", "Mix" }, { "shimmer_pitch", "Pitch" }, { "shimmer_decay", "Decay" }, { "shimmer_tone", "Tone" }
+    };
+    for (int i = 0; i < 4; ++i)
+        addSmallKnob(kShmK[i][0], kShmK[i][1], xShm + (i + 1.5f) * wShm / 5, rky);
+
+    // Row 4 (Synth only): Tabbed CHAOS MOD (Shift Reg | Attractor | Wander) / MOD MATRIX (M1..M4)
+    if (!fx) {
+        const float ry4 = rky + 76 + 18;
+        const float ky4 = ry4 + 36;
+        auto addTabKnob = [&](const char* sym, const char* label, float cx, float topY, uint8_t tg) {
+            addSmallKnob(sym, label, cx, topY);
+            if (!L.ctls.empty()) L.ctls.back().tabGroup = tg;
+        };
+        auto addTabBtn = [&](const char* sym, const char* label, float cx, float topY, uint8_t tg) {
+            addBtn(sym, label, cx, topY);
+            if (!L.ctls.empty()) L.ctls.back().tabGroup = tg;
+        };
+        auto addTabWin = [&](const char* sym, const char* label, float cx, float cy, float bw, float bh, uint8_t tg) {
+            const int p = findParam(sym);
+            if (p < 0) return;
+            Ctl c { uint32_t(p), CtlType::Select, label, cx - bw / 2, cy - bh / 2, bw, bh };
+            c.ax = cx; c.ay = cy; c.size = 1; c.bw = bw; c.bh = bh;
+            c.labelY = cy - bh / 2 - 8.f;
+            c.look = Ctl::Window;
+            c.tabGroup = tg;
+            L.ctls.push_back(c);
+        };
+
+        auto addTabPill = [&](const char* sym, const char* label, float x, float y, float w, float h, uint8_t tg) {
+            const int p = findParam(sym);
+            if (p < 0) return;
+            Ctl c { uint32_t(p), CtlType::Toggle, label, x, y, w, h };
+            c.ax = x + w / 2; c.ay = y + h / 2; c.bw = w; c.bh = h; c.n = 1; c.look = Ctl::ErButton;
+            c.tabGroup = tg;
+            L.ctls.push_back(c);
+        };
+
+        // Tab 0 (tabGroup = 1): SHIFT REG (375) | ATTRACTOR (210) | WANDER (375)
+        const float wRng = 375, wSlo = 210, gap4 = 22;
+        const float xRng = x0, xSlo = xRng + wRng + gap4, xWog = xSlo + wSlo + gap4, wWog = x1 - xWog;
+        addTabPill("rng_on", nullptr, xRng + 84, ky4 - 9, 48, 16, 1);
+        addTabBtn("rng_mode", "Clock", xRng + 0.5f * wRng / 4, ky4 + 8, 1);
+        addTabKnob("rng_rate", "Rate", xRng + 1.5f * wRng / 4, ky4 + 8, 1);
+        addTabKnob("rng_chaos", "Chaos", xRng + 2.5f * wRng / 4, ky4 + 8, 1);
+        addTabKnob("rng_slew", "Slew", xRng + 3.5f * wRng / 4, ky4 + 8, 1);
+
+        addTabPill("sloth_on", nullptr, xSlo + 88, ky4 - 9, 48, 16, 1);
+        addTabWin("sloth_speed", "Speed", xSlo + 58, ky4 + 42, 104, 26, 1);
+        addTabKnob("sloth_bal", "Balance", xSlo + 162, ky4 + 8, 1);
+
+        addTabPill("wog_on", nullptr, xWog + 64, ky4 - 9, 48, 16, 1);
+        addTabBtn("wog_mode", "Clock", xWog + 0.5f * wWog / 4, ky4 + 8, 1);
+        addTabKnob("wog_rate", "Rate", xWog + 1.5f * wWog / 4, ky4 + 8, 1);
+        addTabKnob("wog_ego", "Cluster", xWog + 2.5f * wWog / 4, ky4 + 8, 1);
+        addTabKnob("wog_lag", "Jitter", xWog + 3.5f * wWog / 4, ky4 + 8, 1);
+
+        // Tab 1 (tabGroup = 2): 4-slot MOD MATRIX (M1..M4: SRC, DST, Amt, Off)
+        const float slotW = (x1 - x0) / 4.f;
+        static const char* const kMatSyms[4][4] = {
+            { "m1_src", "m1_dst", "m1_amt", "m1_off" },
+            { "m2_src", "m2_dst", "m2_amt", "m2_off" },
+            { "m3_src", "m3_dst", "m3_amt", "m3_off" },
+            { "m4_src", "m4_dst", "m4_amt", "m4_off" },
+        };
+        for (int i = 0; i < 4; ++i) {
+            const float sx = x0 + float(i) * slotW;
+            addTabWin(kMatSyms[i][0], nullptr, sx + 80, ky4 + 26, 96, 22, 2);
+            addTabWin(kMatSyms[i][1], nullptr, sx + 80, ky4 + 58, 96, 22, 2);
+            addTabKnob(kMatSyms[i][2], "Amt", sx + 162, ky4 + 8, 2);
+            addTabKnob(kMatSyms[i][3], "Off", sx + 220, ky4 + 8, 2);
+        }
+    }
+
+    makeDrawer(L, py + ph);
+}
+
 void makeNewLayout(Layout& L)
 {
     switch (voiceDef().voice) {
@@ -1616,6 +1874,8 @@ void makeNewLayout(Layout& L)
     case maquina::kOneiroiFxVoice: makeOneiroi(L); break;
     case maquina::kPlethoraVoice: makePlethora(L); break;
     case maquina::kDredrumVoice: makeDredrum(L); break;
+    case maquina::kAetherVoice:
+    case maquina::kAetherFxVoice: makeAether(L); break;
     default:
         if (maquina::isLxrVoice(voiceDef().voice)) makeLxr(L);
         break;

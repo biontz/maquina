@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:klong-fx",
+ "name": "Drone",
+ "patches": [
+  {
+   "name": "Drone Strings",
+   "controls": {
+    "model": 2,
+    "polyphony": 2,
+    "coarse": -12,
+    "fine": 0,
+    "note_source": 0,
+    "structure": 30,
+    "brightness": 55,
+    "damping": 125,
+    "position": 30,
+    "output": 0,
+    "gain": 0
+   }
+  }
+ ]
+}

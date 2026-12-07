@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:klong-fx",
+ "name": "Bells",
+ "patches": [
+  {
+   "name": "Metal Bells",
+   "controls": {
+    "model": 0,
+    "polyphony": 2,
+    "coarse": 0,
+    "fine": 0,
+    "note_source": 0,
+    "structure": 115,
+    "brightness": 110,
+    "damping": 100,
+    "position": 25,
+    "output": 0,
+    "gain": 0
+   }
+  }
+ ]
+}

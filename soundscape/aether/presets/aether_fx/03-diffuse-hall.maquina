@@ -1,0 +1,15 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Diffuse Hall
+category = Diffuse
+tags = long, soft, clean
+fx_mode = Diffuse
+in_gain = 0
+fuse = -36
+field = -16
+time = 78
+form = 82
+cell = 4
+seed = 19
+feed = 56
+mix = 58

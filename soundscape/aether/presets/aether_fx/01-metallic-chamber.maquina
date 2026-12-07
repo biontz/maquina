@@ -1,0 +1,15 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Metallic Chamber
+category = Chamber
+tags = metallic, dark, long
+fx_mode = Chamber
+in_gain = 0
+fuse = 22
+field = -14
+time = 56
+form = 64
+cell = 12
+seed = 31
+feed = 58
+mix = 54

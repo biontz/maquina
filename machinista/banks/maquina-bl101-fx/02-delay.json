@@ -1,0 +1,61 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:bl101-fx",
+ "name": "Delay",
+ "patches": [
+  {
+   "name": "Quarter Echo",
+   "controls": {
+    "chorus_mode": 0,
+    "dly_level": 92,
+    "dly_time": 124,
+    "dly_feedback": 68,
+    "dly_sync": 1,
+    "rev_level": 75,
+    "rev_time": 100,
+    "rev_type": 6,
+    "rev_predelay": 20,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Sixteenth Echo",
+   "controls": {
+    "chorus_mode": 0,
+    "dly_level": 40,
+    "dly_time": 76,
+    "dly_feedback": 40,
+    "dly_sync": 1,
+    "rev_level": 97,
+    "rev_time": 127,
+    "rev_type": 6,
+    "rev_predelay": 10,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Slap Repeats",
+   "controls": {
+    "chorus_mode": 0,
+    "dly_level": 88,
+    "dly_time": 52,
+    "dly_feedback": 105,
+    "dly_sync": 1,
+    "rev_level": 79,
+    "rev_time": 100,
+    "rev_type": 5,
+    "rev_predelay": 20,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  }
+ ]
+}

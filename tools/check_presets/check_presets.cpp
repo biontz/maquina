@@ -27,6 +27,7 @@ static std::string presetDir(const std::string& voice)
     else if (voice == "bl101" || voice == "bl101_fx") module = "s1vave/bl101";
     else if (voice == "la50") module = "lasynth/la50";
     else if (voice == "strings") module = "stringmachine/strings";
+    else if (voice == "aether" || voice == "aether_fx") module = "soundscape/aether";
     return module + "/presets/" + voice;
 }
 

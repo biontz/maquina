@@ -789,6 +789,170 @@ def strings_params():
     return params, [pg for pg in pages if pg["controls"]]
 
 
+# Maquina Aether & Aether FX (stereo soundscape/texture synth + spatial/shimmer processor): soundscape/aether/
+AETHER_VOICE = 29
+AETHER_FX_VOICE = 30
+AETHER_PAGE_TITLES = {0: "GENERATOR", 1: "FIELD / VCA", 2: "PROCESSOR", 3: "SHIMMER",
+                      4: "MOD SOURCE", 5: "MOD QUICK", 6: "CHAOS MOD", 8: "MOD MATRIX"}
+AETHER_FX_PAGE_TITLES = {0: "INPUT / FIELD", 1: "PROCESSOR", 2: "SHIMMER",
+                         3: "MOD SOURCE", 4: "MOD MATRIX"}
+# log-mapped parameters (soundscape/aether/engine/AetherUnits.hpp)
+AETHER_LOG = {"attack": (0.001, 0.18, 15.0), "release": (0.005, 0.85, 25.0),
+              "glide": (0.001, 0.04, 2.0), "lfo_rate": (0.02, 0.35, 20.0),
+              "time": (0.002, 0.085, 0.600),
+              "rng_rate": (0.05, 2.0, 40.0), "wog_rate": (0.08, 1.5, 25.0)}
+
+
+def aether_params(fx=False):
+    """Maquina Aether / Aether FX parameters (soundscape/aether/engine/AetherUnits.hpp)."""
+    params = []
+    onoff = ["Off", "On"]
+
+    def p(symbol, short, page, kind, default, fwmax=100, offset=0, labels=None):
+        params.append(dict(symbol=symbol, name=short, short=short, page=page, kind=kind, fwmax=fwmax,
+                           offset=offset, labels=labels, default=default))
+
+    def logp(symbol, short, page):
+        p(symbol, short, page, "Int", log_knee(*AETHER_LOG[symbol]), 127)
+
+    if not fx:
+        # GENERATOR (page 0)
+        p("algorithm", "Algo", 0, "Enum", 0, 23,
+          labels=["Dual Analog", "Wavefold Pair", "WT Phase Mod", "Diatonic Cluster", "Free Cluster",
+                  "VOSIM Formant", "Vector Pad", "Additive",
+                  "Supersaw Swarm", "Bowed String", "Modal Resonator", "Through-Zero FM",
+                  "Phase Distortion", "Pulsar Cloud", "Chaos Attractor", "Aero Noise",
+                  "Scanned Synth", "Stochastic Walk", "Wave Terrain", "Feedback Loop",
+                  "Shift-Reg Chaos", "Dual Drone", "Organismic", "Bytebeat CMOS"])
+        p("basis", "Basis", 0, "Int", 0, 72, -36)
+        p("octave", "Octave", 0, "Int", 0, 4, -2)
+        p("tune_fine", "Fine", 0, "Int", 0, 200, -100)
+        p("key_track", "Track", 0, "Toggle", 1, 1, labels=onoff)
+        p("morph", "Morph", 0, "Int", 35)
+        p("warp", "Warp", 0, "Int", 0, 200, -100)
+        p("span", "Span", 0, "Int", 25, 200, -100)
+        p("scan", "Scan", 0, "Int", 30)
+        p("fuse", "Fuse", 0, "Int", 0, 200, -100)
+        # FIELD / VCA (page 1)
+        p("field", "Field", 1, "Int", 0, 200, -100)
+        p("level", "Level", 1, "Int", 80)
+        p("mode", "Mode", 1, "Enum", 0, 1, labels=["Gate", "Drone"])
+        logp("attack", "Attack", 1)
+        logp("release", "Release", 1)
+        logp("glide", "Glide", 1)
+        p("velocity", "Velocity", 1, "Int", 50)
+        # PROCESSOR (page 2)
+        p("proc_mode", "Proc Mode", 2, "Enum", 0, 3, labels=["Auto", "Chamber", "Diffuse", "BBD Taps"])
+        logp("time", "Time", 2)
+        p("form", "Form", 2, "Int", 55)
+        p("cell", "Cell", 2, "Int", 0, 200, -100)
+        p("seed", "Seed", 2, "Int", 17, 127)
+        p("feed", "Feed", 2, "Int", 38, 200, -100)
+        p("mix", "Mix", 2, "Int", 45)
+        p("sync", "Sync", 2, "Toggle", 0, 1, labels=onoff)
+        # SHIMMER (page 3)
+        p("shimmer_on", "Shimmer", 3, "Toggle", 0, 1, labels=onoff)
+        p("shimmer_mix", "Shm Mix", 3, "Int", 35)
+        p("shimmer_pitch", "Shm Pitch", 3, "Int", 12, 24, -12)
+        p("shimmer_decay", "Shm Decay", 3, "Int", 65)
+        p("shimmer_tone", "Shm Tone", 3, "Int", 60)
+        # MOD SOURCE (page 4)
+        p("mod_norm", "Mod Norm", 4, "Enum", 0, 7,
+          labels=["Cascade", "All LFO", "All Env", "Split",
+                  "All Shift", "All Attract", "All Wander", "Chaos Mix"])
+        logp("lfo_rate", "LFO Rate", 4)
+        p("lfo_wave", "LFO Wave", 4, "Enum", 0, 3, labels=["Sine", "Triangle", "Drift", "Chaos"])
+        p("lfo_depth", "LFO Amt", 4, "Int", 30)
+        p("env_depth", "Env Amt", 4, "Int", 35)
+        p("at_depth", "AT / Mod", 4, "Int", 25)
+        # MOD QUICK (page 5)
+        p("mod_morph", ">Morph", 5, "Int", 0, 200, -100)
+        p("mod_basis", ">Basis", 5, "Int", 0, 200, -100)
+        p("mod_field", ">Field", 5, "Int", 0, 200, -100)
+        p("mod_time", ">Time", 5, "Int", 0, 200, -100)
+        p("mod_form", ">Form", 5, "Int", 0, 200, -100)
+        # CHAOS MODULATORS: Shift Register, Strange Attractor, Wander (page 6)
+        p("rng_mode", "Shf Clk", 6, "Toggle", 0, 1, labels=["Free", "Clock"])
+        logp("rng_rate", "Shf Rate", 6)
+        p("rng_chaos", "Shf Chaos", 6, "Int", 45)
+        p("rng_slew", "Shf Slew", 6, "Int", 15)
+        p("sloth_speed", "Attr Spd", 6, "Enum", 1, 3, labels=["Fast", "Slow", "Glacial", "Eon"])
+        p("sloth_bal", "Attr Bal", 6, "Int", 0, 200, -100)
+        p("wog_mode", "Wnd Clk", 6, "Toggle", 0, 1, labels=["Free", "Clock"])
+        logp("wog_rate", "Wnd Rate", 6)
+        p("wog_ego", "Cluster", 6, "Int", 55)
+        p("wog_lag", "Jitter", 6, "Int", 45)
+        # 4-SLOT ROUTING MATRIX: Source / Destination / Amount / Offset (page 8; page 7 = Mix/ExtraParams)
+        mat_srcs = ["Off", "LFO", "Env", "Shift Reg", "Shift Gate",
+                    "Attr X", "Attr Y", "Attr Z",
+                    "Wnd Step", "Wnd Smooth", "Wnd Jitter",
+                    "AT / Mod", "Velocity", "KeyTrack"]
+        mat_dsts = ["Off", "Morph", "Warp", "Span", "Scan", "Fuse",
+                    "Basis", "Field", "Time", "Form", "Cell", "Feed",
+                    "Mix", "Shm Mix", "Shf Rate", "Shf Chaos", "Attr Bal", "Wnd Rate",
+                    "Level", "LFO Rate", "Shm Decay", "Shm Tone"]
+        for slot in range(1, 5):
+            p(f"m{slot}_src", f"M{slot} Src", 8, "Enum", 0, len(mat_srcs) - 1, labels=mat_srcs)
+            p(f"m{slot}_dst", f"M{slot} Dst", 8, "Enum", 0, len(mat_dsts) - 1, labels=mat_dsts)
+            p(f"m{slot}_amt", f"M{slot} Amt", 8, "Int", 0, 200, -100)
+            p(f"m{slot}_off", f"M{slot} Off", 8, "Int", 0, 200, -100)
+        # Modulator On/Off switches (appended at end to preserve existing parameter indices; default On)
+        p("lfo_on", "LFO On", 4, "Toggle", 1, 1, labels=onoff)
+        p("rng_on", "Shf On", 6, "Toggle", 1, 1, labels=onoff)
+        p("sloth_on", "Attr On", 6, "Toggle", 1, 1, labels=onoff)
+        p("wog_on", "Wnd On", 6, "Toggle", 1, 1, labels=onoff)
+    else:
+        # INPUT / FIELD (page 0)
+        p("in_gain", "In Gain", 0, "Int", 0, 36, -18)
+        p("input_mode", "Input", 0, "Enum", 0, 1, labels=["Stereo", "Mono"])
+        p("soft_clip", "Soft Clip", 0, "Toggle", 0, 1, labels=onoff)
+        p("fuse", "Fuse", 0, "Int", 0, 200, -100)
+        p("field", "Field", 0, "Int", 0, 200, -100)
+        # PROCESSOR (page 1)
+        p("fx_mode", "Proc Mode", 1, "Enum", 1, 2, labels=["Chamber", "Diffuse", "BBD Taps"])
+        logp("time", "Time", 1)
+        p("form", "Form", 1, "Int", 60)
+        p("cell", "Cell", 1, "Int", 0, 200, -100)
+        p("seed", "Seed", 1, "Int", 17, 127)
+        p("feed", "Feed", 1, "Int", 42, 200, -100)
+        p("mix", "Mix", 1, "Int", 50)
+        p("sync", "Sync", 1, "Toggle", 0, 1, labels=onoff)
+        # SHIMMER (page 2)
+        p("shimmer_on", "Shimmer", 2, "Toggle", 0, 1, labels=onoff)
+        p("shimmer_mix", "Shm Mix", 2, "Int", 35)
+        p("shimmer_pitch", "Shm Pitch", 2, "Int", 12, 24, -12)
+        p("shimmer_decay", "Shm Decay", 2, "Int", 65)
+        p("shimmer_tone", "Shm Tone", 2, "Int", 60)
+        # MOD SOURCE (page 3)
+        p("mod_norm", "Mod Norm", 3, "Enum", 0, 3, labels=["Cascade", "All LFO", "All Env", "Split"])
+        logp("lfo_rate", "LFO Rate", 3)
+        p("lfo_wave", "LFO Wave", 3, "Enum", 0, 3, labels=["Sine", "Triangle", "Drift", "Chaos"])
+        p("lfo_depth", "LFO Amt", 3, "Int", 30)
+        p("env_sens", "Env Sens", 3, "Int", 40)
+        # MOD MATRIX (page 4)
+        p("mod_field", ">Field", 4, "Int", 0, 200, -100)
+        p("mod_time", ">Time", 4, "Int", 0, 200, -100)
+        p("mod_form", ">Form", 4, "Int", 0, 200, -100)
+        p("mod_cell", ">Cell", 4, "Int", 0, 200, -100)
+        p("mod_feed", ">Feed", 4, "Int", 0, 200, -100)
+        # Modulator On/Off switch (appended at end to preserve existing parameter indices; default On)
+        p("lfo_on", "LFO On", 3, "Toggle", 1, 1, labels=onoff)
+
+    for q in params:
+        q.update(par="0", fwmin=0, modtargets=None)
+        if len(q["short"]) > MAX_SHORT_NAME:
+            sys.exit(f"aether: '{q['short']}' is longer than {MAX_SHORT_NAME} characters")
+        lo, hi = q["offset"], q["fwmax"] + q["offset"]
+        if q["kind"] in ("Enum", "Toggle"):
+            lo, hi = 0, len(q["labels"]) - 1
+        if not lo <= q["default"] <= hi:
+            sys.exit(f"aether: {q['symbol']}: default {q['default']} outside {lo}..{hi}")
+    titles = AETHER_FX_PAGE_TITLES if fx else AETHER_PAGE_TITLES
+    pages = [dict(title=t, controls=[q["symbol"] for q in params if q["page"] == i])
+             for i, t in sorted(titles.items())]
+    return params, [pg for pg in pages if pg["controls"]]
+
+
 NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
 
@@ -1079,6 +1243,11 @@ def main():
     s_params, s_pages = strings_params()
     plugins_out.append(dict(id="strings", name="Strings", voice=STRINGS_VOICE, params=s_params))
     layout["strings"] = dict(name="Strings", pages=s_pages)
+    for aeid, aename, aevoice, fx in (("aether", "Aether", AETHER_VOICE, False),
+                                      ("aether_fx", "Aether FX", AETHER_FX_VOICE, True)):
+        ae_params, ae_pages = aether_params(fx)
+        plugins_out.append(dict(id=aeid, name=aename, voice=aevoice, params=ae_params))
+        layout[aeid] = dict(name=aename, pages=ae_pages)
 
     write_header(plugins_out)
     os.makedirs(os.path.join(ROOT, "machinista"), exist_ok=True)

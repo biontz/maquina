@@ -1050,13 +1050,21 @@ void drawBfSwitch(NanoVG& v, float cx, float cy, float h, int n, int k, bool hot
 // Erica black & white (mockups/dredrum.html)
 
 // knob: a dashed tick ring is the value display (5° ticks every 10°, white up to the value,
-// dim after), dark body with a thin ring, grey cap, white pointer on the body
-void drawErKnob(NanoVG& v, float cx, float cy, float size, float t, bool hot)
+// dim after; or lit from 12 o'clock when bipolar is true), dark body with a thin ring, grey cap, white pointer
+void drawErKnob(NanoVG& v, float cx, float cy, float size, float t, bool hot, bool bipolar = false)
 {
-    const float R = size / 2, a0 = kKnobA0, a1 = kKnobA1, av = a0 + std::clamp(t, 0.f, 1.f) * (a1 - a0);
+    const float R = size / 2, a0 = kKnobA0, a1 = kKnobA1, tc = std::clamp(t, 0.f, 1.f);
+    const float av = a0 + tc * (a1 - a0), am = 0.5f * (a0 + a1);
     const float tick = float(M_PI) / 36.f; // 5°
     for (float a = a0; a <= a1 + 0.001f; a += 2 * tick) {
-        const bool lit = a < av + 0.001f && t > 0.f;
+        bool lit = false;
+        if (bipolar) {
+            const float mid = a + 0.5f * tick;
+            if (tc >= 0.5f) lit = (mid >= am - 0.001f && mid <= av + 0.001f);
+            else lit = (mid <= am + 0.001f && mid >= av - 0.001f);
+        } else {
+            lit = a < av + 0.001f && tc > 0.f;
+        }
         v.beginPath();
         v.arc(cx, cy, R - 2.5f, a, std::min(a + tick, a1), NanoVG::CW);
         v.strokeColor(lit ? rgba(hot ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0xff, 0xff, 0xff }) : Color(1.f, 1.f, 1.f, 0.22f));

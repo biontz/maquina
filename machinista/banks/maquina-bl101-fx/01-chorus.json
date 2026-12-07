@@ -1,0 +1,61 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:bl101-fx",
+ "name": "Chorus",
+ "patches": [
+  {
+   "name": "Chorus Echo",
+   "controls": {
+    "chorus_mode": 4,
+    "dly_level": 83,
+    "dly_time": 116,
+    "dly_feedback": 68,
+    "dly_sync": 1,
+    "rev_level": 0,
+    "rev_time": 100,
+    "rev_type": 5,
+    "rev_predelay": 20,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Chorus Plate",
+   "controls": {
+    "chorus_mode": 1,
+    "dly_level": 90,
+    "dly_time": 116,
+    "dly_feedback": 68,
+    "dly_sync": 1,
+    "rev_level": 99,
+    "rev_time": 61,
+    "rev_type": 4,
+    "rev_predelay": 0,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Wide Chorus Space",
+   "controls": {
+    "chorus_mode": 2,
+    "dly_level": 88,
+    "dly_time": 116,
+    "dly_feedback": 68,
+    "dly_sync": 1,
+    "rev_level": 127,
+    "rev_time": 127,
+    "rev_type": 6,
+    "rev_predelay": 50,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  }
+ ]
+}

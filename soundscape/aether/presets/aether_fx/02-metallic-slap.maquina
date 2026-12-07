@@ -1,0 +1,16 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Metallic Slap
+category = Chamber
+tags = short, metallic, dirty
+fx_mode = Chamber
+in_gain = 2
+soft_clip = On
+fuse = 48
+field = 12
+time = 32
+form = 36
+cell = -24
+seed = 94
+feed = 62
+mix = 48

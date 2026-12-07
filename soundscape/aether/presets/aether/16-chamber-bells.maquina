@@ -1,0 +1,27 @@
+# Maquina aether preset
+voice = aether
+name = Chamber Bells
+category = Metallic
+tags = bright, metallic, pitched
+algorithm = WT Phase Mod
+basis = 0
+morph = 68
+warp = 58
+span = 45
+scan = 76
+fuse = 42
+field = 16
+level = 78
+mode = Gate
+attack = 8
+release = 78
+time = 48
+form = 56
+cell = 36
+seed = 88
+feed = 66
+mix = 58
+mod_norm = All Env
+env_depth = 62
+mod_morph = 36
+mod_field = 40

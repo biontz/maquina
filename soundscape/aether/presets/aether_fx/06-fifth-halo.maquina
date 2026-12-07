@@ -1,0 +1,20 @@
+# Maquina aether_fx preset
+voice = aether_fx
+name = Fifth Halo
+category = Shimmer
+tags = long, bright, pitched
+fx_mode = Diffuse
+in_gain = 0
+fuse = -25
+field = -8
+time = 72
+form = 72
+cell = 5
+seed = 27
+feed = 38
+mix = 36
+shimmer_on = On
+shimmer_mix = 54
+shimmer_pitch = 7
+shimmer_decay = 76
+shimmer_tone = 70

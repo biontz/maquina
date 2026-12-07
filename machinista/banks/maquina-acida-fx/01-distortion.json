@@ -1,0 +1,82 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:acida-fx",
+ "name": "Distortion",
+ "patches": [
+  {
+   "name": "Acid Drive",
+   "controls": {
+    "dist_on": 1,
+    "dist_amount": 70,
+    "dist_shape": 40,
+    "pcf_on": 0,
+    "pcf_freq": 70,
+    "pcf_reso": 64,
+    "pcf_amount": 40,
+    "pcf_wave": 25,
+    "pcf_decay": 90,
+    "pcf_mode": 0,
+    "comp_on": 0,
+    "comp_amount": 70,
+    "comp_threshold": 64,
+    "delay_on": 0,
+    "delay_send": 100,
+    "delay_steps": 3,
+    "delay_mode": 1,
+    "delay_feedback": 80,
+    "delay_pan": 0,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Fuzz",
+   "controls": {
+    "dist_on": 1,
+    "dist_amount": 110,
+    "dist_shape": 127,
+    "pcf_on": 0,
+    "pcf_freq": 70,
+    "pcf_reso": 64,
+    "pcf_amount": 40,
+    "pcf_wave": 25,
+    "pcf_decay": 90,
+    "pcf_mode": 0,
+    "comp_on": 0,
+    "comp_amount": 70,
+    "comp_threshold": 64,
+    "delay_on": 0,
+    "delay_send": 100,
+    "delay_steps": 3,
+    "delay_mode": 1,
+    "delay_feedback": 80,
+    "delay_pan": 0,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Hard Clip",
+   "controls": {
+    "dist_on": 1,
+    "dist_amount": 100,
+    "dist_shape": 0,
+    "pcf_on": 0,
+    "pcf_freq": 70,
+    "pcf_reso": 64,
+    "pcf_amount": 40,
+    "pcf_wave": 25,
+    "pcf_decay": 90,
+    "pcf_mode": 0,
+    "comp_on": 0,
+    "comp_amount": 70,
+    "comp_threshold": 64,
+    "delay_on": 0,
+    "delay_send": 100,
+    "delay_steps": 3,
+    "delay_mode": 1,
+    "delay_feedback": 80,
+    "delay_pan": 0,
+    "gain": 0
+   }
+  }
+ ]
+}

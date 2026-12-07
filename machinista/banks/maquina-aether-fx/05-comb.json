@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:aether-fx",
+ "name": "Comb",
+ "patches": [
+  {
+   "name": "Notch Resonator",
+   "controls": {
+    "in_gain": 0,
+    "input_mode": 0,
+    "soft_clip": 0,
+    "fuse": 30,
+    "field": 8,
+    "fx_mode": 0,
+    "time": 36,
+    "form": 48,
+    "cell": 22,
+    "seed": 108,
+    "feed": 78,
+    "mix": 64,
+    "sync": 0,
+    "shimmer_on": 0,
+    "shimmer_mix": 35,
+    "shimmer_pitch": 12,
+    "shimmer_decay": 65,
+    "shimmer_tone": 60,
+    "mod_norm": 1,
+    "lfo_rate": 38,
+    "lfo_wave": 1,
+    "lfo_depth": 52,
+    "env_sens": 40,
+    "mod_field": 0,
+    "mod_time": 26,
+    "mod_form": 0,
+    "mod_cell": 34,
+    "mod_feed": 0,
+    "lfo_on": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

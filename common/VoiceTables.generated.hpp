@@ -1100,6 +1100,143 @@ static const VoiceParam k_strings_params[] = {
     { "fx_on", "FX", 7, 0, ParamKind::Toggle, 0, 0, 1, k_strings_labels_42, 2, nullptr, 1 },
 };
 
+static const char* const k_aether_labels_0[] = { "Dual Analog", "Wavefold Pair", "WT Phase Mod", "Diatonic Cluster", "Free Cluster", "VOSIM Formant", "Vector Pad", "Additive", "Supersaw Swarm", "Bowed String", "Modal Resonator", "Through-Zero FM", "Phase Distortion", "Pulsar Cloud", "Chaos Attractor", "Aero Noise", "Scanned Synth", "Stochastic Walk", "Wave Terrain", "Feedback Loop", "Shift-Reg Chaos", "Dual Drone", "Organismic", "Bytebeat CMOS" };
+static const char* const k_aether_labels_4[] = { "Off", "On" };
+static const char* const k_aether_labels_12[] = { "Gate", "Drone" };
+static const char* const k_aether_labels_17[] = { "Auto", "Chamber", "Diffuse", "BBD Taps" };
+static const char* const k_aether_labels_24[] = { "Off", "On" };
+static const char* const k_aether_labels_25[] = { "Off", "On" };
+static const char* const k_aether_labels_30[] = { "Cascade", "All LFO", "All Env", "Split", "All Shift", "All Attract", "All Wander", "Chaos Mix" };
+static const char* const k_aether_labels_32[] = { "Sine", "Triangle", "Drift", "Chaos" };
+static const char* const k_aether_labels_41[] = { "Free", "Clock" };
+static const char* const k_aether_labels_45[] = { "Fast", "Slow", "Glacial", "Eon" };
+static const char* const k_aether_labels_47[] = { "Free", "Clock" };
+static const char* const k_aether_labels_51[] = { "Off", "LFO", "Env", "Shift Reg", "Shift Gate", "Attr X", "Attr Y", "Attr Z", "Wnd Step", "Wnd Smooth", "Wnd Jitter", "AT / Mod", "Velocity", "KeyTrack" };
+static const char* const k_aether_labels_52[] = { "Off", "Morph", "Warp", "Span", "Scan", "Fuse", "Basis", "Field", "Time", "Form", "Cell", "Feed", "Mix", "Shm Mix", "Shf Rate", "Shf Chaos", "Attr Bal", "Wnd Rate", "Level", "LFO Rate", "Shm Decay", "Shm Tone" };
+static const char* const k_aether_labels_55[] = { "Off", "LFO", "Env", "Shift Reg", "Shift Gate", "Attr X", "Attr Y", "Attr Z", "Wnd Step", "Wnd Smooth", "Wnd Jitter", "AT / Mod", "Velocity", "KeyTrack" };
+static const char* const k_aether_labels_56[] = { "Off", "Morph", "Warp", "Span", "Scan", "Fuse", "Basis", "Field", "Time", "Form", "Cell", "Feed", "Mix", "Shm Mix", "Shf Rate", "Shf Chaos", "Attr Bal", "Wnd Rate", "Level", "LFO Rate", "Shm Decay", "Shm Tone" };
+static const char* const k_aether_labels_59[] = { "Off", "LFO", "Env", "Shift Reg", "Shift Gate", "Attr X", "Attr Y", "Attr Z", "Wnd Step", "Wnd Smooth", "Wnd Jitter", "AT / Mod", "Velocity", "KeyTrack" };
+static const char* const k_aether_labels_60[] = { "Off", "Morph", "Warp", "Span", "Scan", "Fuse", "Basis", "Field", "Time", "Form", "Cell", "Feed", "Mix", "Shm Mix", "Shf Rate", "Shf Chaos", "Attr Bal", "Wnd Rate", "Level", "LFO Rate", "Shm Decay", "Shm Tone" };
+static const char* const k_aether_labels_63[] = { "Off", "LFO", "Env", "Shift Reg", "Shift Gate", "Attr X", "Attr Y", "Attr Z", "Wnd Step", "Wnd Smooth", "Wnd Jitter", "AT / Mod", "Velocity", "KeyTrack" };
+static const char* const k_aether_labels_64[] = { "Off", "Morph", "Warp", "Span", "Scan", "Fuse", "Basis", "Field", "Time", "Form", "Cell", "Feed", "Mix", "Shm Mix", "Shf Rate", "Shf Chaos", "Attr Bal", "Wnd Rate", "Level", "LFO Rate", "Shm Decay", "Shm Tone" };
+static const char* const k_aether_labels_67[] = { "Off", "On" };
+static const char* const k_aether_labels_68[] = { "Off", "On" };
+static const char* const k_aether_labels_69[] = { "Off", "On" };
+static const char* const k_aether_labels_70[] = { "Off", "On" };
+static const VoiceParam k_aether_params[] = {
+    { "algorithm", "Algo", 0, 0, ParamKind::Enum, 0, 0, 23, k_aether_labels_0, 24, nullptr, 0 },
+    { "basis", "Basis", 0, 0, ParamKind::Int, -36, 0, 72, nullptr, 0, nullptr, 0 },
+    { "octave", "Octave", 0, 0, ParamKind::Int, -2, 0, 4, nullptr, 0, nullptr, 0 },
+    { "tune_fine", "Fine", 0, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "key_track", "Track", 0, 0, ParamKind::Toggle, 0, 0, 1, k_aether_labels_4, 2, nullptr, 1 },
+    { "morph", "Morph", 0, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 35 },
+    { "warp", "Warp", 0, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "span", "Span", 0, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 25 },
+    { "scan", "Scan", 0, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 30 },
+    { "fuse", "Fuse", 0, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "field", "Field", 1, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "level", "Level", 1, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 80 },
+    { "mode", "Mode", 1, 0, ParamKind::Enum, 0, 0, 1, k_aether_labels_12, 2, nullptr, 0 },
+    { "attack", "Attack", 1, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 69 },
+    { "release", "Release", 1, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 77 },
+    { "glide", "Glide", 1, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 62 },
+    { "velocity", "Velocity", 1, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 50 },
+    { "proc_mode", "Proc Mode", 2, 0, ParamKind::Enum, 0, 0, 3, k_aether_labels_17, 4, nullptr, 0 },
+    { "time", "Time", 2, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 83 },
+    { "form", "Form", 2, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 55 },
+    { "cell", "Cell", 2, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "seed", "Seed", 2, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 17 },
+    { "feed", "Feed", 2, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 38 },
+    { "mix", "Mix", 2, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 45 },
+    { "sync", "Sync", 2, 0, ParamKind::Toggle, 0, 0, 1, k_aether_labels_24, 2, nullptr, 0 },
+    { "shimmer_on", "Shimmer", 3, 0, ParamKind::Toggle, 0, 0, 1, k_aether_labels_25, 2, nullptr, 0 },
+    { "shimmer_mix", "Shm Mix", 3, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 35 },
+    { "shimmer_pitch", "Shm Pitch", 3, 0, ParamKind::Int, -12, 0, 24, nullptr, 0, nullptr, 12 },
+    { "shimmer_decay", "Shm Decay", 3, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 65 },
+    { "shimmer_tone", "Shm Tone", 3, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 60 },
+    { "mod_norm", "Mod Norm", 4, 0, ParamKind::Enum, 0, 0, 7, k_aether_labels_30, 8, nullptr, 0 },
+    { "lfo_rate", "LFO Rate", 4, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 53 },
+    { "lfo_wave", "LFO Wave", 4, 0, ParamKind::Enum, 0, 0, 3, k_aether_labels_32, 4, nullptr, 0 },
+    { "lfo_depth", "LFO Amt", 4, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 30 },
+    { "env_depth", "Env Amt", 4, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 35 },
+    { "at_depth", "AT / Mod", 4, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 25 },
+    { "mod_morph", ">Morph", 5, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "mod_basis", ">Basis", 5, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "mod_field", ">Field", 5, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "mod_time", ">Time", 5, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "mod_form", ">Form", 5, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "rng_mode", "Shf Clk", 6, 0, ParamKind::Toggle, 0, 0, 1, k_aether_labels_41, 2, nullptr, 0 },
+    { "rng_rate", "Shf Rate", 6, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 70 },
+    { "rng_chaos", "Shf Chaos", 6, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 45 },
+    { "rng_slew", "Shf Slew", 6, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 15 },
+    { "sloth_speed", "Attr Spd", 6, 0, ParamKind::Enum, 0, 0, 3, k_aether_labels_45, 4, nullptr, 1 },
+    { "sloth_bal", "Attr Bal", 6, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "wog_mode", "Wnd Clk", 6, 0, ParamKind::Toggle, 0, 0, 1, k_aether_labels_47, 2, nullptr, 0 },
+    { "wog_rate", "Wnd Rate", 6, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 65 },
+    { "wog_ego", "Cluster", 6, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 55 },
+    { "wog_lag", "Jitter", 6, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 45 },
+    { "m1_src", "M1 Src", 8, 0, ParamKind::Enum, 0, 0, 13, k_aether_labels_51, 14, nullptr, 0 },
+    { "m1_dst", "M1 Dst", 8, 0, ParamKind::Enum, 0, 0, 21, k_aether_labels_52, 22, nullptr, 0 },
+    { "m1_amt", "M1 Amt", 8, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "m1_off", "M1 Off", 8, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "m2_src", "M2 Src", 8, 0, ParamKind::Enum, 0, 0, 13, k_aether_labels_55, 14, nullptr, 0 },
+    { "m2_dst", "M2 Dst", 8, 0, ParamKind::Enum, 0, 0, 21, k_aether_labels_56, 22, nullptr, 0 },
+    { "m2_amt", "M2 Amt", 8, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "m2_off", "M2 Off", 8, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "m3_src", "M3 Src", 8, 0, ParamKind::Enum, 0, 0, 13, k_aether_labels_59, 14, nullptr, 0 },
+    { "m3_dst", "M3 Dst", 8, 0, ParamKind::Enum, 0, 0, 21, k_aether_labels_60, 22, nullptr, 0 },
+    { "m3_amt", "M3 Amt", 8, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "m3_off", "M3 Off", 8, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "m4_src", "M4 Src", 8, 0, ParamKind::Enum, 0, 0, 13, k_aether_labels_63, 14, nullptr, 0 },
+    { "m4_dst", "M4 Dst", 8, 0, ParamKind::Enum, 0, 0, 21, k_aether_labels_64, 22, nullptr, 0 },
+    { "m4_amt", "M4 Amt", 8, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "m4_off", "M4 Off", 8, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "lfo_on", "LFO On", 4, 0, ParamKind::Toggle, 0, 0, 1, k_aether_labels_67, 2, nullptr, 1 },
+    { "rng_on", "Shf On", 6, 0, ParamKind::Toggle, 0, 0, 1, k_aether_labels_68, 2, nullptr, 1 },
+    { "sloth_on", "Attr On", 6, 0, ParamKind::Toggle, 0, 0, 1, k_aether_labels_69, 2, nullptr, 1 },
+    { "wog_on", "Wnd On", 6, 0, ParamKind::Toggle, 0, 0, 1, k_aether_labels_70, 2, nullptr, 1 },
+};
+
+static const char* const k_aether_fx_labels_1[] = { "Stereo", "Mono" };
+static const char* const k_aether_fx_labels_2[] = { "Off", "On" };
+static const char* const k_aether_fx_labels_5[] = { "Chamber", "Diffuse", "BBD Taps" };
+static const char* const k_aether_fx_labels_12[] = { "Off", "On" };
+static const char* const k_aether_fx_labels_13[] = { "Off", "On" };
+static const char* const k_aether_fx_labels_18[] = { "Cascade", "All LFO", "All Env", "Split" };
+static const char* const k_aether_fx_labels_20[] = { "Sine", "Triangle", "Drift", "Chaos" };
+static const char* const k_aether_fx_labels_28[] = { "Off", "On" };
+static const VoiceParam k_aether_fx_params[] = {
+    { "in_gain", "In Gain", 0, 0, ParamKind::Int, -18, 0, 36, nullptr, 0, nullptr, 0 },
+    { "input_mode", "Input", 0, 0, ParamKind::Enum, 0, 0, 1, k_aether_fx_labels_1, 2, nullptr, 0 },
+    { "soft_clip", "Soft Clip", 0, 0, ParamKind::Toggle, 0, 0, 1, k_aether_fx_labels_2, 2, nullptr, 0 },
+    { "fuse", "Fuse", 0, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "field", "Field", 0, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "fx_mode", "Proc Mode", 1, 0, ParamKind::Enum, 0, 0, 2, k_aether_fx_labels_5, 3, nullptr, 1 },
+    { "time", "Time", 1, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 83 },
+    { "form", "Form", 1, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 60 },
+    { "cell", "Cell", 1, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "seed", "Seed", 1, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 17 },
+    { "feed", "Feed", 1, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 42 },
+    { "mix", "Mix", 1, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 50 },
+    { "sync", "Sync", 1, 0, ParamKind::Toggle, 0, 0, 1, k_aether_fx_labels_12, 2, nullptr, 0 },
+    { "shimmer_on", "Shimmer", 2, 0, ParamKind::Toggle, 0, 0, 1, k_aether_fx_labels_13, 2, nullptr, 0 },
+    { "shimmer_mix", "Shm Mix", 2, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 35 },
+    { "shimmer_pitch", "Shm Pitch", 2, 0, ParamKind::Int, -12, 0, 24, nullptr, 0, nullptr, 12 },
+    { "shimmer_decay", "Shm Decay", 2, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 65 },
+    { "shimmer_tone", "Shm Tone", 2, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 60 },
+    { "mod_norm", "Mod Norm", 3, 0, ParamKind::Enum, 0, 0, 3, k_aether_fx_labels_18, 4, nullptr, 0 },
+    { "lfo_rate", "LFO Rate", 3, 0, ParamKind::Int, 0, 0, 127, nullptr, 0, nullptr, 53 },
+    { "lfo_wave", "LFO Wave", 3, 0, ParamKind::Enum, 0, 0, 3, k_aether_fx_labels_20, 4, nullptr, 0 },
+    { "lfo_depth", "LFO Amt", 3, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 30 },
+    { "env_sens", "Env Sens", 3, 0, ParamKind::Int, 0, 0, 100, nullptr, 0, nullptr, 40 },
+    { "mod_field", ">Field", 4, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "mod_time", ">Time", 4, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "mod_form", ">Form", 4, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "mod_cell", ">Cell", 4, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "mod_feed", ">Feed", 4, 0, ParamKind::Int, -100, 0, 200, nullptr, 0, nullptr, 0 },
+    { "lfo_on", "LFO On", 3, 0, ParamKind::Toggle, 0, 0, 1, k_aether_fx_labels_28, 2, nullptr, 1 },
+};
+
 static const VoiceDef k_voices[] = {
     { "kick", "Kick", 0, k_kick_params, sizeof(k_kick_params) / sizeof(k_kick_params[0]) },
     { "tom", "Tom", 1, k_tom_params, sizeof(k_tom_params) / sizeof(k_tom_params[0]) },
@@ -1119,6 +1256,8 @@ static const VoiceDef k_voices[] = {
     { "bl101_fx", "BL-101 FX", 26, k_bl101_fx_params, sizeof(k_bl101_fx_params) / sizeof(k_bl101_fx_params[0]) },
     { "la50", "LA-50", 27, k_la50_params, sizeof(k_la50_params) / sizeof(k_la50_params[0]) },
     { "strings", "Strings", 28, k_strings_params, sizeof(k_strings_params) / sizeof(k_strings_params[0]) },
+    { "aether", "Aether", 29, k_aether_params, sizeof(k_aether_params) / sizeof(k_aether_params[0]) },
+    { "aether_fx", "Aether FX", 30, k_aether_fx_params, sizeof(k_aether_fx_params) / sizeof(k_aether_fx_params[0]) },
 };
 
 } // namespace maquina

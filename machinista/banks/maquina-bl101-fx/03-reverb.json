@@ -1,0 +1,61 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:bl101-fx",
+ "name": "Reverb",
+ "patches": [
+  {
+   "name": "Ambience",
+   "controls": {
+    "chorus_mode": 0,
+    "dly_level": 41,
+    "dly_time": 116,
+    "dly_feedback": 68,
+    "dly_sync": 1,
+    "rev_level": 67,
+    "rev_time": 54,
+    "rev_type": 0,
+    "rev_predelay": 20,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Modulated Hall",
+   "controls": {
+    "chorus_mode": 4,
+    "dly_level": 82,
+    "dly_time": 116,
+    "dly_feedback": 68,
+    "dly_sync": 1,
+    "rev_level": 68,
+    "rev_time": 127,
+    "rev_type": 6,
+    "rev_predelay": 100,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Short Hall",
+   "controls": {
+    "chorus_mode": 0,
+    "dly_level": 98,
+    "dly_time": 116,
+    "dly_feedback": 68,
+    "dly_sync": 1,
+    "rev_level": 83,
+    "rev_time": 58,
+    "rev_type": 3,
+    "rev_predelay": 22,
+    "lofi_mode": 0,
+    "lofi_amount": 0,
+    "lofi_mix": 50,
+    "gain": 0
+   }
+  }
+ ]
+}
