@@ -17,9 +17,17 @@ dead:
 | Plethora | A (bank, patch, algorithm, X/Y, filter) · A ENV (envelope, level, mute, mode, gain) - channel A only |
 | Oneiroi | OSC / MIX (bank, patch, pitch, detune, levels, drone) · LOOPER · FILTER / RESO · ECHO / AMBIENCE · MOD / OSC · ENVELOPE (+ gain) |
 | Oneiroi FX | INPUT / LOOPER · LOOPER · FILTER / RESO · ECHO / AMBIENCE · MOD / MIX |
-| Acida FX | DIST / PCF · PCF / COMP · DELAY |
-| BL-101 FX | CHORUS / DELAY · REVERB / LO-FI |
+| Klang | SOUND · ENV / TUNE · MIX |
+| Klong | RESONATOR · TUNE / MIX |
 | Klong FX | RESONATOR · TUNE / MIX |
+| Acida | SYNTH · WAVE / MIX |
+| Acida FX | DIST / PCF · PCF / COMP · DELAY |
+| BL-101 | MOD / VCO · MIXER · VCF / VCA · ENV / LFO · VOICE · CHORD · DRAW 1-8 · DRAW 9-16 · CHOP · CHOP MASK |
+| BL-101 FX | CHORUS / DELAY · REVERB / LO-FI |
+| LA-50 | PATCH · WG PITCH · WG WAVEFORM · KEY · TVF · TVF ENV · TVA · TVA ENV · UPPER/LOWER pages (12 pages) |
+| Strings | STRINGS · WAVE · FILTER / BLEND · AMP / FX · VIBRATO / MORE · MIXER |
+| Aether | GENERATOR · PROCESSOR · SHIMMER · VCA / PLAY · MOD SOURCE · MOD QUICK · SHIFT / ATTRACT · WANDER · MATRIX 1-2 · MATRIX 3-4 |
+| Aether FX | PROCESSOR · INPUT / FB · SHIMMER · MOD SOURCE · MOD MATRIX |
 
 The display shows the plugins' short host names uppercased (COARSE, T VOL,
 1 FREQ...); the full list of names, symbols and ranges, and every page knob by
@@ -42,7 +50,7 @@ knob, is in the main README under [Parameters](../README.md#parameters).
 * **Oneiroi** is the whole module: pads open its envelope and set the pitch
   (relative to C4), **DRONE** keeps it sounding. Its CPU use on a Pi is not
   measured yet (about 3 % of one x86 laptop core per instance).
-* **The effects** (Acida FX, BL-101 FX, Klong FX, Oneiroi FX) have profiles too,
+* **The effects** (Acida FX, Aether FX, BL-101 FX, Klong FX, Oneiroi FX) have profiles too,
   for Machinista versions that load effects into a chain.
 * Profiles are `controller_compact` and leave out MIDI PC / Program: Machinista
   wants every profile parameter on a page. Regenerate the banks

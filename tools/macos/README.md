@@ -3,13 +3,12 @@
 Made to run on **[Machinista](https://github.com/photogeen/machinista)**, software for the
 Raspberry Pi made for Native Instruments' Maschine controllers (see
 [Maquina on Machinista](https://github.com/biontz/maquina#machinista)), and just as much for
-use in a **DAW**. Tested in Bitwig Studio on Linux, and in Ableton Live and Bitwig Studio on
-macOS. Not yet tested on the Pi.
+use in a **DAW**. Tested in Bitwig Studio on Linux, in Ableton Live and Bitwig Studio on
+macOS, and on a Raspberry Pi 5 with Machinista.
 
-Seventeen free instrument and effect plugins for macOS (CLAP + VST3, universal: Intel and
-Apple Silicon, macOS 10.15 or later). Each one is built from the open-source code of a
-hardware instrument, a Eurorack module or a classic software synth, so it sounds like the
-original, not like an imitation of it.
+Twenty free instrument and effect plugins for macOS (CLAP + VST3, universal: Intel and
+Apple Silicon, macOS 10.15 or later), built from open-source hardware/synth engines plus
+original Maquina DSP.
 
 **This disk image** holds the plugins in its `CLAP/` and `VST3/` folders. The descriptions
 below cover all Maquina plugins; each one, singly or all as a set, is on the
@@ -163,6 +162,31 @@ and [Munt](https://github.com/munt/munt)'s model of the LA32 chip; the rest is w
 the D-50 manuals. Not a verified D-50 clone, and Roland's PCM samples and factory patches
 are not included (built-in stand-ins instead).
 
+### Strings
+
+![Maquina Strings](screenshots/strings.png)
+
+An 8-voice hybrid string machine pairing a 3-footage string ensemble (Cello to Organ,
+Saw / PWM / Mix, delayed vibrato) with a Plaits-style wavetable layer (4 banks, 1–4 voice
+unison, LP/BP/HP/Comb filter), continuous layer blend/split, Solina-style ensemble / phaser /
+chorus / formant FX and reverb.
+
+Origin: ensemble & waveshaper from [jpcima/string-machine](https://github.com/jpcima/string-machine)
+(Boost-1.0) + wavetables, filter and reverb from [pichenettes/eurorack](https://github.com/pichenettes/eurorack) (MIT).
+
+### Aether and Aether FX
+
+![Maquina Aether](screenshots/aether.png)
+
+An original stereo soundscape and texture synthesizer (**Aether**) with 24 generator
+algorithms across 3 banks (`ORIGIN`, `ABYSS`, `XENOS`), DJ LP/HP filter, selectable
+`Chamber` / `Diffuse` / `BBD Taps` spatial processor with Hilbert frequency shifter,
+optional shimmer reverb, three chaos modulators (`Shift Reg`, `Attractor`, `Wander`), a
+4-slot routing matrix, and 117 factory presets across 14 categories. **Aether FX** runs the
+input stage, DJ filter, spatial processor, shimmer and modulation on an audio track.
+
+![Maquina Aether FX](screenshots/aether-fx.png)
+
 ---
 
 ## Your presets
@@ -195,6 +219,7 @@ all third-party code and its licences, is at
 | S1Vave | Andrew GG, on zvenson's OberVave | GPL-3.0-only |
 | Munt (LA32 parts) | Dean Beeler, Jerome Fisher, Sergey V. Mikayev | LGPL-2.1-or-later |
 | dsynkant (patch model) | Nil Geisweiller | GPL-2.0-or-later |
+| string-machine (ensemble / DSP subset) | Jean Pierre Cimalando | Boost Software License 1.0 |
 | DPF plugin framework | DISTRHO | ISC |
 
 > Unofficial. Not affiliated with, endorsed by or supported by Erica Synths,
@@ -213,3 +238,5 @@ all third-party code and its licences, is at
 > plugins (the logo is not included), nor are Roland's model names.
 > LA-50 is not affiliated with Roland; "D-50" is used only to say which patch
 > format it reads. Roland's PCM waves and factory patches are not included.
+> Strings is not affiliated with jpcima or Mutable Instruments; Aether and
+> Aether FX are original clean-room GPL-3.0-only plugins.

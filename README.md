@@ -2,14 +2,14 @@
 
 Made to run on **[Machinista](https://github.com/photogeen/machinista)**, software for the
 Raspberry Pi made for Native Instruments' Maschine controllers (see [Machinista](#machinista)
-below), and just as much for use in a **DAW**. Tested in Bitwig Studio on Linux, and in Ableton Live and
-Bitwig Studio on macOS. Not yet tested on the Pi.
+below), and just as much for use in a **DAW**. Tested in Bitwig Studio on Linux, in Ableton Live and
+Bitwig Studio on macOS, and on a Raspberry Pi 5 with Machinista.
 
 **Download (macOS):** see [Downloads](#downloads): all plugins in one disk image, or one per
 instrument (with its FX version). Linux and the Pi: build from source, see [Building](#building).
 
-Seventeen instrument and effect plugins, each built from the open-source code of a
-hardware instrument (or, for Acida, of a classic software one):
+Twenty instrument and effect plugins, built from open-source hardware/synth engines plus original
+Maquina DSP:
 
 * **Kick, Tom, Snare, Cymbal, HiHat**: the drum voices of the Erica
   Synths LXR-02 drum machine
@@ -53,6 +53,20 @@ hardware instrument (or, for Acida, of a classic software one):
   [Munt](https://github.com/munt/munt)'s model of the LA32 chip (the MT-32's
   LA synthesis); the rest is written from the D-50 manuals. Its editor follows
   the PG-1000 programmer. Not a verified D-50 clone (see below).
+* **Strings**: an 8-voice hybrid string machine combining a 3-footage string
+  ensemble after [jpcima's string-machine](https://github.com/jpcima/string-machine)
+  with a Plaits-style wavetable layer (4 banks, 1–4 voice unison, filter,
+  layer blend/split), Solina-style ensemble / phaser / chorus / formant FX and
+  reverb.
+* **Aether** and **Aether FX**: an original GPL-3.0 stereo soundscape and
+  texture synthesizer (**Aether**) and standalone spatial processor (**Aether FX**).
+  Aether pairs 24 stereo generator algorithms across 3 banks (`ORIGIN`, `ABYSS`,
+  `XENOS`), a DJ LP/HP filter, a selectable `Chamber` / `Diffuse` / `BBD Taps`
+  delay-to-reverb processor with embedded Hilbert frequency shifter, an optional
+  zero-CPU-when-off shimmer reverb, three chaos modulators (`Shift Reg`,
+  `Attractor`, `Wander`) and a 4-slot routing matrix. Aether FX runs the input
+  conditioning, DJ filter, spatial processor, shimmer and modulation on an audio
+  track.
 
 Formats: **LV2, CLAP, VST3** and a JACK standalone (via [DPF](https://github.com/DISTRHO/DPF)).
 Platforms: Linux x86_64, Raspberry Pi OS 64-bit (aarch64) and macOS 10.15+ (universal: Intel +
@@ -74,31 +88,35 @@ Apple Silicon, CLAP + VST3); Windows later.
 > plugins (the logo is not included), nor are Roland's model names.
 > LA-50 is not affiliated with Roland; "D-50" is used only to say which patch
 > format it reads. Roland's PCM waves and factory patches are not included.
+> Strings is not affiliated with jpcima or Mutable Instruments; Aether and
+> Aether FX are original clean-room GPL-3.0-only plugins.
 
 ## Downloads
 
 macOS (CLAP + VST3, universal: Intel + Apple Silicon, macOS 10.15 or later), from the
-[v0.2.0 release](https://github.com/biontz/maquina/releases/tag/v0.2.0)
+[v0.3.0 release](https://github.com/biontz/maquina/releases/tag/v0.3.0)
 ([all releases](https://github.com/biontz/maquina/releases)):
 
 | File | What |
 | --- | --- |
-| [`Maquina-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-v0.2.0-macOS.dmg) | all 17 plugins, disk image |
-| [`Maquina-Kick-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-Kick-v0.2.0-macOS.dmg) | Kick, disk image |
-| [`Maquina-Tom-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-Tom-v0.2.0-macOS.dmg) | Tom, disk image |
-| [`Maquina-Snare-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-Snare-v0.2.0-macOS.dmg) | Snare, disk image |
-| [`Maquina-Cymbal-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-Cymbal-v0.2.0-macOS.dmg) | Cymbal, disk image |
-| [`Maquina-HiHat-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-HiHat-v0.2.0-macOS.dmg) | HiHat, disk image |
-| [`Maquina-Dredrum-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-Dredrum-v0.2.0-macOS.dmg) | Dredrum, disk image |
-| [`Maquina-Plethora-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-Plethora-v0.2.0-macOS.dmg) | Plethora, disk image |
-| [`Maquina-Oneiroi-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-Oneiroi-v0.2.0-macOS.dmg) | Oneiroi and Oneiroi FX, disk image |
-| [`Maquina-Klang-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-Klang-v0.2.0-macOS.dmg) | Klang, disk image |
-| [`Maquina-Klong-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-Klong-v0.2.0-macOS.dmg) | Klong and Klong FX, disk image |
-| [`Maquina-Acida-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-Acida-v0.2.0-macOS.dmg) | Acida and Acida FX, disk image |
-| [`Maquina-BL101-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-BL101-v0.2.0-macOS.dmg) | BL-101 and BL-101 FX, disk image |
-| [`Maquina-LA50-v0.2.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-LA50-v0.2.0-macOS.dmg) | LA-50, disk image |
-| [`Maquina-macOS-v0.2.0.zip`](https://github.com/biontz/maquina/releases/download/v0.2.0/Maquina-macOS-v0.2.0.zip) | all plugins as a zip, for installing by hand |
-| [`SHA256SUMS.txt`](https://github.com/biontz/maquina/releases/download/v0.2.0/SHA256SUMS.txt) | checksums of all files |
+| [`Maquina-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-v0.3.0-macOS.dmg) | all 20 plugins, disk image |
+| [`Maquina-Kick-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Kick-v0.3.0-macOS.dmg) | Kick, disk image |
+| [`Maquina-Tom-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Tom-v0.3.0-macOS.dmg) | Tom, disk image |
+| [`Maquina-Snare-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Snare-v0.3.0-macOS.dmg) | Snare, disk image |
+| [`Maquina-Cymbal-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Cymbal-v0.3.0-macOS.dmg) | Cymbal, disk image |
+| [`Maquina-HiHat-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-HiHat-v0.3.0-macOS.dmg) | HiHat, disk image |
+| [`Maquina-Dredrum-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Dredrum-v0.3.0-macOS.dmg) | Dredrum, disk image |
+| [`Maquina-Plethora-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Plethora-v0.3.0-macOS.dmg) | Plethora, disk image |
+| [`Maquina-Oneiroi-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Oneiroi-v0.3.0-macOS.dmg) | Oneiroi and Oneiroi FX, disk image |
+| [`Maquina-Klang-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Klang-v0.3.0-macOS.dmg) | Klang, disk image |
+| [`Maquina-Klong-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Klong-v0.3.0-macOS.dmg) | Klong and Klong FX, disk image |
+| [`Maquina-Acida-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Acida-v0.3.0-macOS.dmg) | Acida and Acida FX, disk image |
+| [`Maquina-BL101-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-BL101-v0.3.0-macOS.dmg) | BL-101 and BL-101 FX, disk image |
+| [`Maquina-LA50-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-LA50-v0.3.0-macOS.dmg) | LA-50, disk image |
+| [`Maquina-Strings-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Strings-v0.3.0-macOS.dmg) | Strings, disk image |
+| [`Maquina-Aether-v0.3.0-macOS.dmg`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-Aether-v0.3.0-macOS.dmg) | Aether and Aether FX, disk image |
+| [`Maquina-macOS-v0.3.0.zip`](https://github.com/biontz/maquina/releases/download/v0.3.0/Maquina-macOS-v0.3.0.zip) | all plugins as a zip, for installing by hand |
+| [`SHA256SUMS.txt`](https://github.com/biontz/maquina/releases/download/v0.3.0/SHA256SUMS.txt) | checksums of all files |
 
 The plugins are signed only ad hoc, so macOS quarantines them: open the disk image(s), then
 paste this into Terminal (Cmd+Space, "Terminal") to install them and clear the quarantine:
@@ -371,6 +389,54 @@ dsynkant has no sound engine, and there is no open D-50 emulation. What it is:
 * `lasynth/la50/docs/D50-REFERENCE.md`: what is published about the D-50 (reviews,
   teardown, MAME) next to what LA-50 does for each point.
 
+### Strings
+
+![Maquina Strings](docs/screenshots/strings.png)
+
+An 8-voice hybrid string machine at 48 kHz combining two independent layers:
+
+* **Strings layer:** 3 footages (`16'`, `8'`, `4'`) morphed continuously by **Register**
+  (Cello → Ensemble → Viola → Violin → Organ), Saw / PWM / Mix oscillator shapes,
+  per-voice `AsymWaveshaper` and `StringFiltersHighshelf` after
+  [jpcima/string-machine](https://github.com/jpcima/string-machine), plus delayed vibrato.
+* **Wave layer:** Plaits-style 2D wavetable engine (4 banks of 8×8 waves from
+  `mutable-instruments/third_party/eurorack`), 1–4 voice unison with stereo spread,
+  dedicated LFO & envelope modulation, and a multimode filter (`LP`, `BP`, `HP`, `Comb`).
+* **Blend & FX:** continuous **Blend** with time/shift/velocity motion and Layer / Split
+  key modes, routing into a switchable **Ensemble** (`SolinaChorusStereo`), **Phaser**,
+  **Chorus**, or **Formant** slot (`FX Route`: Strings / Wave / Both / None) plus stereo reverb.
+* 24 factory presets across 4 categories (`Ensemble`, `Wave`, `Hybrid`, `Experimental`).
+
+### Aether and Aether FX
+
+![Maquina Aether](docs/screenshots/aether.png)
+
+![Maquina Aether FX](docs/screenshots/aether-fx.png)
+
+Clean-room stereo soundscape and texture synthesizer (**Aether**) and standalone spatial
+effect (**Aether FX**) at 48 kHz:
+
+* **24 stereo generator algorithms across 3 banks:**
+  * `ORIGIN`: Dual Analog, Wavefold Pair, WT Phase Mod, Diatonic Cluster, Free Cluster,
+    VOSIM Formant, Vector Pad, Additive.
+  * `ABYSS`: Supersaw Swarm, Bowed String, Modal Resonator, Through-Zero FM, Phase
+    Distortion, Pulsar Cloud, Chaos Attractor, Aero Noise.
+  * `XENOS`: Scanned Synth, Stochastic Walk, Wave Terrain, Feedback Loop, Shift-Reg Chaos,
+    Dual Drone, Organismic, Bytebeat CMOS.
+* **Filter & Spatial Processor:** bipolar **Fuse** (chorus / drive) and **Field** DJ LP/HP
+  filter feeding a selectable **Chamber** (metallic Householder FDN), **Diffuse** (modulated
+  Hadamard FDN), or **BBD Taps** (4-tap parallel/ping-pong delay) processor with tempo sync
+  and an embedded Hilbert SSB frequency shifter (**Cell**).
+* **Toggleable Shimmer:** optional 4-channel Hadamard FDN pitch-shifting shimmer reverb
+  (`-12..+12 st`) with true zero-CPU bypass when switched off.
+* **Modulation:** 4-wave LFO, AR gate envelope / FX envelope follower, cascading quick
+  attenuverters, plus (on Aether) three switchable chaos modulators (**Shift Reg**,
+  **Attractor**, **Wander**) and a 4-slot Source/Destination/Amount/Offset routing matrix.
+* **Presets:** 117 factory presets across 14 categories on Aether (`Drone`, `Texture`,
+  `Pad`, `Chords`, `Shimmer`, `Metallic`, `FX`, `Techno Atmos`, `Underwater`, `Sub & Bass`,
+  `Rhythmic`, `Organic`, `Sci-Fi`, `Dark`) and 13 presets across 7 categories on Aether FX
+  (`Chamber`, `Diffuse`, `Shimmer`, `Shifter`, `Comb`, `Filter`, `Space`).
+
 ## Using the plugins
 
 The drum and percussion voices (LXR, Dredrum, Plethora) first; Oneiroi has
@@ -571,6 +637,29 @@ its own section below.
   123. Chase is not implemented (it needs the D-50's panel switch).
 * Factory presets: 16 of our own (synth partials only).
 * Latency (48 kHz: 98 frames) is reported to the host.
+
+**Strings**
+
+* 8-voice polyphonic at 48 kHz (0 resampling latency at 48 kHz).
+* **Strings On** / **Wave On** / **FX On** are performance switches (not stored in presets,
+  never randomized); switched off, the layer or FX chain costs 0 CPU.
+* **Keys** switches between `Layer` (both layers across the keyboard) and `Wave Low` /
+  `Wave High` splits around C4.
+
+**Aether / Aether FX**
+
+* **Mode** (Aether): `Gate` (AR envelope gated by MIDI notes; tails ring out through the
+  Processor & Shimmer) or `Drone` (continuous sustain). **Track** toggles MIDI pitch tracking
+  around C3 (48).
+* **Proc Mode**: `Auto` picks each algorithm's paired processor (`CHM` or `DIF`), or override
+  explicitly to `Chamber`, `Diffuse`, or `BBD Taps`. **Sync** locks processor **Time** to
+  host BPM divisions.
+* **Row 4 tabs** (Aether): switch between **CHAOS MOD** (`Shift Reg`, `Attractor`, `Wander`,
+  each with an inline On/Off switch) and **MOD MATRIX** (4 slots `M1..M4` with per-slot
+  `RESET`).
+* **Aether FX** processes stereo or summed mono audio (`Input`: Stereo / Mono, `In Gain`
+  -18..+18 dB, `Soft Clip`), with exact dry pass-through at `Mix = 0` when `Field`, `Fuse`,
+  and `Shimmer` are off. Notes are ignored; MIDI Bank Select / Program Change selects presets.
 
 ### Parameters
 
@@ -803,6 +892,50 @@ rows, plus Input and Source.
 | Lo-Fi, Lo-Fi Amt, Lo-Fi Mix | `lofi_mode`, `lofi_amount`, `lofi_mix` | Lo-Fi | Reduce, Distort; 0..100 (0 = off); 0..100 |
 | Gain | `gain` | Mix › Gain | Output gain in dB (Maquina, not in presets) -24..12 |
 
+**Strings** (43 + Gain parameters).
+
+| Host name | Symbol | Editor | Range |
+|---|---|---|---|
+| Register, Shape, Detune, Tone | `register`, `shape`, `detune`, `tone` | Strings | 0..100; Saw, PWM, Mix; 0..25 ct; 0..100 |
+| Vibrato, Vib Delay, Vib Depth | `vibrato`, `vib_delay`, `vib_depth` | Strings › Vibrato | 5.0..8.0 Hz; 0..3.0 s; 0..100 |
+| Blend, Shift, Blnd Time, Blnd Velo, Keys | `blend`, `blend_shift`, `blend_time`, `blend_velo`, `keys` | Blend | 0..100; -100..100; log 0..127; 0..100; Layer, Wave Low, Wave High |
+| Bank, Pos X, Morph Y, Octave | `wave_bank`, `wave_x`, `wave_y`, `wave_octave` | Wave | A..D; 0..100; 0..100; -2..2 |
+| LFO Rate, LFO Depth, Env > Pos, Layer Det | `wave_lfo_rate`, `wave_lfo_depth`, `wave_env_pos`, `layer_detune` | Wave | log 0..127; 0..100; -100..100; 0..25 ct |
+| Unison, Spread | `wave_unison`, `wave_spread` | Wave | 1..4 voices; 0..50 ct |
+| Flt Mode, Cutoff, Reso, Flt Env, Keytrack | `filter_mode`, `filter_cutoff`, `filter_reso`, `filter_env`, `filter_keytrack` | Filter | LP, BP, HP, Comb; log 0..127; 0..100; -100..100; 0..100% |
+| Attack, Decay, Sustain, Release, Velocity | `attack`, `decay`, `sustain`, `release`, `velocity` | Amp | log 0..127; log 0..127; 0..100; log 0..127; 0..100 |
+| FX Mode, FX Amount, FX Slow, FX Fast, Reverb | `fx_mode`, `fx_amount`, `fx_slow`, `fx_fast`, `reverb` | Ensemble / FX | Ensemble, Phaser, Chorus, Formant; 0..100; 0.30..0.90 Hz; 3.0..9.0 Hz; 0..100 |
+| Strings, Str Level, Wave, Wav Level, FX Route, FX | `strings_on`, `strings_level`, `wave_on`, `wave_level`, `fx_route`, `fx_on` | Mix / FX switches | Off/On, -24..6 dB; Strings, Wave, Both, None (switches not in presets) |
+| Gain | `gain` | Ensemble / FX › Gain | Output gain in dB (not in presets) -24..12 |
+
+**Aether** (71 + Gain parameters).
+
+| Host name | Symbol | Editor | Range |
+|---|---|---|---|
+| Algo, Basis, Octave, Fine, Track | `algorithm`, `basis`, `octave`, `tune_fine`, `key_track` | Generator | 24 algorithms (3 banks); -36..36 st; -2..2; -100..100 ct; Off/On |
+| Morph, Warp, Span, Scan, Fuse | `morph`, `warp`, `span`, `scan`, `fuse` | Generator | 0..100; -100..100; -100..100; 0..100; -100..100 |
+| Field, Level, Mode, Attack, Release, Glide, Velocity | `field`, `level`, `mode`, `attack`, `release`, `glide`, `velocity` | Field · VCA | -100..100; 0..100; Gate/Drone; log 0..127; 0..100 |
+| Proc Mode, Time, Form, Cell, Seed, Feed, Mix, Sync | `proc_mode`, `time`, `form`, `cell`, `seed`, `feed`, `mix`, `sync` | Processor | Auto, Chamber, Diffuse, BBD Taps; log 0..127 (or tempo div); 0..100; -100..100; 0..127; -100..100; 0..100; Off/On |
+| Shimmer, Shm Mix, Shm Pitch, Shm Decay, Shm Tone | `shimmer_on`, `shimmer_mix`, `shimmer_pitch`, `shimmer_decay`, `shimmer_tone` | Shimmer | Off/On; 0..100; -12..12 st; 0..100; 0..100 |
+| LFO On, Mod Norm, LFO Rate, LFO Wave, LFO Amt, Env Amt, AT / Mod | `lfo_on`, `mod_norm`, `lfo_rate`, `lfo_wave`, `lfo_depth`, `env_depth`, `at_depth` | Modulation | Off/On; 8 normalling modes; log 0..127; Sine/Triangle/Drift/Chaos; 0..100 |
+| >Morph, >Basis, >Field, >Time, >Form | `mod_morph`, `mod_basis`, `mod_field`, `mod_time`, `mod_form` | Modulation | -100..100 quick attenuverters |
+| Shf On, Shf Clk, Shf Rate, Shf Chaos, Shf Slew | `rng_on`, `rng_mode`, `rng_rate`, `rng_chaos`, `rng_slew` | Chaos Mod › Shift Reg | Off/On; Free/Clock; log 0..127; 0..100; 0..100 |
+| Attr On, Attr Spd, Attr Bal | `sloth_on`, `sloth_speed`, `sloth_bal` | Chaos Mod › Attractor | Off/On; Fast/Slow/Glacial/Eon; -100..100 |
+| Wnd On, Wnd Clk, Wnd Rate, Cluster, Jitter | `wog_on`, `wog_mode`, `wog_rate`, `wog_ego`, `wog_lag` | Chaos Mod › Wander | Off/On; Free/Clock; log 0..127; 0..100; 0..100 |
+| M1..M4 Src, Dst, Amt, Off | `m{1..4}_{src,dst,amt,off}` | Mod Matrix | 14 sources; 22 destinations; -100..100; -100..100 |
+| Gain | `gain` | Top bar › Gain | Output gain in dB (not in presets) -24..12 |
+
+**Aether FX** (29 + Gain parameters).
+
+| Host name | Symbol | Editor | Range |
+|---|---|---|---|
+| In Gain, Input, Soft Clip, Fuse, Field | `in_gain`, `input_mode`, `soft_clip`, `fuse`, `field` | Input · Field | -18..18 dB; Stereo/Mono; Off/On; -100..100; -100..100 |
+| Proc Mode, Time, Form, Cell, Seed, Feed, Mix, Sync | `fx_mode`, `time`, `form`, `cell`, `seed`, `feed`, `mix`, `sync` | Processor | Chamber, Diffuse, BBD Taps; log 0..127; 0..100; -100..100; 0..127; -100..100; 0..100; Off/On |
+| Shimmer, Shm Mix, Shm Pitch, Shm Decay, Shm Tone | `shimmer_on`, `shimmer_mix`, `shimmer_pitch`, `shimmer_decay`, `shimmer_tone` | Shimmer | Off/On; 0..100; -12..12 st; 0..100; 0..100 |
+| LFO On, Mod Norm, LFO Rate, LFO Wave, LFO Amt, Env Sens | `lfo_on`, `mod_norm`, `lfo_rate`, `lfo_wave`, `lfo_depth`, `env_sens` | Modulation | Off/On; Cascade/All LFO/All Env/Split; log 0..127; Sine/Triangle/Drift/Chaos; 0..100 |
+| >Field, >Time, >Form, >Cell, >Feed | `mod_field`, `mod_time`, `mod_form`, `mod_cell`, `mod_feed` | Modulation | -100..100 quick attenuverters |
+| Gain | `gain` | Top bar › Gain | Output gain in dB (not in presets) -24..12 |
+
 #### Remote-control pages (CLAP)
 
 Bitwig and other CLAP hosts get these pages of 8 knobs; Machinista uses the
@@ -876,6 +1009,26 @@ two knobs on the OSCILLATOR page.
 |  | CHOP | Overtone · Comb · Pulse Msk · Saw Msk · Sub Msk · Noise Msk · Draw · Multiply |
 | BL-101 FX | CHORUS / DELAY | Chorus · Dly Level · Dly Time · Dly Fdbk · Dly Sync · Lo-Fi · Rev Level · Rev Type |
 |  | REVERB / LO-FI | Rev Level · Rev Time · Rev Type · Pre-Delay · Lo-Fi Amt · Lo-Fi Mix · Lo-Fi · Gain |
+| Strings | STRINGS | Register · Shape · Detune · Tone · Blend · Keys · Vibrato · Vib Delay |
+|  | WAVE | Bank · Pos X · Morph Y · Octave · LFO Rate · LFO Depth · Env > Pos · Layer Det |
+|  | FILTER / BLEND | Flt Mode · Cutoff · Reso · Flt Env · Keytrack · Shift · Blnd Time · Blnd Velo |
+|  | AMP / FX | Attack · Decay · Sustain · Release · FX Mode · FX Amount · Reverb · Gain |
+|  | VIBRATO / MORE | Vibrato · Vib Depth · Vib Delay · Velocity · FX Slow · FX Fast · Unison · Spread |
+|  | MIXER | Strings · Str Level · Wave · Wav Level · Blend · FX Route · FX · Gain |
+| Aether | GENERATOR | Algo · Basis · Octave · Fine · Track · Morph · Warp · Span |
+|  | PROCESSOR | Fuse · Field · Time · Form · Cell · Seed · Feed · Mix |
+|  | SHIMMER | Shimmer · Shm Mix · Shm Pitch · Shm Decay · Shm Tone · Sync · Proc Mode · Gain |
+|  | VCA / PLAY | Mode · Level · Attack · Release · Glide · Octave · Track · Fine |
+|  | MOD SOURCE | LFO On · Mod Norm · LFO Rate · LFO Wave · LFO Amt · Env Amt · Velocity · AT / Mod |
+|  | MOD QUICK | >Morph · >Basis · >Field · >Time · >Form · Shimmer · Mix · Gain |
+|  | SHIFT / ATTRACT | Shf On · Shf Clk · Shf Rate · Shf Chaos · Shf Slew · Attr On · Attr Spd · Attr Bal |
+|  | WANDER | Wnd On · Wnd Clk · Wnd Rate · Cluster · Jitter · Shf On · Attr On · Gain |
+|  | MATRIX 1-2, 3-4 | M1..M4 Src · Dst · Amt · Off |
+| Aether FX | PROCESSOR | Proc Mode · Field · Time · Form · Cell · Seed · Feed · Mix |
+|  | INPUT / FB | In Gain · Input · Soft Clip · Fuse · Seed · Feed · Sync · Gain |
+|  | SHIMMER | Shimmer · Shm Mix · Shm Pitch · Shm Decay · Shm Tone · Field · Mix · Gain |
+|  | MOD SOURCE | LFO On · Mod Norm · LFO Rate · LFO Wave · LFO Amt · Env Sens · Soft Clip · Gain |
+|  | MOD MATRIX | >Field · >Time · >Form · >Cell · >Feed · Shimmer · Mix · Gain |
 
 On Machinista, Plethora has channel A only (pages A and A ENV, 12 parameters):
 B and C stay at Level 0, so they cost no CPU on the Pi.
@@ -1101,13 +1254,10 @@ The `NN` of `NN-<category>.json` is the MIDI bank (CC 0) of
 Maquina Plethora's Machinista profile has channel A only, so its banks hold
 only the factory presets that use channel A alone.
 
-Maquina Oneiroi has a Machinista profile (all parameters, 6 pages); Oneiroi
-FX does not (Machinista hosts instruments). Klang (3 pages) and Klong
-(2 pages) have profiles with all parameters; Klong FX does not. Acida has one
-(2 pages, all parameters); Acida FX does not. BL-101 has one (9 pages: the
-DRAW steps one per encoder, CHOP's masks as selectors; the Custom mask bytes
-come with the presets); BL-101 FX does not. Not yet measured on a Pi: one
-Oneiroi instance needs about 3 % of one x86 laptop core.
+All 20 plugins—both the 15 instruments and all 5 FX plugins (`Oneiroi FX`, `Klong FX`,
+`Acida FX`, `BL-101 FX`, `Aether FX`)—have Machinista profiles in `machinista/profiles/` and
+matching category banks in `machinista/banks/maquina-<voice>/`. Tested on a Raspberry Pi 5
+running Machinista.
 
 ## Layout
 
@@ -1150,6 +1300,12 @@ lasynth/                    LA synthesis; Makefile builds liblasynth.a
                             plugins/la50, presets/la50
     third_party/dsynkant/   the D-50 patch model (reference, GPL-2.0-or-later; ../MAQUINA.md)
     third_party/munt/       Munt's LA32 wave generator (LGPL-2.1-or-later; one marked setter)
+stringmachine/              Strings hybrid string machine; Makefile builds libstrings.a
+  strings/                  engine/ (StringsEngine, StringsHost, StringsUnits), plugins/strings, presets/strings
+    third_party/string-machine/  jpcima/string-machine DSP subset, unmodified (BSL-1.0; MAQUINA.md)
+soundscape/                 Aether & Aether FX (original GPL-3.0 engine); Makefile builds libaether.a
+  aether/                   engine/ (AetherEngine, AetherGenerator, AetherProcessor, AetherShimmer, AetherMod, AetherHost),
+                            plugins/aether(-fx), presets/aether(_fx)
 common/                     shared by all plugins: DPF plugin, editor, randomizer, presets, resamplers,
                             generated tables, plugin.mk, paths.mk (where everything lives)
 tools/                      generators, tests, aarch64 sysroot, dredrum_flash + dredrum_ref (AVR reference),
@@ -1160,7 +1316,8 @@ tools/                      generators, tests, aarch64 sysroot, dredrum_flash + 
                             s1vave_presets.py (the 64 factory sounds -> presets),
                             la50_layout.py + d50_syx.py (D-50 patch format, .syx), la50_presets.py,
                             screenshots.sh (the editor screenshots in docs/screenshots; MAQUINA_UI_PRESET hook),
-                            la50_test (LA-50 behaviour + .syx readers)
+                            la50_test (LA-50 behaviour + .syx readers),
+                            strings_test + strings_bench, aether_test + aether_bench
 machinista/                 Machinista profiles + layout
 dpf/                        DPF submodule
 patches/dpf/                local DPF fixes (CLAP latency sync, CLAP remote-controls), applied by `make dpf-patches`
@@ -1187,6 +1344,7 @@ Other included code, all compatible with GPL-3.0-only:
 | `lasynth/la50/third_party/munt` (LA32 subset), `lasynth/la50/engine/La50Engine.cpp` (envelopes adapted from it) | Dean Beeler, Jerome Fisher, Sergey V. Mikayev (Munt) | LGPL-2.1-or-later |
 | `lasynth/la50/third_party/dsynkant` (patch model, reference) | Nil Geisweiller | GPL-2.0-or-later |
 | `s1vave/bl101/third_party/s1vave`, `s1vave/bl101/engine/Bl101Dsp.*` (port of it), BL-101 factory presets | Andrew GG (S1Vave), on zvenson's OberVave | GPL-3.0-only (logo and brand not included) |
+| `stringmachine/strings/third_party/string-machine` | Jean Pierre Cimalando (`jpcima/string-machine`) | Boost Software License 1.0 |
 | `dpf` | DISTRHO | ISC |
 
 Befaco's own Noise Plethora firmware framework is licensed CC BY-NC-SA and is

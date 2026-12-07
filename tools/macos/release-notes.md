@@ -1,11 +1,23 @@
-Free instrument and effect plugins built from the open-source code of hardware instruments,
-Eurorack modules and a classic software synth. What each plugin is and where it comes from:
+Free instrument and effect plugins built from open-source hardware/synth engines plus original
+Maquina DSP. What each plugin is and where it comes from:
 [README](https://github.com/biontz/maquina#readme).
+
+## What's new in v0.3.0
+
+- **Maquina Strings**: 8-voice hybrid string machine (3-footage string ensemble + Plaits-style
+  wavetable layer, blend/split, filter, ensemble/phaser/chorus/formant FX & reverb, 24 presets)
+- **Maquina Aether & Aether FX**: stereo soundscape & texture synth (24 algorithms across
+  3 banks, `Chamber` / `Diffuse` / `BBD Taps` spatial processor with Hilbert frequency shifter,
+  optional shimmer reverb, `Shift Reg` / `Attractor` / `Wander` chaos modulators, 4-slot matrix,
+  117 + 13 factory presets)
+- **MIDI Bank Select & Program Change** across all 20 plugins + full Machinista FX profiles & banks
+- **Editor improvements**: preset browser scroll UX, clickable `by modular voyage` panel footer,
+  and Linux multi-monitor HiDPI scaling fixes
 
 ## macOS downloads (CLAP + VST3, universal: Intel + Apple Silicon, macOS 10.15+)
 
-- **All 17 plugins:** `Maquina-<version>-macOS.dmg`
-- **One instrument** (with its FX version where there is one: Oneiroi, Klong, Acida, BL-101):
+- **All 20 plugins:** `Maquina-<version>-macOS.dmg`
+- **One instrument** (with its FX version where there is one: Oneiroi, Klong, Acida, BL-101, Aether):
   `Maquina-<Plugin>-<version>-macOS.dmg`
 - `Maquina-macOS-<version>.zip`: all plugins as a zip, for installing by hand
 - `SHA256SUMS.txt`: checksums of all files
