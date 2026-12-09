@@ -1,0 +1,70 @@
+diff --git i/distrho/src/DistrhoPluginCLAP.cpp w/distrho/src/DistrhoPluginCLAP.cpp
+index a4a1639a..e6567963 100644
+--- i/distrho/src/DistrhoPluginCLAP.cpp
++++ w/distrho/src/DistrhoPluginCLAP.cpp
+@@ -2632,6 +2632,23 @@ static clap_process_status CLAP_ABI clap_plugin_process(const clap_plugin_t* con
+     return instance->process(process) ? CLAP_PROCESS_CONTINUE : CLAP_PROCESS_ERROR;
+ }
+ 
++#if DISTRHO_PLUGIN_INFINITE_TAIL
++// --------------------------------------------------------------------------------------------------------------------
++// plugin tail (Maquina patch 0006): the plugin always produces output (control
++// signals, no notes needed), so hosts must never suspend it as silent.
++
++struct clap_plugin_tail_dpf { uint32_t(CLAP_ABI* get)(const clap_plugin_t* plugin); };
++
++static uint32_t CLAP_ABI clap_plugin_tail_get(const clap_plugin_t*)
++{
++    return UINT32_MAX; // >= INT32_MAX: infinite tail
++}
++
++static const clap_plugin_tail_dpf clap_plugin_tail = {
++    clap_plugin_tail_get
++};
++#endif
++
+ static const void* CLAP_ABI clap_plugin_get_extension(const clap_plugin_t*, const char* const id)
+ {
+     if (std::strcmp(id, CLAP_EXT_PARAMS) == 0)
+@@ -2650,6 +2667,10 @@ static const void* CLAP_ABI clap_plugin_get_extension(const clap_plugin_t*, cons
+     if (std::strcmp(id, CLAP_EXT_LATENCY) == 0)
+         return &clap_plugin_latency;
+    #endif
++   #if DISTRHO_PLUGIN_INFINITE_TAIL
++    if (std::strcmp(id, "clap.tail") == 0)
++        return &clap_plugin_tail;
++   #endif
+    #if DISTRHO_PLUGIN_CLAP_REMOTE_CONTROLS
+     if (std::strcmp(id, CLAP_EXT_REMOTE_CONTROLS) == 0 || std::strcmp(id, CLAP_EXT_REMOTE_CONTROLS_COMPAT) == 0)
+         return &clap_plugin_remote_controls;
+diff --git i/distrho/src/DistrhoPluginChecks.h w/distrho/src/DistrhoPluginChecks.h
+index 52dc9d76..698ab4f3 100644
+--- i/distrho/src/DistrhoPluginChecks.h
++++ w/distrho/src/DistrhoPluginChecks.h
+@@ -61,6 +61,10 @@
+ # define DISTRHO_PLUGIN_WANT_DIRECT_ACCESS 0
+ #endif
+ 
++#ifndef DISTRHO_PLUGIN_INFINITE_TAIL
++# define DISTRHO_PLUGIN_INFINITE_TAIL 0
++#endif
++
+ #ifndef DISTRHO_PLUGIN_WANT_LATENCY
+ # define DISTRHO_PLUGIN_WANT_LATENCY 0
+ #endif
+diff --git i/distrho/src/DistrhoPluginVST3.cpp w/distrho/src/DistrhoPluginVST3.cpp
+index 7295c892..8338c1fc 100644
+--- i/distrho/src/DistrhoPluginVST3.cpp
++++ w/distrho/src/DistrhoPluginVST3.cpp
+@@ -1659,7 +1659,11 @@ public:
+ 
+     uint32_t getTailSamples() const noexcept
+     {
++       #if DISTRHO_PLUGIN_INFINITE_TAIL
++        return 0xffffffffu; // kInfiniteTail (Maquina patch 0006): never suspend as silent
++       #else
+         return 0;
++       #endif
+     }
+ 
+     // ----------------------------------------------------------------------------------------------------------------
