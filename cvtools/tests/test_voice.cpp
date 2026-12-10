@@ -1,0 +1,221 @@
+// CV Voice: note priority, pitch, glide, gates (minimum gate, retrigger gap),
+// trigger, velocity, bend, mod sources, sustain, socket release.
+#include "CvBus.hpp"
+#include "CvVoiceEngine.hpp"
+
+#include <cmath>
+#include <cstdio>
+#include <string>
+#include <unistd.h>
+
+using namespace maquina::cv;
+
+static int failures = 0;
+#define CHECK(cond, ...) do { if (!(cond)) { ++failures; std::printf("FAIL %s:%d: ", __FILE__, __LINE__); std::printf(__VA_ARGS__); std::printf("\n"); } } while (0)
+
+static CvBus reader, writer;
+static const double sr = 48000.0;
+static const uint32_t n = 128;
+
+static void on(CvVoiceEngine &v, int note, int vel = 100, int ch = 0) { const uint8_t m[3] = {uint8_t(0x90 | ch), uint8_t(note), uint8_t(vel)}; v.midi(m, 3); }
+static void off(CvVoiceEngine &v, int note, int ch = 0) { const uint8_t m[3] = {uint8_t(0x80 | ch), uint8_t(note), 0}; v.midi(m, 3); }
+static void cc(CvVoiceEngine &v, int c, int val) { const uint8_t m[3] = {0xb0, uint8_t(c), uint8_t(val)}; v.midi(m, 3); }
+static void block(CvVoiceEngine &v) { reader.tick(); v.process(writer, n, sr); }
+static float pitch(const CvVoiceEngine &v) { return reader.read(v.s.pitchOut, -99.f); }
+static bool gate(const CvVoiceEngine &v) { return reader.read(v.s.gateOut) >= 0.5f; }
+
+static CvVoiceEngine fresh()
+{
+    CvVoiceEngine v;
+    v.setSampleRate(sr);
+    v.reset();
+    return v;
+}
+
+int main()
+{
+    const std::string name = "/maquina-cv-voice-" + std::to_string(getpid());
+    CHECK(reader.open(name.c_str()) && writer.open(name.c_str()) && writer.registerWriter("CV Voice 1"), "open");
+
+    // Pitch: C3 (48) = 0 V, 1 V/oct, exact semitones.
+    {
+        CvVoiceEngine v = fresh();
+        block(v);
+        CHECK(!gate(v), "gate low at rest");
+        CHECK(pitch(v) == 0.f, "0 V before the first note: %g", pitch(v));
+        on(v, 60); block(v);
+        CHECK(pitch(v) == 1.f && gate(v), "C4 = 1 V, gate on: %g", pitch(v));
+        off(v, 60); on(v, 49); block(v);
+        CHECK(std::fabs(pitch(v) - 1.f / 12.f) < 1e-6f, "C#3 = 1/12 V");
+        float val; bool smooth;
+        reader.readSlot(v.s.pitchOut, val, smooth);
+        CHECK(!smooth, "note jump steps");
+        block(v);
+        reader.readSlot(v.s.pitchOut, val, smooth);
+        CHECK(!smooth, "steady pitch steps too (a missed jump block never ramps)");
+        off(v, 49); block(v); block(v);
+        v.s.transposeOct = -1; v.s.semitone = 2; v.s.fineCents = 50.f;
+        on(v, 48); block(v);
+        CHECK(std::fabs(pitch(v) - (-12.f + 2.f + 0.5f) / 12.f) < 1e-6f, "transpose/semi/fine %g", pitch(v));
+        off(v, 48); block(v);
+    }
+
+    // Note priority.
+    {
+        CvVoiceEngine v = fresh();
+        v.s.priority = NotePriority::Low;
+        on(v, 60); on(v, 55); on(v, 64); block(v);
+        CHECK(v.currentNote() == 55, "low priority -> 55");
+        off(v, 55); block(v);
+        CHECK(v.currentNote() == 60 && gate(v), "release low -> 60, gate stays");
+        v.reset(); v.s.priority = NotePriority::High;
+        on(v, 60); on(v, 55); on(v, 64); block(v);
+        CHECK(v.currentNote() == 64, "high -> 64");
+        v.reset(); v.s.priority = NotePriority::Last;
+        on(v, 60); on(v, 55); on(v, 64); off(v, 64); block(v);
+        CHECK(v.currentNote() == 55, "last after release -> 55");
+    }
+
+    // Minimum gate: a note shorter than a block still makes one high block.
+    {
+        CvVoiceEngine v = fresh();
+        block(v);
+        on(v, 60); off(v, 60); block(v);
+        CHECK(gate(v), "short note: gate high one block");
+        block(v);
+        CHECK(!gate(v), "then low");
+    }
+
+    // Retrigger: a repeated note (off+on in one block) gets a low block first.
+    {
+        CvVoiceEngine v = fresh();
+        on(v, 60); block(v); block(v);
+        off(v, 60); on(v, 62); block(v);
+        CHECK(!gate(v), "gap block");
+        block(v);
+        CHECK(gate(v) && v.currentNote() == 62, "new gate");
+        // Legato with retrigger on: gap; with retrigger off: no gap.
+        on(v, 64); block(v);
+        CHECK(!gate(v), "legato retrigger gap");
+        block(v);
+        CHECK(gate(v), "legato gate back");
+        v.s.retrigger = false;
+        on(v, 65); block(v);
+        CHECK(gate(v), "retrigger off: gate stays high");
+    }
+
+    // Trigger: 5 ms pulse per note, gap between two.
+    {
+        CvVoiceEngine v = fresh();
+        v.s.trigOut = kEsx8GtFirst;
+        int high = 0;
+        on(v, 60);
+        for (int b = 0; b < 10; ++b) { block(v); high += reader.read(kEsx8GtFirst) >= 0.5f; }
+        CHECK(high == 2, "5 ms trigger = 2 blocks of 128: %d", high); // 240 samples
+        on(v, 61); block(v);
+        CHECK(reader.read(kEsx8GtFirst) >= 0.5f, "second trigger");
+        on(v, 62); block(v);
+        CHECK(reader.read(kEsx8GtFirst) < 0.5f, "gap before third");
+        block(v);
+        CHECK(reader.read(kEsx8GtFirst) >= 0.5f, "third trigger");
+    }
+
+    // Linear glide: Always, 100 ms from 0 V to 1 V, any interval same time.
+    {
+        CvVoiceEngine v = fresh();
+        v.s.glideMode = GlideMode::Always; v.s.glideMs = 100.f;
+        on(v, 48); block(v); off(v, 48); block(v);
+        on(v, 60);
+        const int blocks = int(std::ceil(0.1 * sr / n)); // 38
+        float prev = 0.f;
+        bool rising = true;
+        for (int b = 0; b < blocks - 1; ++b) {
+            block(v);
+            float val; bool smooth;
+            reader.readSlot(v.s.pitchOut, val, smooth);
+            rising = rising && val > prev && val < 1.f && smooth;
+            prev = val;
+        }
+        CHECK(rising, "linear glide rises smoothly, not there early (%g)", prev);
+        block(v);
+        CHECK(pitch(v) == 1.f, "linear glide arrives at 100 ms: %g", pitch(v));
+        const float mid = 0.5f;
+        (void)mid;
+        // Twice the interval takes the same time.
+        on(v, 84); // +3 V, legato
+        for (int b = 0; b < blocks - 1; ++b) block(v);
+        CHECK(pitch(v) < 3.f, "not there before");
+        block(v);
+        CHECK(pitch(v) == 3.f, "arrives at 100 ms: %g", pitch(v));
+    }
+
+    // Legato glide: only while a note is held.
+    {
+        CvVoiceEngine v = fresh();
+        v.s.glideMode = GlideMode::Legato; v.s.glideMs = 50.f;
+        on(v, 48); block(v); off(v, 48); block(v);
+        on(v, 60); block(v);
+        CHECK(pitch(v) == 1.f, "detached note jumps");
+        on(v, 72); block(v);
+        CHECK(pitch(v) > 1.f && pitch(v) < 2.f, "legato note glides: %g", pitch(v));
+    }
+
+    // Exponential glide: about 95 % after the glide time.
+    {
+        CvVoiceEngine v = fresh();
+        v.s.glideMode = GlideMode::Always; v.s.glideShape = GlideShape::Exponential; v.s.glideMs = 100.f;
+        on(v, 48); block(v); off(v, 48); block(v);
+        on(v, 60);
+        const int blocks = int(0.1 * sr / n);
+        for (int b = 0; b < blocks; ++b) block(v);
+        const float expect = 1.f - float(std::exp(-double(blocks * n) / (0.1 * sr / 3.0)));
+        CHECK(std::fabs(pitch(v) - expect) < 1e-3f, "exp glide %g expect %g", pitch(v), expect);
+        for (int b = 0; b < 200; ++b) block(v);
+        CHECK(pitch(v) == 1.f, "exp glide settles exactly");
+    }
+
+    // Bend, velocity, mod sources, channel filter, sustain.
+    {
+        CvVoiceEngine v = fresh();
+        v.s.velOut = kEs3First; v.s.modOut[0] = kEs3First + 1; v.s.modOut[1] = kEs3First + 2;
+        v.s.modSource[1] = ModSource::Cc; v.s.modCc[1] = 74; v.s.modRange[1] = MacroRange::Bi5;
+        on(v, 60, 127); cc(v, 1, 127); cc(v, 74, 0);
+        const uint8_t bend[3] = {0xe0, 0x7f, 0x7f}; v.midi(bend, 3);
+        block(v);
+        CHECK(std::fabs(pitch(v) - (12.f + 2.f * 8191.f / 8192.f) / 12.f) < 1e-5f, "bend +2: %g", pitch(v));
+        CHECK(reader.read(kEs3First) == 5.f, "velocity 127 = 5 V");
+        CHECK(reader.read(kEs3First + 1) == 5.f, "mod wheel = 5 V");
+        CHECK(reader.read(kEs3First + 2) == -5.f, "cc 74 at 0, bipolar = -5 V");
+        v.s.channel = 2;
+        on(v, 72, 100, 0); block(v);
+        CHECK(v.currentNote() == 60, "other channel ignored");
+        on(v, 72, 100, 1); block(v);
+        CHECK(v.currentNote() == 72, "channel 2 accepted");
+        v.s.channel = 0;
+        off(v, 60); off(v, 72, 1);
+        cc(v, 64, 127); on(v, 50); off(v, 50); block(v); block(v);
+        CHECK(gate(v), "sustain holds gate");
+        cc(v, 64, 0); block(v);
+        CHECK(!gate(v), "pedal up releases");
+        on(v, 50); cc(v, 123, 0); block(v); block(v);
+        CHECK(!gate(v), "all notes off");
+    }
+
+    // Changing Output releases the old socket.
+    {
+        CvVoiceEngine v = fresh();
+        on(v, 60); block(v);
+        v.s.gateOut = kEsx8GtFirst + 4;
+        block(v);
+        CHECK(reader.read(kEs5GateFirst, -1.f) == -1.f, "old gate socket released");
+        CHECK(reader.read(kEsx8GtFirst + 4) == 1.f, "new gate socket on");
+        v.s.gateOut = kEsx8CvFirst + 7; // gate on a CV socket = cv_gate_volts
+        block(v);
+        CHECK(reader.read(kEsx8CvFirst + 7) == 5.f, "gate on CV socket = 5 V");
+    }
+
+    reader.close(); writer.close();
+    shm_unlink(name.c_str());
+    std::printf(failures ? "test_voice: %d failures\n" : "test_voice: OK\n", failures);
+    return failures ? 1 : 0;
+}

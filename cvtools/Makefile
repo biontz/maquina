@@ -29,11 +29,21 @@ $(BUILD)/test_macro: tests/test_macro.cpp $(wildcard common/*.hpp)
 	@mkdir -p $(dir $@)
 	$(CXX) $(TEST_CXXFLAGS) tests/test_macro.cpp -o $@ -lrt
 
-test: $(BUILD)/test_encoders $(BUILD)/test_bus $(BUILD)/test_esout $(BUILD)/test_macro
+$(BUILD)/test_voice: tests/test_voice.cpp $(wildcard common/*.hpp)
+	@mkdir -p $(dir $@)
+	$(CXX) $(TEST_CXXFLAGS) tests/test_voice.cpp -o $@ -lrt
+
+$(BUILD)/test_clock: tests/test_clock.cpp $(wildcard common/*.hpp)
+	@mkdir -p $(dir $@)
+	$(CXX) $(TEST_CXXFLAGS) tests/test_clock.cpp -o $@ -lrt
+
+test: $(BUILD)/test_encoders $(BUILD)/test_bus $(BUILD)/test_esout $(BUILD)/test_macro $(BUILD)/test_voice $(BUILD)/test_clock
 	$(BUILD)/test_encoders
 	$(BUILD)/test_bus
 	$(BUILD)/test_esout
 	$(BUILD)/test_macro
+	$(BUILD)/test_voice
+	$(BUILD)/test_clock
 
 clean:
 	rm -rf $(BUILD)

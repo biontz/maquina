@@ -16,22 +16,6 @@ namespace maquina::cv {
 
 constexpr int kMacroChannels = 8;
 
-enum class MacroRange : int { Uni5 = 0, Uni10, Bi5, Bi10, Bi2_5, Uni8, Count };
-constexpr int kNumMacroRanges = int(MacroRange::Count);
-
-inline void macroRangeVolts(MacroRange r, float &lo, float &hi)
-{
-    switch (r) {
-    case MacroRange::Uni5: lo = 0.f; hi = 5.f; break;
-    case MacroRange::Uni10: lo = 0.f; hi = 10.f; break;
-    case MacroRange::Bi5: lo = -5.f; hi = 5.f; break;
-    case MacroRange::Bi10: lo = -10.f; hi = 10.f; break;
-    case MacroRange::Bi2_5: lo = -2.5f; hi = 2.5f; break;
-    case MacroRange::Uni8: lo = 0.f; hi = 8.f; break; // 8 octaves at 1 V/oct
-    default: lo = 0.f; hi = 5.f; break;
-    }
-}
-
 struct MacroChannel {
     float value = 0.f;     // knob 0..1
     int socket = kSocketOff;
