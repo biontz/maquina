@@ -39,6 +39,7 @@
 
 #include "CvBus.hpp"
 #include "CvSettings.hpp"
+#include "CvPresets.hpp"
 #include "../plugins/PluginParams.hpp"
 
 START_NAMESPACE_DISTRHO
@@ -343,6 +344,477 @@ protected:
     // a subclass may draw extras on top of the widgets (ES Out's socket map)
     virtual void drawExtras() {}
     virtual bool extrasMouse(float, float) { return false; }
+    // a subclass's overlay (header bar, a panel over the sections) gets clicks first;
+    // while overlayOpen() the wheel does nothing underneath
+    virtual bool overlayMouse(float, float) { return false; }
+    virtual bool overlayOpen() const { return false; }
+
+    // open tab of a tab group
+    int openTab(int group) const { return group >= 0 && group < int(fTabs.size()) ? fTabs[size_t(group)] : 0; }
+    // a value window drawn by a subclass (CV Voice's profile name field)
+    void field(float x, float y, float w, float h, const std::string &s, bool hot, Rgb c) { drawWindow(x, y, w, h, s, hot, c, false); }
+    // `s` cut to `w` pixels of mono text ("..." at the end when cut)
+    std::string fitMono(const std::string &s, float w, float px)
+    {
+        if (s.empty()) return s;
+        useFace(*this, "mono");
+        fontPx(*this, px);
+        Rectangle<float> b;
+        if (textBounds(0, 0, s.c_str(), nullptr, b) <= w) return s;
+        std::string t = s;
+        while (!t.empty()) {
+            do t.pop_back(); while (!t.empty() && (static_cast<unsigned char>(t.back()) & 0xC0) == 0x80);
+            if (!t.empty() && (static_cast<unsigned char>(t.back()) & 0xC0) == 0xC0) t.pop_back();
+            const std::string u = t + "...";
+            if (textBounds(0, 0, u.c_str(), nullptr, b) <= w) return u;
+        }
+        return "...";
+    }
+
+    // ================================================================ presets
+    // Header bar (plugins with a presetId):  [‹] [ name * ▾ ] [›] [SAVE] [INIT]
+    // The name opens the list (click = load, pen = rename, × = delete, click
+    // twice); SAVE opens it in save mode (type a name, Enter or SAVE; a click on
+    // a preset takes its name). A preset holds the presetParam() parameters only
+    // (never outputs, sockets or tuning); ones missing from the file load their
+    // default. Files: CvPresets.hpp.
+
+    // a one-line text field's typing (preset and profile names). Hosts such as
+    // Bitwig send key presses but no character input to a plugin window, so the
+    // character comes from the key press, as in the synths' save dialog
+    // (DrumUI typeKey); a character input that follows for the same key
+    // replaces that guess (other layouts, dead keys, shifted symbols).
+    struct LineEdit {
+        int target = 0; // 0: not editing; otherwise what is being edited
+        std::string text;
+        size_t max = maquina::cv::kPresetNameMax;
+        uint typedKeycode = 0;
+        size_t typedLen = 0;
+        bool active() const { return target != 0; }
+        void start(int t, const std::string &s) { target = t; text = s; typedLen = 0; }
+        void stop() { target = 0; typedLen = 0; }
+        static std::string utf8(uint cp)
+        {
+            std::string s;
+            if (cp < 0x80) s += char(cp);
+            else if (cp < 0x800) { s += char(0xC0 | (cp >> 6)); s += char(0x80 | (cp & 0x3F)); }
+            else { s += char(0xE0 | (cp >> 12)); s += char(0x80 | ((cp >> 6) & 0x3F)); s += char(0x80 | (cp & 0x3F)); }
+            return s;
+        }
+        void character(const CharacterInputEvent &ev)
+        {
+            if (typedLen && ev.keycode == typedKeycode && text.size() >= typedLen) text.resize(text.size() - typedLen); // replace the guess
+            typedLen = 0;
+            if (ev.character >= 32 && ev.character != 127 && text.size() + std::strlen(ev.string) <= max) text += ev.string;
+        }
+        // 0: keep editing, 1: Enter, 2: Esc
+        int key(const KeyboardEvent &ev)
+        {
+            if (!ev.press) return 0;
+            if (ev.key == kKeyBackspace) {
+                while (!text.empty() && (static_cast<unsigned char>(text.back()) & 0xC0) == 0x80) text.pop_back();
+                if (!text.empty()) text.pop_back();
+                typedLen = 0;
+                return 0;
+            }
+            if (ev.key == kKeyEnter) return 1;
+            if (ev.key == kKeyEscape) return 2;
+            if (ev.mod & (kModifierControl | kModifierAlt | kModifierSuper)) return 0;
+            uint cp = ev.key;
+            if (cp < 32 || cp == 127 || cp >= 0xE000) return 0; // arrows, F keys ...
+            if ((ev.mod & kModifierShift) && cp >= 'a' && cp <= 'z') cp -= 'a' - 'A';
+            const std::string add = utf8(cp);
+            if (text.size() + add.size() > max) return 0;
+            text += add;
+            typedKeycode = ev.keycode;
+            typedLen = add.size();
+            return 0;
+        }
+    };
+
+    // the plugin's preset folder name ("cv-voice"); nullptr: no presets (ES Out)
+    virtual const char *presetId() const { return nullptr; }
+    // in a preset? Default: every input but sockets
+    virtual bool presetParam(int p) const { return !isOutputKind(def(p).kind) && def(p).kind != kPkSocket; }
+    // a preset panel opens: a subclass closes its own overlay
+    virtual void presetPanelOpening() {}
+
+    bool presetPanelOpen() const { return fPresetPanel != PresetPanel::Closed; }
+    void closePresetPanel()
+    {
+        if (fPresetEdit.active()) commitPresetEdit();
+        fPresetPanel = PresetPanel::Closed;
+        fPresetArm = -1;
+        repaint();
+    }
+
+    // the last part of `s` that fits `w` pixels (typing at the end stays visible)
+    std::string fitTail(const std::string &s, float w, float px = 12.f)
+    {
+        std::string t = s;
+        while (t.size() > 1 && fitMono(t, w, px) != t) {
+            t.erase(0, 1);
+            while (!t.empty() && (static_cast<unsigned char>(t[0]) & 0xC0) == 0x80) t.erase(0, 1);
+        }
+        return t;
+    }
+
+    bool onCharacterInput(const CharacterInputEvent &ev) override
+    {
+        if (!fPresetEdit.active()) return false;
+        fPresetEdit.character(ev);
+        repaint();
+        return true;
+    }
+
+    bool onKeyboard(const KeyboardEvent &ev) override
+    {
+        if (!presetPanelOpen()) return false;
+        if (fPresetEdit.active()) {
+            const int k = fPresetEdit.key(ev);
+            if (k == 1) commitPresetEdit();
+            else if (k == 2) {
+                if (fPresetEdit.target == kEditSaveName) closePresetPanel();
+                else fPresetEdit.stop();
+            }
+        } else if (ev.press && ev.key == kKeyEscape) closePresetPanel();
+        repaint();
+        return true;
+    }
+
+private:
+    enum class PresetPanel { Closed, Load, Save };
+    static constexpr int kEditSaveName = -1; // fPresetEdit.target: the save field; > 0: rename preset target - 1
+    static constexpr float kPbY = 9, kPbH = 28, kPbPrev = 262, kPbName = 294, kPbNameW = 240, kPbNext = 538, kPbSave = 572,
+                           kPbSaveW = 54, kPbInit = 630, kPbInitW = 46, kPbBtnW = 30;
+    static constexpr float kPpX = 24, kPpY = kHeaderH + 6, kPpW = kWidth - 48, kPpRowH = 28, kPpCols = 3;
+    float ppH() const { return fHeight - kHeaderH - 12 - kFooterH; }
+    float ppListY() const { return kPpY + (fPresetPanel == PresetPanel::Save ? 84 : 44); }
+    int ppRows() const { return std::max(1, int((kPpY + ppH() - 30 - ppListY()) / kPpRowH)); }
+    float ppColW() const { return (kPpW - 24 - 12 * (kPpCols - 1)) / kPpCols; }
+    static bool inBox(float mx, float my, float x, float y, float w, float h) { return mx >= x && mx < x + w && my >= y && my < y + h; }
+
+    std::string presetDir() const { return maquina::cv::cvPresetDir(presetId()); }
+
+    void loadPresetList()
+    {
+        const std::string cur = fPresetIdx >= 0 && fPresetIdx < int(fPresets.size()) ? fPresets[size_t(fPresetIdx)].path : "";
+        fPresets = maquina::cv::listCvPresets(presetDir());
+        fPresetIdx = -1;
+        for (size_t i = 0; i < fPresets.size(); ++i)
+            if (!cur.empty() && fPresets[i].path == cur) fPresetIdx = int(i);
+        fPresetsLoaded = true;
+    }
+
+    // the value a preset gives parameter p (its default when not in the file)
+    float presetValue(const maquina::cv::CvPreset &pr, int p) const
+    {
+        for (const auto &[sym, v] : pr.values)
+            if (sym == def(p).symbol) return v;
+        return def(p).def;
+    }
+    bool sameValue(int p, float a, float b) const { return std::fabs(a - b) <= 1e-4f * std::max(1.f, def(p).max - def(p).min); }
+    bool matchesPreset(const maquina::cv::CvPreset &pr) const
+    {
+        for (int p = 0; p < int(fValues.size()); ++p)
+            if (presetParam(p) && !sameValue(p, fValues[size_t(p)], presetValue(pr, p))) return false;
+        return true;
+    }
+    bool atInit() const
+    {
+        for (int p = 0; p < int(fValues.size()); ++p)
+            if (presetParam(p) && !sameValue(p, fValues[size_t(p)], def(p).def)) return false;
+        return true;
+    }
+
+    void setFromPreset(int p, float v)
+    {
+        if (sameValue(p, fValues[size_t(p)], v)) return;
+        editParameter(uint32_t(p), true);
+        setParam(p, v);
+        editParameter(uint32_t(p), false);
+    }
+    void loadPresetAt(int i)
+    {
+        if (i < 0 || i >= int(fPresets.size())) return;
+        const maquina::cv::CvPreset pr = fPresets[size_t(i)];
+        for (int p = 0; p < int(fValues.size()); ++p)
+            if (presetParam(p)) setFromPreset(p, presetValue(pr, p));
+        fPresetIdx = i;
+        repaint();
+    }
+    void initPreset()
+    {
+        for (int p = 0; p < int(fValues.size()); ++p)
+            if (presetParam(p)) setFromPreset(p, def(p).def);
+        fPresetIdx = -1;
+        repaint();
+    }
+    void stepPreset(int dir)
+    {
+        if (!fPresetsLoaded) loadPresetList();
+        if (fPresets.empty()) return;
+        const int n = int(fPresets.size());
+        loadPresetAt(fPresetIdx < 0 ? (dir > 0 ? 0 : n - 1) : (fPresetIdx + dir + n) % n);
+    }
+
+    void savePresetAs(const std::string &typed)
+    {
+        const std::string name = maquina::cv::cleanPresetName(typed);
+        if (name.empty()) return;
+        maquina::cv::CvPreset pr;
+        pr.name = name;
+        for (int p = 0; p < int(fValues.size()); ++p)
+            if (presetParam(p)) pr.values.emplace_back(def(p).symbol, fValues[size_t(p)]);
+        if (!maquina::cv::saveCvPreset(presetDir(), presetId(), pr)) {
+            d_stderr2("%s: could not write preset %s", fName, pr.path.c_str());
+            return;
+        }
+        fPresets.clear();
+        fPresetIdx = -1;
+        loadPresetList();
+        for (size_t i = 0; i < fPresets.size(); ++i)
+            if (fPresets[i].path == pr.path) fPresetIdx = int(i);
+        fPresetPanel = PresetPanel::Closed;
+    }
+
+    void commitPresetEdit()
+    {
+        const int t = fPresetEdit.target;
+        const std::string text = fPresetEdit.text;
+        fPresetEdit.stop();
+        if (t == kEditSaveName) { savePresetAs(text); return; }
+        const int i = t - 1;
+        const std::string name = maquina::cv::cleanPresetName(text);
+        if (i < 0 || i >= int(fPresets.size()) || name.empty() || name == fPresets[size_t(i)].name) return;
+        const std::string path = fPresets[size_t(i)].path;
+        maquina::cv::renameCvPreset(presetDir(), presetId(), fPresets[size_t(i)], name);
+        const bool wasCur = i == fPresetIdx;
+        loadPresetList();
+        if (wasCur)
+            for (size_t k = 0; k < fPresets.size(); ++k)
+                if (fPresets[k].path == path) fPresetIdx = int(k);
+    }
+
+    void openPresetPanel(PresetPanel p)
+    {
+        if (fPresetPanel == p) { closePresetPanel(); return; }
+        if (fPresetEdit.active()) commitPresetEdit();
+        presetPanelOpening();
+        loadPresetList();
+        fPresetPanel = p;
+        fPresetArm = -1;
+        fPresetScroll = 0;
+        if (p == PresetPanel::Save)
+            fPresetEdit.start(kEditSaveName, fPresetIdx >= 0 ? fPresets[size_t(fPresetIdx)].name : std::string());
+        repaint();
+    }
+
+    void ppRowRect(int i, float &x, float &y) const
+    {
+        const int r = i / int(kPpCols) - fPresetScroll, c = i % int(kPpCols);
+        x = kPpX + 12 + float(c) * (ppColW() + 12);
+        y = ppListY() + float(r) * kPpRowH;
+    }
+    bool ppRowShown(int i) const
+    {
+        const int r = i / int(kPpCols) - fPresetScroll;
+        return r >= 0 && r < ppRows();
+    }
+
+    void drawPresets()
+    {
+        if (!presetId()) return;
+        if (!fPresetsLoaded) loadPresetList();
+        // the preset these values are, when the host restored a project or someone typed them back
+        if (fPresetIdx < 0)
+            for (size_t i = 0; i < fPresets.size(); ++i)
+                if (matchesPreset(fPresets[i])) { fPresetIdx = int(i); break; }
+        drawChromeButton(*this, kPbPrev, kPbY, kPbBtnW, kPbH, "\xe2\x80\xb9", false);
+        drawChromeButton(*this, kPbNext, kPbY, kPbBtnW, kPbH, "\xe2\x80\xba", false);
+        drawChromeButton(*this, kPbSave, kPbY, kPbSaveW, kPbH, "SAVE", fPresetPanel == PresetPanel::Save);
+        drawChromeButton(*this, kPbInit, kPbY, kPbInitW, kPbH, "INIT", false);
+        beginPath();
+        roundedRect(kPbName + 0.5f, kPbY + 0.5f, kPbNameW - 1, kPbH - 1, 6);
+        fillColor(rgba(kChromeWell));
+        fill();
+        strokeColor(rgba(fPresetPanel == PresetPanel::Load ? kOrange : kChromeBtnLine));
+        strokeWidth(1);
+        stroke();
+        const float my = kPbY + kPbH / 2 + 1;
+        beginPath(); // ▾
+        moveTo(kPbName + kPbNameW - 18, my - 3);
+        lineTo(kPbName + kPbNameW - 10, my - 3);
+        lineTo(kPbName + kPbNameW - 14, my + 2);
+        closePath();
+        fillColor(rgba(kChromeText2));
+        fill();
+        std::string shown;
+        Rgb c = kChromeText;
+        if (fPresetIdx >= 0 && fPresetIdx < int(fPresets.size()))
+            shown = fPresets[size_t(fPresetIdx)].name + (matchesPreset(fPresets[size_t(fPresetIdx)]) ? "" : " *");
+        else if (atInit()) shown = "Init";
+        else { shown = "not saved"; c = kChromeText2; }
+        mono(kPbName + 10, my, fitMono(shown, kPbNameW - 36, 12.f), ALIGN_LEFT, c, 12);
+        if (!presetPanelOpen()) return;
+
+        // ---- panel
+        const float h = ppH();
+        boxShadow(*this, kPpX, kPpY, kPpW, h, 6, 8, 24, 160);
+        beginPath();
+        roundedRect(kPpX, kPpY, kPpW, h, 6);
+        fillColor(rgba({0x17, 0x18, 0x1a}));
+        fill();
+        strokeColor(rgba({0x3a, 0x3b, 0x3f}));
+        strokeWidth(1);
+        stroke();
+        const bool saving = fPresetPanel == PresetPanel::Save;
+        label(kPpX + 14, kPpY + 20, saving ? "Save preset" : "Presets", ALIGN_LEFT, kOrange, 12);
+        mono(kPpX + kPpW - 40, kPpY + 20, fitMono(presetDir(), 560, 10.f), ALIGN_RIGHT, kDimText, 10);
+        drawChromeButton(*this, kPpX + kPpW - 32, kPpY + 8, 24, 24, "\xc3\x97", false);
+        bool replaces = false;
+        if (saving) {
+            const std::string typed = maquina::cv::cleanPresetName(fPresetEdit.text);
+            for (const auto &pr : fPresets) replaces = replaces || pr.name == typed;
+            label(kPpX + 14, kPpY + 56, "Name", ALIGN_LEFT, kPrint, 11);
+            beginPath();
+            roundedRect(kPpX + 64, kPpY + 42, 360, 28, 4);
+            fillColor(rgba(kChromeWell));
+            fill();
+            strokeColor(rgba(kOrange));
+            strokeWidth(1);
+            stroke();
+            if (fPresetEdit.target == kEditSaveName)
+                mono(kPpX + 72, kPpY + 56, fitTail(fPresetEdit.text + "_", 344), ALIGN_LEFT, kPrint, 12);
+            drawChromeButton(*this, kPpX + 434, kPpY + 42, 84, 28, replaces ? "REPLACE" : "SAVE", true);
+            mono(kPpX + 532, kPpY + 56, typed.empty() ? "type a name" : replaces ? "a preset of this name is replaced" : "Enter saves, Esc cancels",
+                 ALIGN_LEFT, replaces ? kWarn : kDimText, 11);
+        }
+        if (fPresets.empty())
+            mono(kPpX + 14, ppListY() + 14, "no presets yet - SAVE stores the current settings", ALIGN_LEFT, kDimText, 12);
+        const float cw = ppColW();
+        for (int i = 0; i < int(fPresets.size()); ++i) {
+            if (!ppRowShown(i)) continue;
+            float x, y;
+            ppRowRect(i, x, y);
+            const bool cur = i == fPresetIdx, armed = i == fPresetArm, editing = fPresetEdit.target == i + 1;
+            beginPath();
+            roundedRect(x, y + 2, cw, kPpRowH - 4, 4);
+            fillColor(rgba(cur ? Rgb {0x2e, 0x26, 0x1c} : Rgb {0x1f, 0x22, 0x27}));
+            fill();
+            if (cur || armed) {
+                strokeColor(rgba(armed ? kWarn : kOrange));
+                strokeWidth(1);
+                stroke();
+            }
+            const float cy = y + kPpRowH / 2;
+            if (editing) {
+                beginPath();
+                rect(x + 6, y + 5, cw - 64, kPpRowH - 10);
+                fillColor(rgba(kChromeWell));
+                fill();
+                mono(x + 10, cy, fitTail(fPresetEdit.text + "_", cw - 72), ALIGN_LEFT, kPrint, 12);
+            } else if (armed)
+                mono(x + 10, cy, "click \xc3\x97 again: delete", ALIGN_LEFT, kWarn, 11);
+            else
+                mono(x + 10, cy, fitMono(fPresets[size_t(i)].name, cw - 66, 12.f), ALIGN_LEFT, cur ? kOrange : kChromeText, 12);
+            if (!saving) {
+                drawPen(x + cw - 42, cy, editing ? kOrange : kChromeText2);
+                mono(x + cw - 15, cy, "\xc3\x97", ALIGN_CENTER, armed ? kWarn : kChromeText2, 14);
+            }
+        }
+        const int totalRows = (int(fPresets.size()) + int(kPpCols) - 1) / int(kPpCols);
+        if (totalRows > ppRows())
+            mono(kPpX + kPpW - 14, kPpY + h - 16, std::to_string(fPresetScroll + 1) + "-" + std::to_string(std::min(totalRows, fPresetScroll + ppRows())) +
+                 " of " + std::to_string(totalRows) + " rows (wheel)", ALIGN_RIGHT, kDimText, 11);
+        mono(kPpX + 14, kPpY + h - 16, saving ? "click a preset: take its name" : "click: load    pen: rename    \xc3\x97: delete    Esc: close",
+             ALIGN_LEFT, kDimText, 11);
+    }
+
+    bool presetMouse(float mx, float my)
+    {
+        if (!presetId()) return false;
+        if (inBox(mx, my, kPbPrev, kPbY, kPbBtnW, kPbH)) { closePresetPanel(); stepPreset(-1); return true; }
+        if (inBox(mx, my, kPbNext, kPbY, kPbBtnW, kPbH)) { closePresetPanel(); stepPreset(+1); return true; }
+        if (inBox(mx, my, kPbName, kPbY, kPbNameW, kPbH)) { openPresetPanel(PresetPanel::Load); return true; }
+        if (inBox(mx, my, kPbSave, kPbY, kPbSaveW, kPbH)) { openPresetPanel(PresetPanel::Save); return true; }
+        if (inBox(mx, my, kPbInit, kPbY, kPbInitW, kPbH)) { closePresetPanel(); initPreset(); return true; }
+        if (!presetPanelOpen()) return false;
+        const float h = ppH();
+        if (!inBox(mx, my, kPpX, kPpY, kPpW, h) || inBox(mx, my, kPpX + kPpW - 32, kPpY + 8, 24, 24)) {
+            closePresetPanel();
+            return true;
+        }
+        const bool saving = fPresetPanel == PresetPanel::Save;
+        if (saving && inBox(mx, my, kPpX + 434, kPpY + 42, 84, 28)) { commitPresetEdit(); repaint(); return true; }
+        const float cw = ppColW();
+        for (int i = 0; i < int(fPresets.size()); ++i) {
+            if (!ppRowShown(i)) continue;
+            float x, y;
+            ppRowRect(i, x, y);
+            if (!inBox(mx, my, x, y, cw, kPpRowH)) continue;
+            if (saving) {
+                fPresetEdit.start(kEditSaveName, fPresets[size_t(i)].name);
+            } else if (mx >= x + cw - 56 && mx < x + cw - 28) { // rename
+                if (fPresetEdit.active() && fPresetEdit.target != i + 1) commitPresetEdit();
+                if (fPresetEdit.target != i + 1) fPresetEdit.start(i + 1, fPresets[size_t(i)].name);
+                fPresetArm = -1;
+            } else if (mx >= x + cw - 28) { // delete
+                if (fPresetEdit.active()) commitPresetEdit();
+                if (fPresetArm == i) {
+                    const bool wasCur = i == fPresetIdx;
+                    maquina::cv::deleteCvPreset(fPresets[size_t(i)]);
+                    fPresetArm = -1;
+                    loadPresetList();
+                    if (wasCur) fPresetIdx = -1;
+                } else fPresetArm = i;
+            } else if (fPresetEdit.target != i + 1) {
+                if (fPresetEdit.active()) commitPresetEdit();
+                fPresetArm = -1;
+                loadPresetAt(i);
+            }
+            repaint();
+            return true;
+        }
+        if (fPresetEdit.active() && fPresetEdit.target != kEditSaveName) commitPresetEdit();
+        fPresetArm = -1;
+        repaint();
+        return true;
+    }
+
+    bool presetScroll(float dy)
+    {
+        if (!presetPanelOpen()) return false;
+        const int totalRows = (int(fPresets.size()) + int(kPpCols) - 1) / int(kPpCols);
+        fPresetScroll = std::max(0, std::min(std::max(0, totalRows - ppRows()), fPresetScroll + (dy > 0 ? -1 : 1)));
+        repaint();
+        return true;
+    }
+
+    std::vector<maquina::cv::CvPreset> fPresets;
+    int fPresetIdx = -1; // the loaded preset (-1: none)
+    bool fPresetsLoaded = false;
+    PresetPanel fPresetPanel = PresetPanel::Closed;
+    LineEdit fPresetEdit;
+    int fPresetArm = -1; // a delete waiting for its second click
+    int fPresetScroll = 0;
+
+protected:
+    // a pencil (rename), tip down-left
+    void drawPen(float cx, float cy, Rgb c)
+    {
+        beginPath();
+        moveTo(cx - 5, cy + 5);
+        lineTo(cx - 4, cy + 1);
+        lineTo(cx + 3, cy - 6);
+        lineTo(cx + 6, cy - 3);
+        lineTo(cx - 1, cy + 4);
+        closePath();
+        strokeColor(rgba(c));
+        strokeWidth(1.3f);
+        stroke();
+    }
+
 
     // write a parameter (from the editor)
     void setParam(int p, float v)
@@ -396,6 +868,9 @@ protected:
             fHooksDone = true;
             if (const char *t = std::getenv("MAQUINA_CV_TAB"))
                 if (!fTabs.empty()) fTabs[0] = std::atoi(t);
+            // MAQUINA_CV_PRESETS=load|save opens the preset panel
+            if (const char *pr = std::getenv("MAQUINA_CV_PRESETS"); pr && presetId() && (!std::strcmp(pr, "load") || !std::strcmp(pr, "save")))
+                openPresetPanel(!std::strcmp(pr, "save") ? PresetPanel::Save : PresetPanel::Load);
             if (const char *pp = std::getenv("MAQUINA_CV_POPUP"))
                 for (const Ctl &w : fWidgets)
                     if (w.kind == Kind::Menu && w.param == std::atoi(pp) && visible(w)) { openPopup(w); break; }
@@ -407,6 +882,7 @@ protected:
         for (size_t i = 0; i < fWidgets.size(); ++i)
             if (visible(fWidgets[i])) drawWidget(fWidgets[i], int(i) == fHot);
         drawExtras();
+        drawPresets();
         if (fPopupParam >= 0) drawPopup();
     }
 
@@ -429,6 +905,8 @@ protected:
             repaint();
             return true;
         }
+        if (presetMouse(mx, my)) return true;
+        if (overlayMouse(mx, my)) return true;
         // header: zoom
         if (my < kHeaderH) {
             if (inRect(mx, my, kWidth - 140, 9, 30, 28)) zoomBy(-1);
@@ -509,6 +987,8 @@ protected:
     bool onScroll(const ScrollEvent &ev) override
     {
         const float s = drawScale();
+        if (presetScroll(float(ev.delta.getY()))) return true;
+        if (overlayOpen()) return true;
         const int hit = hitWidget(float(ev.pos.getX()) / s, float(ev.pos.getY()) / s);
         if (hit < 0 || fPopupParam >= 0) return false;
         const Ctl &w = fWidgets[size_t(hit)];
@@ -887,7 +1367,8 @@ private:
                 label(w.x, w.y + w.h / 2, w.text ? w.text().c_str() : "", ALIGN_LEFT, w.textColor ? w.textColor() : kPrint, w.fontPx);
                 break;
             }
-            mono(w.x, w.y + w.h / 2, w.text ? w.text() : "", ALIGN_LEFT, w.textColor ? w.textColor() : Rgb {0x9a, 0xa4, 0xb1}, w.fontPx);
+            mono(w.x, w.y + w.h / 2, w.text ? fitMono(w.text(), w.w, w.fontPx) : "", ALIGN_LEFT,
+                 w.textColor ? w.textColor() : Rgb {0x9a, 0xa4, 0xb1}, w.fontPx);
             break;
         case Kind::Led:
             drawLed(*this, w.x, w.y, w.lit && w.lit(), kLedRed);

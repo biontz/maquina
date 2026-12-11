@@ -53,6 +53,11 @@ public:
         }
     }
 
+protected:
+    // presets: rates, widths, swing, shift, source, BPM, reset on jump (not Run or the sockets)
+    const char *presetId() const override { return "cv-clock"; }
+    bool presetParam(int p) const override { return p != pRun && CvEditor::presetParam(p); }
+
 private:
     int state() const { return ivalue(pState); }
 

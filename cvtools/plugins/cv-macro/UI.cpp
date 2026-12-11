@@ -44,6 +44,10 @@ public:
         }
     }
 
+protected:
+    // presets: values, ranges, slew, CC (not the output sockets)
+    const char *presetId() const override { return "cv-macro"; }
+
 private:
     DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(CvMacroUI)
 };
