@@ -30,12 +30,10 @@ engine:
 	$(MAKE) -C soundscape
 
 # local fixes to the DPF submodule (patches/dpf/*.patch), applied once;
-# a patch that is already applied is skipped
+# patches already applied are skipped (tools/dpf_patches.sh: also when a later
+# patch changes the same lines)
 dpf-patches:
-	@for p in $(sort $(wildcard $(CURDIR)/patches/dpf/*.patch)); do \
-		if git -C dpf apply --reverse --check $$p 2>/dev/null; then :; \
-		else echo "Applying DPF patch $$(basename $$p)"; git -C dpf apply $$p || exit 1; fi; \
-	done
+	@sh tools/dpf_patches.sh dpf $(sort $(wildcard $(CURDIR)/patches/dpf/*.patch))
 
 plugins: engine dpf-patches
 	@for p in $(PLUGIN_DIRS) $(CV_PLUGIN_DIRS); do $(MAKE) -C $$p || exit 1; done
