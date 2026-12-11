@@ -8,6 +8,7 @@
 
 static const ClapRemotePage k_cv_voice_remote_pages[] = {
     { "PITCH", { "glide_time", "glide_mode", "glide_shape", "bend_range", "transpose", "semitone", "fine", "root_note" } },
+    { "TUNE", { "tuning", "profile", "profile_tune", "scale_trim", "tune_offset", "root_note", "fine", "transpose" } },
     { "ENV 1", { "env1_attack", "env1_decay", "env1_sustain", "env1_release", "env1_range", "env1_vel", "env1_out", "retrigger" } },
     { "ENV 2", { "env2_attack", "env2_decay", "env2_sustain", "env2_release", "env2_range", "env2_vel", "env2_out", "retrigger" } },
     { "MOD", { "mod_a_source", "mod_a_cc", "mod_a_range", "mod_a_slew", "mod_b_source", "mod_b_cc", "mod_b_range", "mod_b_slew" } },

@@ -58,6 +58,9 @@ struct VoiceSettings {
     int envOut[kVoiceEnvs] = {kSocketOff, kSocketOff};
     MacroRange envRange[kVoiceEnvs] = {MacroRange::Uni5, MacroRange::Uni5};
     float envVel[kVoiceEnvs] = {0.f, 0.f}; // 0..1: how much velocity scales the envelope
+    // Tuning (CvVcoProfiles.hpp, docs/calibration.md): pitch volts = nominal * scale + offset.
+    float pitchScale = 1.f;
+    float pitchOffsetVolts = 0.f;
 };
 
 class CvVoiceEngine {
@@ -194,12 +197,13 @@ public:
 
     // Readouts.
     float envVolts(int e) const { return fEnvVolts[e]; }
-    float pitchVolts() const
+    // Semitones from Root Note (glide, transpose, fine, bend), before tuning.
+    float nominalSemis() const
     {
-        const float semis = fPitch - float(s.rootNote) + float(s.transposeOct * 12 + s.semitone) + s.fineCents * 0.01f
+        return fPitch - float(s.rootNote) + float(s.transposeOct * 12 + s.semitone) + s.fineCents * 0.01f
             + fBend * float(s.bendRange);
-        return semis / 12.f;
     }
+    float pitchVolts() const { return nominalSemis() / 12.f * s.pitchScale + s.pitchOffsetVolts; }
     float lastPitchVolts() const { return fPitchVolts; }
     bool gate() const { return fLastGate; }
     int currentNote() const { return fCurNote; }

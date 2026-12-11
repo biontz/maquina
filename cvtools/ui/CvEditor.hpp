@@ -721,6 +721,7 @@ protected:
     // printed labels: Inter ExtraBold caps, a little letter spacing (as the mockup)
     void label(float x, float y, const char *s, int align, Rgb c = kPrint, float px = 11.f)
     {
+        if (!s || !*s) return; // controls without a label (NanoVG asserts on "")
         std::string up(s);
         for (char &ch : up) ch = char(std::toupper(static_cast<unsigned char>(ch)));
         useFace(*this, "print-xb");
@@ -745,6 +746,7 @@ protected:
     }
     void mono(float x, float y, const std::string &s, int align, Rgb c, float px = 12.f, bool semi = false)
     {
+        if (s.empty()) return;
         useFace(*this, semi ? "mono-sb" : "mono");
         fontPx(*this, px);
         textAlign(align | ALIGN_MIDDLE);

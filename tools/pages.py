@@ -323,6 +323,8 @@ CV_PAGES = {
     "cv_voice": [
         ("PITCH", ["glide_time", "glide_mode", "glide_shape", "bend_range",
                    "transpose", "semitone", "fine", "root_note"]),
+        ("TUNE", ["tuning", "profile", "profile_tune", "scale_trim", "tune_offset",
+                  "root_note", "fine", "transpose"]),
         ("ENV 1", ["env1_attack", "env1_decay", "env1_sustain", "env1_release",
                    "env1_range", "env1_vel", "env1_out", "retrigger"]),
         ("ENV 2", ["env2_attack", "env2_decay", "env2_sustain", "env2_release",

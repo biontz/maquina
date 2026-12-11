@@ -1,6 +1,8 @@
 // CV Voice: note priority, pitch, glide, gates (minimum gate, retrigger gap),
-// trigger, velocity, bend, mod sources, sustain, socket release.
+// trigger, velocity, bend, mod sources, sustain, socket release, tuning and
+// VCO profiles (CvVcoProfiles.hpp).
 #include "CvBus.hpp"
+#include "CvVcoProfiles.hpp"
 #include "CvVoiceEngine.hpp"
 
 #include <cmath>
@@ -264,6 +266,56 @@ int main()
         v.s.gateOut = kEsx8CvFirst + 7; // gate on a CV socket = cv_gate_volts
         block(v);
         CHECK(reader.read(kEsx8CvFirst + 7) == 5.f, "gate on CV socket = 5 V");
+    }
+
+    // Tuning: Manual (scale trim, offset), VCO profile (scale, tune to Root Note).
+    {
+        const PitchTuning m = manualTuning(12.f, -600.f); // 1 % wide, half an octave down
+        CHECK(std::fabs(m.scale - 1.01f) < 1e-6f && std::fabs(m.offsetVolts + 0.5f) < 1e-6f, "manual %g %g", m.scale, m.offsetVolts);
+        CHECK(std::fabs(noteHz(48.f) - 130.8128f) < 1e-3f && std::fabs(noteHz(69.f) - 440.f) < 1e-3f, "note Hz");
+
+        VcoProfile p;
+        CHECK(profileTuning(p, 48, true).scale == 1.f && profileTuning(p, 48, true).offsetVolts == 0.f, "empty slot = default");
+        p.used = true;
+        p.voltsPerOct = 0.95f;           // the chain needs 0.95 V for an octave
+        p.hzAt0V = noteHz(48.f + 12.f);  // and plays C4 at 0 V
+        const PitchTuning a = profileTuning(p, 48, true);
+        CHECK(std::fabs(a.scale - 0.95f) < 1e-6f && std::fabs(a.offsetVolts + 0.95f) < 1e-5f, "tuned: one octave down %g %g", a.scale, a.offsetVolts);
+        const PitchTuning b = profileTuning(p, 48, false);
+        CHECK(b.scale == 0.95f && b.offsetVolts == 0.f, "untuned: scale only");
+        CHECK(std::fabs(profileTuning(p, 60, true).offsetVolts) < 1e-5f, "root C4: already in tune");
+
+        // The engine: C4 (1 octave up) -> 1 * scale + offset.
+        CvVoiceEngine v = fresh();
+        v.s.pitchScale = a.scale; v.s.pitchOffsetVolts = a.offsetVolts;
+        on(v, 60); block(v);
+        CHECK(std::fabs(pitch(v) - 0.f) < 1e-5f, "tuned C4 = 0 V (the VCO's C4): %g", pitch(v));
+        CHECK(std::fabs(v.nominalSemis() - 12.f) < 1e-6f, "nominal = 12 semitones");
+        off(v, 60); on(v, 72); block(v);
+        CHECK(std::fabs(pitch(v) - 0.95f) < 1e-5f, "tuned C5 = 0.95 V: %g", pitch(v));
+    }
+
+    // VCO profile file: parse, format round trip, bad lines, path.
+    {
+        VcoProfiles pr; VcoNames nm; int errors = -1;
+        parseVcoProfiles("# x\nvco 1 = 1.0123 131.2\nvco 1 name = Mother-32\nvco 1 socket = ES-3 1\n"
+                         "vco 16 = 0.98 65.4 # low\nvco 17 = 1 100\nvco 2 = -1 100\nvco 3 socket = nowhere\nfoo = 1\n",
+                         pr, &nm, &errors);
+        CHECK(pr[0].used && std::fabs(pr[0].voltsPerOct - 1.0123f) < 1e-6f && std::fabs(pr[0].hzAt0V - 131.2f) < 1e-4f, "slot 1");
+        CHECK(nm[0] == "Mother-32" && pr[0].socket == kEs3First, "slot 1 name, socket");
+        CHECK(pr[15].used && !pr[1].used && !pr[2].used, "slot 16 used, bad slots unused");
+        CHECK(errors == 4, "4 bad lines: %d", errors);
+        VcoProfiles back; VcoNames backNames;
+        parseVcoProfiles(formatVcoProfiles(pr, nm), back, &backNames, &errors);
+        CHECK(errors == 0 && back[0].used && back[0].voltsPerOct == pr[0].voltsPerOct && back[0].hzAt0V == pr[0].hzAt0V
+              && back[0].socket == pr[0].socket && backNames[0] == "Mother-32" && back[15].used, "round trip");
+        CHECK(vcoProfilesPath("/zynthian/config/maquina-cv.conf") == "/zynthian/config/maquina-cv-vco.conf", "path next to settings");
+        const std::string tmp = "/tmp/maquina-cv-vco-test-" + std::to_string(getpid()) + ".conf";
+        CHECK(saveVcoProfiles(pr, nm, tmp), "save");
+        VcoProfiles loaded;
+        CHECK(loadVcoProfiles(loaded, nullptr, tmp) && loaded[0].used && loaded[15].used, "load");
+        std::remove(tmp.c_str());
+        CHECK(!loadVcoProfiles(loaded, nullptr, tmp) && !loaded[0].used, "missing file = all empty");
     }
 
     reader.close(); writer.close();

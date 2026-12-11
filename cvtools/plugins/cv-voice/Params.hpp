@@ -4,6 +4,7 @@
 
 #include "../PluginParams.hpp"
 #include "CvVoiceEngine.hpp"
+#include "CvVcoProfiles.hpp"
 
 START_NAMESPACE_DISTRHO
 
@@ -18,6 +19,8 @@ enum Param {
     pEnv1Out, pEnv1Attack, pEnv1Decay, pEnv1Sustain, pEnv1Release, pEnv1Range, pEnv1Vel,
     pEnv2Out, pEnv2Attack, pEnv2Decay, pEnv2Sustain, pEnv2Release, pEnv2Range, pEnv2Vel,
     pEnv1Volts, pEnv2Volts,
+    // Appended 2026-12: tuning (docs/calibration.md).
+    pTuning, pScaleTrim, pTuneOffset, pProfile, pProfileTune, pProfileState, pNoteNow,
     pCount
 };
 
@@ -27,6 +30,11 @@ inline const ParameterEnumerationValue kChannelMenu[] = {
 inline const ParameterEnumerationValue kPriorityMenu[] = {{0, "Last"}, {1, "Low"}, {2, "High"}};
 inline const ParameterEnumerationValue kGlideModeMenu[] = {{0, "Off"}, {1, "Always"}, {2, "Legato"}};
 inline const ParameterEnumerationValue kGlideShapeMenu[] = {{0, "Linear"}, {1, "Exponential"}};
+inline const ParameterEnumerationValue kTuningMenu[] = {{0, "Default"}, {1, "Manual"}, {2, "VCO"}};
+static_assert(sizeof kTuningMenu / sizeof kTuningMenu[0] == int(TuningMode::Count), "tuning menu");
+// Profile State: what VCO mode is using right now.
+enum ProfileState { kProfileOff = 0, kProfileOk, kProfileEmpty, kProfileOtherSocket };
+inline const ParameterEnumerationValue kProfileStateMenu[] = {{0, "Off"}, {1, "OK"}, {2, "Empty slot"}, {3, "Other socket"}};
 inline const ParameterEnumerationValue kModSourceMenu[] = {{0, "Mod Wheel"}, {1, "Aftertouch"}, {2, "Pitch Bend"}, {3, "Velocity"}, {4, "CC"}};
 
 inline const ParamDef kDefs[pCount] = {
@@ -76,14 +84,21 @@ inline const ParamDef kDefs[pCount] = {
     {"Env 2 Velocity", "env2_vel", kPkFloat, 0, 100, 0, "%"},
     {"Env 1", "env1_volts", kPkOutFloat, -10, 10, 0, "V"},
     {"Env 2", "env2_volts", kPkOutFloat, -10, 10, 0, "V"},
+    {"Tuning", "tuning", kPkMenu, 0, 2, 0, "", kTuningMenu},
+    {"Scale Trim", "scale_trim", kPkFloat, -100, 100, 0, "ct"},
+    {"Offset", "tune_offset", kPkFloat, -1200, 1200, 0, "ct"},
+    {"Profile", "profile", kPkInt, 1, kVcoProfiles, 1},
+    {"Profile Tune", "profile_tune", kPkBool, 0, 1, 1},
+    {"Profile State", "profile_state", kPkOutInt, 0, 3, 0, "", kProfileStateMenu},
+    {"Note", "note_now", kPkOutFloat, -24, 151, 48},
 };
 
 // Port groups = the pages of tools/pages.py CV_PAGES["cv_voice"] (each control
 // in the group of one page it is on).
-enum GroupId { gPitch, gEnv1, gEnv2, gMod, gMidi, gOutputs, gStatus, kNumGroups };
+enum GroupId { gPitch, gEnv1, gEnv2, gMod, gMidi, gOutputs, gStatus, gTune, kNumGroups };
 inline const ParamGroupDef kGroups[kNumGroups] = {
     {"Pitch", "pitch"}, {"Env 1", "env_1"}, {"Env 2", "env_2"}, {"Mod", "mod"},
-    {"MIDI / Gate", "midi_gate"}, {"Outputs", "outputs"}, {"Status", "status"}};
+    {"MIDI / Gate", "midi_gate"}, {"Outputs", "outputs"}, {"Status", "status"}, {"Tune", "tune"}};
 
 inline uint32_t paramGroup(uint32_t index)
 {
@@ -97,6 +112,7 @@ inline uint32_t paramGroup(uint32_t index)
     case pChannel: case pPriority: case pRetrigger: case pTrigLength: case pVelRange: return gMidi;
     case pPitchOut: case pGateOut: case pTrigOut: case pVelOut:
     case pModAOut: case pModBOut: case pEnv1Out: case pEnv2Out: return gOutputs;
+    case pTuning: case pScaleTrim: case pTuneOffset: case pProfile: case pProfileTune: return gTune;
     default: return gStatus; // readouts
     }
 }

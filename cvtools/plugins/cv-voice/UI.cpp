@@ -5,6 +5,8 @@
 #include "CvEditor.hpp"
 #include "Params.hpp"
 
+#include <chrono>
+
 START_NAMESPACE_DISTRHO
 
 using namespace cvui;
@@ -42,9 +44,9 @@ public:
         // ------------------------------------------------------------ PITCH
         section(232, kTop, 340, kSecH, "PITCH");
         readout(244, kTop + 36, 316, 40, [this] {
-            const float v = value(pPitchVolts);
-            const int note = int(std::lround(float(ivalue(pRootNote)) + v * 12.f));
-            return noteName(note) + "   " + volts(v);
+            // the note played (before tuning) and the volts sent (after it)
+            const int note = int(std::lround(value(pNoteNow)));
+            return noteName(note) + "   " + volts(value(pPitchVolts));
         }, 20.f);
         knob(pGlideTime, "Glide", 294, kTop + 136, 52);
         seg(pGlideMode, "", 350, kTop + 104, 210, {"OFF", "ALWAYS", "LEGATO"});
@@ -57,7 +59,7 @@ public:
         menu(pPitchOut, "Pitch Out", 244, kTop + 264, 316, true);
 
         // ------------------------------------------------------------ tabs
-        tabSection(584, kTop, 492, kSecH, 0, {"ENV 1", "ENV 2", "MOD", "MIDI"});
+        tabSection(584, kTop, 492, kSecH, 0, {"ENV 1", "ENV 2", "MOD", "MIDI", "TUNE"});
         for (int e = 0; e < 2; ++e) {
             inTab(0, e);
             const int base = e == 0 ? pEnv1Out : pEnv2Out; // Out, A, D, S, R, Range, Vel
@@ -93,10 +95,61 @@ public:
                           value(pPitchVolts), noteName(ivalue(pRootNote)).c_str());
             return std::string(b);
         });
+        inTab(0, 4);
+        seg(pTuning, "Tuning", 596, kTop + 52, 468, {"DEFAULT", "MANUAL", "VCO"});
+        textAt(596, kTop + 106, 228, [] { return std::string("MANUAL"); }, 12.f).textColor = [] { return kOrange; };
+        knob(pScaleTrim, "Scale Trim", 650, kTop + 180, 40, [](float v) { return fmtNum(v, "%+.1f ct/oct"); });
+        knob(pTuneOffset, "Offset", 770, kTop + 180, 40, [](float v) { return fmtNum(v, "%+.0f ct"); });
+        textAt(846, kTop + 106, 218, [] { return std::string("VCO PROFILE"); }, 12.f).textColor = [] { return kOrange; };
+        box(pProfile, "Profile", 846, kTop + 140, 218, [this](float v) { return profileLabel(int(std::lround(v))); });
+        seg(pProfileTune, "Tune Root", 846, kTop + 200, 218, {"OFF", "ON"});
+        Ctl &info = textAt(596, kTop + 262, 468, [this] { return tuningInfo(); });
+        info.textColor = [this] { return ivalue(pProfileState) >= kProfileEmpty ? kWarn : Rgb {0x7d, 0x86, 0x92}; };
         inTab(-1, -1);
     }
 
 private:
+    // The profile file, re-read at most once a second (Calibrate in another
+    // instance, or an edit by hand).
+    void refreshProfiles()
+    {
+        const auto now = std::chrono::steady_clock::now();
+        if (now - fProfilesRead < std::chrono::seconds(1)) return;
+        fProfilesRead = now;
+        loadVcoProfiles(fProfiles, &fNames);
+    }
+
+    std::string profileLabel(int slot)
+    {
+        refreshProfiles();
+        slot = std::max(1, std::min(kVcoProfiles, slot));
+        const std::string &n = fNames[size_t(slot - 1)];
+        if (!fProfiles[size_t(slot - 1)].used) return std::to_string(slot) + "  (empty)";
+        return std::to_string(slot) + "  " + (n.empty() ? "VCO " + std::to_string(slot) : n);
+    }
+
+    std::string tuningInfo()
+    {
+        refreshProfiles();
+        char b[160];
+        switch (ivalue(pTuning)) {
+        case 1:
+            std::snprintf(b, sizeof b, "manual: %.4f V/oct, offset %+.3f V", (1200.f + value(pScaleTrim)) / 1200.f,
+                          value(pTuneOffset) / 1200.f);
+            return b;
+        case 2: {
+            const int slot = std::max(1, std::min(kVcoProfiles, ivalue(pProfile)));
+            const VcoProfile &p = fProfiles[size_t(slot - 1)];
+            if (!p.used) return "profile " + std::to_string(slot) + " is empty: 1 V/oct (calibrate, or " + vcoProfilesPath() + ")";
+            std::snprintf(b, sizeof b, "%.4f V/oct, %.2f Hz at 0 V, measured on %s%s", p.voltsPerOct, p.hzAt0V,
+                          p.socket > 0 ? socketName(p.socket).c_str() : "?",
+                          ivalue(pProfileState) == kProfileOtherSocket ? "  -  Pitch Out is another socket" : "");
+            return b;
+        }
+        default: return "1 V/oct (the socket's calibration from maquina-cv.conf only)";
+        }
+    }
+
     void modColumn(const char *title, int src, int cc, int slew, int range, int out, float x)
     {
         textAt(x, kTop + 36, 228, [title] { return std::string(title); }, 12.f).textColor = [] { return kOrange; };
@@ -107,6 +160,10 @@ private:
         menu(out, "CV Out", x + 116, kTop + 222, 112);
         ownerLine(out, x + 116, kTop + 250);
     }
+
+    VcoProfiles fProfiles{};
+    VcoNames fNames{};
+    std::chrono::steady_clock::time_point fProfilesRead{};
 
     DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(CvVoiceUI)
 };

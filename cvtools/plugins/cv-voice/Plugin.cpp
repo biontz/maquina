@@ -14,8 +14,15 @@
 #include "CvBus.hpp"
 #include "CvSettings.hpp"
 #include "CvVoiceEngine.hpp"
+#include "CvVcoProfiles.hpp"
 
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <mutex>
 #include <string>
+#include <sys/stat.h>
+#include <thread>
 
 START_NAMESPACE_DISTRHO
 
@@ -33,6 +40,20 @@ public:
         fEngine.reset();
         if (fBus.open() && fBus.registerWriter("CV Voice"))
             fBus.setWriterName("CV Voice " + std::to_string(fBus.writerId() + 1));
+        loadVcoProfiles(fProfiles, nullptr, fProfilePath);
+        fProfileMtime = mtimeOf(fProfilePath);
+        updateTuning();
+        fWatcher = std::thread([this] { watch(); });
+    }
+
+    ~CvVoicePlugin() override
+    {
+        {
+            std::lock_guard<std::mutex> lock(fWatchMutex);
+            fQuit = true;
+        }
+        fWatchCv.notify_all();
+        if (fWatcher.joinable()) fWatcher.join();
     }
 
 protected:
@@ -62,6 +83,8 @@ protected:
         case pConflicts: return float(fBus.conflicts());
         case pEnv1Volts: return fEngine.envVolts(0);
         case pEnv2Volts: return fEngine.envVolts(1);
+        case pProfileState: return float(fProfileState);
+        case pNoteNow: return float(fEngine.s.rootNote) + fEngine.nominalSemis();
         default: return fValues[index];
         }
     }
@@ -87,14 +110,55 @@ protected:
             const MidiEvent &e = midi[i];
             if (e.size <= MidiEvent::kDataSize) fEngine.midi(e.data, e.size);
         }
+        if (fStagedReady.load(std::memory_order_acquire)) { // the profile file changed
+            fProfiles = fStaged;
+            fStagedReady.store(false, std::memory_order_release);
+            updateTuning();
+        }
         fEngine.process(fBus, frames, getSampleRate());
         for (uint32_t i = 0; i < frames; ++i) outputs[0][i] = outputs[1][i] = 0.f;
     }
 
 private:
-    static bool isOutput(uint32_t index)
+    static bool isOutput(uint32_t index) { return index >= pCount || isOutputKind(kDefs[index].kind); }
+
+    static int64_t mtimeOf(const std::string &path)
     {
-        return index == pPitchVolts || index == pGate || index == pConflicts || index == pEnv1Volts || index == pEnv2Volts || index >= pCount;
+        struct stat st{};
+        if (stat(path.c_str(), &st) != 0) return -1;
+        return int64_t(st.st_mtim.tv_sec) * 1000000000 + st.st_mtim.tv_nsec;
+    }
+
+    // Reload the VCO profile file when it changes (polled every 500 ms); the
+    // audio thread picks up the finished copy in run().
+    void watch()
+    {
+        std::unique_lock<std::mutex> lock(fWatchMutex);
+        while (!fWatchCv.wait_for(lock, std::chrono::milliseconds(500), [this] { return fQuit; })) {
+            const int64_t m = mtimeOf(fProfilePath);
+            if (m == fProfileMtime || fStagedReady.load(std::memory_order_acquire)) continue;
+            fProfileMtime = m;
+            loadVcoProfiles(fStaged, nullptr, fProfilePath);
+            fStagedReady.store(true, std::memory_order_release);
+        }
+    }
+
+    // Tuning mode -> the engine's pitch scale and offset (docs/calibration.md).
+    void updateTuning()
+    {
+        VoiceSettings &s = fEngine.s;
+        const TuningMode mode = TuningMode(clampInt(fValues[pTuning], 0, int(TuningMode::Count) - 1));
+        PitchTuning t;
+        fProfileState = kProfileOff;
+        if (mode == TuningMode::Manual)
+            t = manualTuning(clampFloat(fValues[pScaleTrim], -100.f, 100.f), clampFloat(fValues[pTuneOffset], -1200.f, 1200.f));
+        else if (mode == TuningMode::Vco) {
+            const VcoProfile &p = fProfiles[size_t(clampInt(fValues[pProfile], 1, kVcoProfiles) - 1)];
+            t = profileTuning(p, s.rootNote, fValues[pProfileTune] >= 0.5f);
+            fProfileState = !p.used ? kProfileEmpty : p.socket > 0 && p.socket != s.pitchOut ? kProfileOtherSocket : kProfileOk;
+        }
+        s.pitchScale = t.scale;
+        s.pitchOffsetVolts = t.offsetVolts;
     }
 
     void apply(uint32_t index)
@@ -141,11 +205,26 @@ private:
         case pEnv1Vel: case pEnv2Vel: s.envVel[index == pEnv2Vel] = fv * 0.01f; break;
         default: break;
         }
+        // tuning depends on these (Root Note: profile tune; Pitch Out: socket check)
+        if (index == pTuning || index == pScaleTrim || index == pTuneOffset || index == pProfile || index == pProfileTune
+            || index == pRootNote || index == pPitchOut)
+            updateTuning();
     }
 
     CvBus fBus;
     CvVoiceEngine fEngine;
     float fValues[pCount] = {};
+
+    const std::string fProfilePath = vcoProfilesPath();
+    VcoProfiles fProfiles{};
+    int fProfileState = kProfileOff;
+    int64_t fProfileMtime = -1;
+    VcoProfiles fStaged{};
+    std::atomic<bool> fStagedReady{false};
+    std::thread fWatcher;
+    std::mutex fWatchMutex;
+    std::condition_variable fWatchCv;
+    bool fQuit = false;
 
     DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(CvVoicePlugin)
 };
