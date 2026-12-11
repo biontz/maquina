@@ -10,7 +10,7 @@
   ],
   "parameters": [
     {
-      "index": 3,
+      "index": 5,
       "symbol": "pitch_out",
       "name": "PITCH OUT",
       "default": 17,
@@ -156,7 +156,7 @@
       "choice": true
     },
     {
-      "index": 4,
+      "index": 6,
       "symbol": "gate_out",
       "name": "GATE OUT",
       "default": 9,
@@ -302,7 +302,7 @@
       "choice": true
     },
     {
-      "index": 5,
+      "index": 7,
       "symbol": "trig_out",
       "name": "TRIGGER OUT",
       "default": 0,
@@ -448,7 +448,7 @@
       "choice": true
     },
     {
-      "index": 6,
+      "index": 8,
       "symbol": "vel_out",
       "name": "VELOCITY OUT",
       "default": 0,
@@ -594,7 +594,7 @@
       "choice": true
     },
     {
-      "index": 7,
+      "index": 9,
       "symbol": "mod_a_out",
       "name": "MOD A OUT",
       "default": 0,
@@ -740,7 +740,7 @@
       "choice": true
     },
     {
-      "index": 8,
+      "index": 10,
       "symbol": "mod_b_out",
       "name": "MOD B OUT",
       "default": 0,
@@ -886,7 +886,7 @@
       "choice": true
     },
     {
-      "index": 9,
+      "index": 11,
       "symbol": "channel",
       "name": "CHANNEL",
       "default": 0,
@@ -968,7 +968,7 @@
       "choice": true
     },
     {
-      "index": 10,
+      "index": 12,
       "symbol": "priority",
       "name": "PRIORITY",
       "default": 0,
@@ -994,7 +994,7 @@
       "choice": true
     },
     {
-      "index": 11,
+      "index": 13,
       "symbol": "glide_mode",
       "name": "GLIDE MODE",
       "default": 0,
@@ -1020,7 +1020,7 @@
       "choice": true
     },
     {
-      "index": 12,
+      "index": 14,
       "symbol": "glide_shape",
       "name": "GLIDE SHAPE",
       "default": 0,
@@ -1042,7 +1042,7 @@
       "choice": true
     },
     {
-      "index": 13,
+      "index": 15,
       "symbol": "glide_time",
       "name": "GLIDE TIME",
       "default": 100,
@@ -1053,7 +1053,7 @@
       "log": false
     },
     {
-      "index": 14,
+      "index": 16,
       "symbol": "retrigger",
       "name": "RETRIGGER",
       "default": 1,
@@ -1064,7 +1064,7 @@
       "log": false
     },
     {
-      "index": 15,
+      "index": 17,
       "symbol": "root_note",
       "name": "ROOT NOTE",
       "default": 48,
@@ -1075,7 +1075,7 @@
       "log": false
     },
     {
-      "index": 16,
+      "index": 18,
       "symbol": "transpose",
       "name": "TRANSPOSE",
       "default": 0,
@@ -1086,7 +1086,7 @@
       "log": false
     },
     {
-      "index": 17,
+      "index": 19,
       "symbol": "semitone",
       "name": "SEMITONE",
       "default": 0,
@@ -1097,7 +1097,7 @@
       "log": false
     },
     {
-      "index": 18,
+      "index": 20,
       "symbol": "fine",
       "name": "FINE",
       "default": 0,
@@ -1108,7 +1108,7 @@
       "log": false
     },
     {
-      "index": 19,
+      "index": 21,
       "symbol": "mod_a_source",
       "name": "MOD A SOURCE",
       "default": 0,
@@ -1142,7 +1142,7 @@
       "choice": true
     },
     {
-      "index": 20,
+      "index": 22,
       "symbol": "mod_a_cc",
       "name": "MOD A CC",
       "default": 1,
@@ -1153,7 +1153,7 @@
       "log": false
     },
     {
-      "index": 21,
+      "index": 23,
       "symbol": "mod_a_range",
       "name": "MOD A RANGE",
       "default": 0,
@@ -1191,7 +1191,7 @@
       "choice": true
     },
     {
-      "index": 22,
+      "index": 24,
       "symbol": "mod_a_slew",
       "name": "MOD A SLEW",
       "default": 0,
@@ -1202,7 +1202,7 @@
       "log": false
     },
     {
-      "index": 23,
+      "index": 25,
       "symbol": "mod_b_source",
       "name": "MOD B SOURCE",
       "default": 1,
@@ -1236,7 +1236,7 @@
       "choice": true
     },
     {
-      "index": 24,
+      "index": 26,
       "symbol": "mod_b_cc",
       "name": "MOD B CC",
       "default": 74,
@@ -1247,7 +1247,7 @@
       "log": false
     },
     {
-      "index": 25,
+      "index": 27,
       "symbol": "mod_b_range",
       "name": "MOD B RANGE",
       "default": 0,
@@ -1285,7 +1285,7 @@
       "choice": true
     },
     {
-      "index": 26,
+      "index": 28,
       "symbol": "mod_b_slew",
       "name": "MOD B SLEW",
       "default": 0,
@@ -1296,7 +1296,7 @@
       "log": false
     },
     {
-      "index": 27,
+      "index": 29,
       "symbol": "bend_range",
       "name": "BEND RANGE",
       "default": 2,
@@ -1307,7 +1307,7 @@
       "log": false
     },
     {
-      "index": 28,
+      "index": 30,
       "symbol": "vel_range",
       "name": "VELOCITY RANGE",
       "default": 0,
@@ -1345,7 +1345,7 @@
       "choice": true
     },
     {
-      "index": 29,
+      "index": 31,
       "symbol": "trig_length",
       "name": "TRIGGER LENGTH",
       "default": 5,
@@ -1356,7 +1356,7 @@
       "log": false
     },
     {
-      "index": 33,
+      "index": 35,
       "symbol": "env1_out",
       "name": "ENV 1 OUT",
       "default": 0,
@@ -1502,7 +1502,7 @@
       "choice": true
     },
     {
-      "index": 34,
+      "index": 36,
       "symbol": "env1_attack",
       "name": "ENV 1 ATTACK",
       "default": 5,
@@ -1513,7 +1513,7 @@
       "log": false
     },
     {
-      "index": 35,
+      "index": 37,
       "symbol": "env1_decay",
       "name": "ENV 1 DECAY",
       "default": 200,
@@ -1524,7 +1524,7 @@
       "log": false
     },
     {
-      "index": 36,
+      "index": 38,
       "symbol": "env1_sustain",
       "name": "ENV 1 SUSTAIN",
       "default": 70,
@@ -1535,7 +1535,7 @@
       "log": false
     },
     {
-      "index": 37,
+      "index": 39,
       "symbol": "env1_release",
       "name": "ENV 1 RELEASE",
       "default": 300,
@@ -1546,7 +1546,7 @@
       "log": false
     },
     {
-      "index": 38,
+      "index": 40,
       "symbol": "env1_range",
       "name": "ENV 1 RANGE",
       "default": 0,
@@ -1584,7 +1584,7 @@
       "choice": true
     },
     {
-      "index": 39,
+      "index": 41,
       "symbol": "env1_vel",
       "name": "ENV 1 VELOCITY",
       "default": 0,
@@ -1595,7 +1595,7 @@
       "log": false
     },
     {
-      "index": 40,
+      "index": 42,
       "symbol": "env2_out",
       "name": "ENV 2 OUT",
       "default": 0,
@@ -1741,7 +1741,7 @@
       "choice": true
     },
     {
-      "index": 41,
+      "index": 43,
       "symbol": "env2_attack",
       "name": "ENV 2 ATTACK",
       "default": 5,
@@ -1752,7 +1752,7 @@
       "log": false
     },
     {
-      "index": 42,
+      "index": 44,
       "symbol": "env2_decay",
       "name": "ENV 2 DECAY",
       "default": 200,
@@ -1763,7 +1763,7 @@
       "log": false
     },
     {
-      "index": 43,
+      "index": 45,
       "symbol": "env2_sustain",
       "name": "ENV 2 SUSTAIN",
       "default": 70,
@@ -1774,7 +1774,7 @@
       "log": false
     },
     {
-      "index": 44,
+      "index": 46,
       "symbol": "env2_release",
       "name": "ENV 2 RELEASE",
       "default": 300,
@@ -1785,7 +1785,7 @@
       "log": false
     },
     {
-      "index": 45,
+      "index": 47,
       "symbol": "env2_range",
       "name": "ENV 2 RANGE",
       "default": 0,
@@ -1823,7 +1823,7 @@
       "choice": true
     },
     {
-      "index": 46,
+      "index": 48,
       "symbol": "env2_vel",
       "name": "ENV 2 VELOCITY",
       "default": 0,
@@ -1834,7 +1834,7 @@
       "log": false
     },
     {
-      "index": 49,
+      "index": 51,
       "symbol": "tuning",
       "name": "TUNING",
       "default": 0,
@@ -1860,7 +1860,7 @@
       "choice": true
     },
     {
-      "index": 50,
+      "index": 52,
       "symbol": "scale_trim",
       "name": "SCALE TRIM",
       "default": 0,
@@ -1871,7 +1871,7 @@
       "log": false
     },
     {
-      "index": 51,
+      "index": 53,
       "symbol": "tune_offset",
       "name": "OFFSET",
       "default": 0,
@@ -1882,7 +1882,7 @@
       "log": false
     },
     {
-      "index": 52,
+      "index": 54,
       "symbol": "profile",
       "name": "PROFILE",
       "default": 1,
@@ -1893,10 +1893,21 @@
       "log": false
     },
     {
-      "index": 53,
+      "index": 55,
       "symbol": "profile_tune",
       "name": "PROFILE TUNE",
       "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 58,
+      "symbol": "calibrate",
+      "name": "CALIBRATE",
+      "default": 0,
       "min": 0,
       "max": 1,
       "integer": true,
@@ -1928,7 +1939,7 @@
         "tune_offset",
         "root_note",
         "fine",
-        "transpose"
+        "calibrate"
       ]
     },
     {

@@ -67,6 +67,14 @@ class CvVoiceEngine {
 public:
     VoiceSettings s;
 
+    // Calibration (CvCalibration.hpp) drives the pitch socket and the gate
+    // directly while it runs: socket volts, no glide, bend or tuning.
+    struct Override {
+        bool active = false;
+        float volts = 0.f;
+        bool gate = false;
+    } cal;
+
     void reset()
     {
         fCount = 0;
@@ -150,6 +158,7 @@ public:
             gate = fCount > 0 || fMinGatePending;
             fMinGatePending = false;
         }
+        if (cal.active) gate = cal.gate;
         const bool rising = gate && !fLastGate;
         fLastGate = gate;
         const bool trig = fTrig.next(frames);
@@ -158,13 +167,13 @@ public:
         // the line); a note jump and a steady pitch step. Ramping only while
         // moving matters: ES Out may run on another host thread and miss the
         // single block a jump is flagged in.
-        fPitchVolts = pitchVolts();
+        fPitchVolts = cal.active ? cal.volts : pitchVolts();
 
         fOut[0].follow(bus, s.pitchOut);
         fOut[1].follow(bus, s.gateOut);
         fOut[2].follow(bus, s.trigOut);
         fOut[3].follow(bus, s.velOut);
-        writeVolts(bus, s.pitchOut, fPitchVolts, moving && !jumped, s.cvGateVolts);
+        writeVolts(bus, s.pitchOut, fPitchVolts, moving && !jumped && !cal.active, s.cvGateVolts);
         writeGate(bus, s.gateOut, gate, s.cvGateVolts);
         writeGate(bus, s.trigOut, trig, s.cvGateVolts);
         writeVolts(bus, s.velOut, fVelVolts, false, s.cvGateVolts);

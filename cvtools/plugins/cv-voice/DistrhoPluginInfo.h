@@ -24,7 +24,7 @@
 // An instrument (MIDI notes in, silent stereo out), so it gets its
 // own track / chain in Zynthian and DAWs.
 #define DISTRHO_PLUGIN_IS_SYNTH        1
-#define DISTRHO_PLUGIN_NUM_INPUTS      0
+#define DISTRHO_PLUGIN_NUM_INPUTS      2  // sidechain: the VCO coming back, for Calibrate
 #define DISTRHO_PLUGIN_NUM_OUTPUTS     2
 #define DISTRHO_PLUGIN_WANT_MIDI_INPUT 1
 // Always producing output (control signals): hosts must never suspend it as

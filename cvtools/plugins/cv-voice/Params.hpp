@@ -5,6 +5,7 @@
 #include "../PluginParams.hpp"
 #include "CvVoiceEngine.hpp"
 #include "CvVcoProfiles.hpp"
+#include "CvCalibration.hpp"
 
 START_NAMESPACE_DISTRHO
 
@@ -21,6 +22,8 @@ enum Param {
     pEnv1Volts, pEnv2Volts,
     // Appended 2026-12: tuning (docs/calibration.md).
     pTuning, pScaleTrim, pTuneOffset, pProfile, pProfileTune, pProfileState, pNoteNow,
+    // Appended 2026-12: auto-calibration (docs/calibration.md, phase 2).
+    pCalibrate, pCalState, pCalStep, pCalHz,
     pCount
 };
 
@@ -35,6 +38,9 @@ static_assert(sizeof kTuningMenu / sizeof kTuningMenu[0] == int(TuningMode::Coun
 // Profile State: what VCO mode is using right now.
 enum ProfileState { kProfileOff = 0, kProfileOk, kProfileEmpty, kProfileOtherSocket };
 inline const ParameterEnumerationValue kProfileStateMenu[] = {{0, "Off"}, {1, "OK"}, {2, "Empty slot"}, {3, "Other socket"}};
+inline const ParameterEnumerationValue kCalStateMenu[] = {
+    {0, "Idle"}, {1, "Calibrating"}, {2, "Done"}, {3, "No signal"}, {4, "Unstable"}, {5, "Out of range"}};
+static_assert(sizeof kCalStateMenu / sizeof kCalStateMenu[0] == int(CalState::Count), "calibration state menu");
 inline const ParameterEnumerationValue kModSourceMenu[] = {{0, "Mod Wheel"}, {1, "Aftertouch"}, {2, "Pitch Bend"}, {3, "Velocity"}, {4, "CC"}};
 
 inline const ParamDef kDefs[pCount] = {
@@ -91,6 +97,10 @@ inline const ParamDef kDefs[pCount] = {
     {"Profile Tune", "profile_tune", kPkBool, 0, 1, 1},
     {"Profile State", "profile_state", kPkOutInt, 0, 3, 0, "", kProfileStateMenu},
     {"Note", "note_now", kPkOutFloat, -24, 151, 48},
+    {"Calibrate", "calibrate", kPkBool, 0, 1, 0},
+    {"Calibration", "cal_state", kPkOutInt, 0, int(CalState::Count) - 1, 0, "", kCalStateMenu},
+    {"Calibration Step", "cal_step", kPkOutInt, 0, kCalSteps, 0},
+    {"Calibration Hz", "cal_hz", kPkOutFloat, 0, 20000, 0, "Hz"},
 };
 
 // Port groups = the pages of tools/pages.py CV_PAGES["cv_voice"] (each control
@@ -112,7 +122,7 @@ inline uint32_t paramGroup(uint32_t index)
     case pChannel: case pPriority: case pRetrigger: case pTrigLength: case pVelRange: return gMidi;
     case pPitchOut: case pGateOut: case pTrigOut: case pVelOut:
     case pModAOut: case pModBOut: case pEnv1Out: case pEnv2Out: return gOutputs;
-    case pTuning: case pScaleTrim: case pTuneOffset: case pProfile: case pProfileTune: return gTune;
+    case pTuning: case pScaleTrim: case pTuneOffset: case pProfile: case pProfileTune: case pCalibrate: return gTune;
     default: return gStatus; // readouts
     }
 }

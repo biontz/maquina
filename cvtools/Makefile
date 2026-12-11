@@ -33,17 +33,22 @@ $(BUILD)/test_voice: tests/test_voice.cpp $(wildcard common/*.hpp)
 	@mkdir -p $(dir $@)
 	$(CXX) $(TEST_CXXFLAGS) tests/test_voice.cpp -o $@ -lrt
 
+$(BUILD)/test_calibration: tests/test_calibration.cpp $(wildcard common/*.hpp)
+	@mkdir -p $(dir $@)
+	$(CXX) $(TEST_CXXFLAGS) tests/test_calibration.cpp -o $@
+
 $(BUILD)/test_clock: tests/test_clock.cpp $(wildcard common/*.hpp)
 	@mkdir -p $(dir $@)
 	$(CXX) $(TEST_CXXFLAGS) tests/test_clock.cpp -o $@ -lrt
 
-test: $(BUILD)/test_encoders $(BUILD)/test_bus $(BUILD)/test_esout $(BUILD)/test_macro $(BUILD)/test_voice $(BUILD)/test_clock
+test: $(BUILD)/test_encoders $(BUILD)/test_bus $(BUILD)/test_esout $(BUILD)/test_macro $(BUILD)/test_voice $(BUILD)/test_clock $(BUILD)/test_calibration
 	$(BUILD)/test_encoders
 	$(BUILD)/test_bus
 	$(BUILD)/test_esout
 	$(BUILD)/test_macro
 	$(BUILD)/test_voice
 	$(BUILD)/test_clock
+	$(BUILD)/test_calibration
 
 clean:
 	rm -rf $(BUILD)

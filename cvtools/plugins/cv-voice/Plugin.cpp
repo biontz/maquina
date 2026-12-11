@@ -15,6 +15,7 @@
 #include "CvSettings.hpp"
 #include "CvVoiceEngine.hpp"
 #include "CvVcoProfiles.hpp"
+#include "CvCalibration.hpp"
 
 #include <atomic>
 #include <chrono>
@@ -38,6 +39,7 @@ public:
         fEngine.s.cvGateVolts = loadSettings().cvGateVolts;
         fEngine.setSampleRate(getSampleRate());
         fEngine.reset();
+        fCal.prepare(getSampleRate());
         if (fBus.open() && fBus.registerWriter("CV Voice"))
             fBus.setWriterName("CV Voice " + std::to_string(fBus.writerId() + 1));
         loadVcoProfiles(fProfiles, nullptr, fProfilePath);
@@ -75,6 +77,22 @@ protected:
 
     void initPortGroup(uint32_t groupId, PortGroup &g) override { fillPortGroup(kGroups, kNumGroups, groupId, g); }
 
+    // Inputs: the sidechain (the VCO's audio back from an interface input, for
+    // Calibrate). Sidechain, so Machinista still treats CV Voice as an instrument.
+    // No port group: DPF's CLAP and VST3 wrappers check the group before the
+    // sidechain flag, and a grouped first input becomes the main input (Bitwig
+    // then shows no sidechain selector).
+    void initAudioPort(bool input, uint32_t index, AudioPort &port) override
+    {
+        if (!input) {
+            Plugin::initAudioPort(input, index, port); // keep audio_out_1/2
+            return;
+        }
+        port.hints = kAudioPortIsSidechain;
+        port.name = index == 0 ? "VCO In L" : "VCO In R";
+        port.symbol = index == 0 ? "vco_in_l" : "vco_in_r";
+    }
+
     float getParameterValue(uint32_t index) const override
     {
         switch (index) {
@@ -85,6 +103,9 @@ protected:
         case pEnv2Volts: return fEngine.envVolts(1);
         case pProfileState: return float(fProfileState);
         case pNoteNow: return float(fEngine.s.rootNote) + fEngine.nominalSemis();
+        case pCalState: return float(int(fCal.state()));
+        case pCalStep: return float(fCal.step());
+        case pCalHz: return fCal.lastHz();
         default: return fValues[index];
         }
     }
@@ -96,15 +117,22 @@ protected:
         apply(index);
     }
 
-    void sampleRateChanged(double sr) override { fEngine.setSampleRate(sr); }
+    void sampleRateChanged(double sr) override
+    {
+        fEngine.setSampleRate(sr);
+        fCal.prepare(sr);
+    }
 
     void activate() override
     {
         fEngine.setSampleRate(getSampleRate());
         fEngine.reset();
+        fCal.prepare(getSampleRate()); // also cancels a run
     }
 
-    void run(const float **, float **outputs, uint32_t frames, const MidiEvent *midi, uint32_t midiCount) override
+    void deactivate() override { fCal.cancel(); }
+
+    void run(const float **inputs, float **outputs, uint32_t frames, const MidiEvent *midi, uint32_t midiCount) override
     {
         for (uint32_t i = 0; i < midiCount; ++i) {
             const MidiEvent &e = midi[i];
@@ -115,6 +143,10 @@ protected:
             fStagedReady.store(false, std::memory_order_release);
             updateTuning();
         }
+        const CalibrationRun::Output c = fCal.process(inputs[0], inputs[1], frames);
+        fEngine.cal.active = c.active;
+        fEngine.cal.volts = c.volts;
+        fEngine.cal.gate = c.gate;
         fEngine.process(fBus, frames, getSampleRate());
         for (uint32_t i = 0; i < frames; ++i) outputs[0][i] = outputs[1][i] = 0.f;
     }
@@ -129,18 +161,55 @@ private:
         return int64_t(st.st_mtim.tv_sec) * 1000000000 + st.st_mtim.tv_nsec;
     }
 
-    // Reload the VCO profile file when it changes (polled every 500 ms); the
-    // audio thread picks up the finished copy in run().
+    // Background thread: reload the VCO profile file when it changes (polled
+    // every 500 ms; the audio thread picks up the finished copy in run()), and
+    // during a calibration (polled every 20 ms) analyse each step and save the
+    // result into the profile slot.
     void watch()
     {
         std::unique_lock<std::mutex> lock(fWatchMutex);
-        while (!fWatchCv.wait_for(lock, std::chrono::milliseconds(500), [this] { return fQuit; })) {
+        for (;;) {
+            const auto period = std::chrono::milliseconds(fCal.running() || fCal.analysisPending() ? 20 : 500);
+            if (fWatchCv.wait_for(lock, period, [this] { return fQuit; })) break;
+            if (fCal.analysisPending()) fCal.analyze();
+            CalFit fit;
+            if (fCal.takeResult(fit)) saveCalibration(fit);
             const int64_t m = mtimeOf(fProfilePath);
             if (m == fProfileMtime || fStagedReady.load(std::memory_order_acquire)) continue;
             fProfileMtime = m;
             loadVcoProfiles(fStaged, nullptr, fProfilePath);
             fStagedReady.store(true, std::memory_order_release);
         }
+    }
+
+    // A good calibration into the slot chosen when it started (background thread).
+    // The file watcher then reloads it, so every instance gets the new profile.
+    void saveCalibration(const CalFit &fit)
+    {
+        VcoProfiles profiles;
+        VcoNames names;
+        loadVcoProfiles(profiles, &names, fProfilePath);
+        const size_t i = size_t(fCalSlot - 1);
+        profiles[i].used = true;
+        profiles[i].voltsPerOct = fit.voltsPerOct;
+        profiles[i].hzAt0V = fit.hzAt0V;
+        profiles[i].socket = fCalSocket;
+        if (names[i].empty()) names[i] = "VCO " + std::to_string(fCalSlot);
+        if (!saveVcoProfiles(profiles, names, fProfilePath)) d_stderr2("CV Voice: could not write %s", fProfilePath.c_str());
+    }
+
+    // Calibrate switched on: start a run (slot and socket fixed now); off: cancel.
+    void calibrateChanged(bool on)
+    {
+        if (on == fCalOn) return;
+        fCalOn = on;
+        if (!on) {
+            fCal.cancel();
+            return;
+        }
+        fCalSlot = clampInt(fValues[pProfile], 1, kVcoProfiles);
+        fCalSocket = fEngine.s.pitchOut;
+        fCal.start(fEngine.s.rootNote, fValues[pProfileTune] >= 0.5f);
     }
 
     // Tuning mode -> the engine's pitch scale and offset (docs/calibration.md).
@@ -205,6 +274,7 @@ private:
         case pEnv1Vel: case pEnv2Vel: s.envVel[index == pEnv2Vel] = fv * 0.01f; break;
         default: break;
         }
+        if (index == pCalibrate) calibrateChanged(iv != 0);
         // tuning depends on these (Root Note: profile tune; Pitch Out: socket check)
         if (index == pTuning || index == pScaleTrim || index == pTuneOffset || index == pProfile || index == pProfileTune
             || index == pRootNote || index == pPitchOut)
@@ -214,6 +284,11 @@ private:
     CvBus fBus;
     CvVoiceEngine fEngine;
     float fValues[pCount] = {};
+
+    CalibrationRun fCal;
+    bool fCalOn = false;
+    int fCalSlot = 1;          // set when a run starts (audio thread), read by saveCalibration
+    int fCalSocket = kSocketOff; // after takeResult (acquire): no race
 
     const std::string fProfilePath = vcoProfilesPath();
     VcoProfiles fProfiles{};
