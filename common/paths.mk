@@ -46,6 +46,10 @@ PLUGIN_DIRS := $(addprefix drum02/plugins/,kick tom snare cymbal hihat) \
 	lasynth/la50/plugins/la50 stringmachine/strings/plugins/strings \
 	soundscape/aether/plugins/aether soundscape/aether/plugins/aether-fx
 
+# Maquina CV Tools (Expert Sleepers ES-3 rack): desktop and Pi (Zynthian,
+# Machinista) builds; no presets, not in the macOS release
+CV_PLUGIN_DIRS := $(addprefix cvtools/plugins/,es-out cv-voice cv-clock cv-macro)
+
 # every plugin and tool: shared code, the host classes, and the LXR firmware
 # headers (VoiceTypes.hpp uses its Parameters.h)
 MAQUINA_INCLUDES := -I$(MAQUINA_ROOT)/common -I$(DRUM02_DIR)/engine -I$(DRUM02_DIR)/engine/fw_shim \

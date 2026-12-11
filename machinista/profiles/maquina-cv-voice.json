@@ -1,0 +1,2006 @@
+{
+  "schema": 1,
+  "id": "maquina-cv-voice",
+  "uri": "urn:maquina:cv:voice",
+  "title": "Maquina CV Voice",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 3,
+      "symbol": "pitch_out",
+      "name": "PITCH OUT",
+      "default": 17,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 4,
+      "symbol": "gate_out",
+      "name": "GATE OUT",
+      "default": 9,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 5,
+      "symbol": "trig_out",
+      "name": "TRIGGER OUT",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 6,
+      "symbol": "vel_out",
+      "name": "VELOCITY OUT",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 7,
+      "symbol": "mod_a_out",
+      "name": "MOD A OUT",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 8,
+      "symbol": "mod_b_out",
+      "name": "MOD B OUT",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 9,
+      "symbol": "channel",
+      "name": "CHANNEL",
+      "default": 0,
+      "min": 0,
+      "max": 16,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OMNI"
+        ],
+        [
+          1,
+          "1"
+        ],
+        [
+          2,
+          "2"
+        ],
+        [
+          3,
+          "3"
+        ],
+        [
+          4,
+          "4"
+        ],
+        [
+          5,
+          "5"
+        ],
+        [
+          6,
+          "6"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          8,
+          "8"
+        ],
+        [
+          9,
+          "9"
+        ],
+        [
+          10,
+          "10"
+        ],
+        [
+          11,
+          "11"
+        ],
+        [
+          12,
+          "12"
+        ],
+        [
+          13,
+          "13"
+        ],
+        [
+          14,
+          "14"
+        ],
+        [
+          15,
+          "15"
+        ],
+        [
+          16,
+          "16"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 10,
+      "symbol": "priority",
+      "name": "PRIORITY",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "LAST"
+        ],
+        [
+          1,
+          "LOW"
+        ],
+        [
+          2,
+          "HIGH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 11,
+      "symbol": "glide_mode",
+      "name": "GLIDE MODE",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ALWAYS"
+        ],
+        [
+          2,
+          "LEGATO"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 12,
+      "symbol": "glide_shape",
+      "name": "GLIDE SHAPE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "LINEAR"
+        ],
+        [
+          1,
+          "EXPONENTIAL"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 13,
+      "symbol": "glide_time",
+      "name": "GLIDE TIME",
+      "default": 100,
+      "min": 1,
+      "max": 5000,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "retrigger",
+      "name": "RETRIGGER",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "root_note",
+      "name": "ROOT NOTE",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "transpose",
+      "name": "TRANSPOSE",
+      "default": 0,
+      "min": -4,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "semitone",
+      "name": "SEMITONE",
+      "default": 0,
+      "min": -12,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "fine",
+      "name": "FINE",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "mod_a_source",
+      "name": "MOD A SOURCE",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "MOD WHEEL"
+        ],
+        [
+          1,
+          "AFTERTOUCH"
+        ],
+        [
+          2,
+          "PITCH BEND"
+        ],
+        [
+          3,
+          "VELOCITY"
+        ],
+        [
+          4,
+          "CC"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 20,
+      "symbol": "mod_a_cc",
+      "name": "MOD A CC",
+      "default": 1,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "mod_a_range",
+      "name": "MOD A RANGE",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "0..5 V"
+        ],
+        [
+          1,
+          "0..10 V"
+        ],
+        [
+          2,
+          "+-5 V"
+        ],
+        [
+          3,
+          "+-10 V"
+        ],
+        [
+          4,
+          "+-2.5 V"
+        ],
+        [
+          5,
+          "0..8 V"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 22,
+      "symbol": "mod_a_slew",
+      "name": "MOD A SLEW",
+      "default": 0,
+      "min": 0,
+      "max": 5000,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 23,
+      "symbol": "mod_b_source",
+      "name": "MOD B SOURCE",
+      "default": 1,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "MOD WHEEL"
+        ],
+        [
+          1,
+          "AFTERTOUCH"
+        ],
+        [
+          2,
+          "PITCH BEND"
+        ],
+        [
+          3,
+          "VELOCITY"
+        ],
+        [
+          4,
+          "CC"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 24,
+      "symbol": "mod_b_cc",
+      "name": "MOD B CC",
+      "default": 74,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 25,
+      "symbol": "mod_b_range",
+      "name": "MOD B RANGE",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "0..5 V"
+        ],
+        [
+          1,
+          "0..10 V"
+        ],
+        [
+          2,
+          "+-5 V"
+        ],
+        [
+          3,
+          "+-10 V"
+        ],
+        [
+          4,
+          "+-2.5 V"
+        ],
+        [
+          5,
+          "0..8 V"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 26,
+      "symbol": "mod_b_slew",
+      "name": "MOD B SLEW",
+      "default": 0,
+      "min": 0,
+      "max": 5000,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 27,
+      "symbol": "bend_range",
+      "name": "BEND RANGE",
+      "default": 2,
+      "min": 0,
+      "max": 24,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 28,
+      "symbol": "vel_range",
+      "name": "VELOCITY RANGE",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "0..5 V"
+        ],
+        [
+          1,
+          "0..10 V"
+        ],
+        [
+          2,
+          "+-5 V"
+        ],
+        [
+          3,
+          "+-10 V"
+        ],
+        [
+          4,
+          "+-2.5 V"
+        ],
+        [
+          5,
+          "0..8 V"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 29,
+      "symbol": "trig_length",
+      "name": "TRIGGER LENGTH",
+      "default": 5,
+      "min": 1,
+      "max": 50,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 33,
+      "symbol": "env1_out",
+      "name": "ENV 1 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 34,
+      "symbol": "env1_attack",
+      "name": "ENV 1 ATTACK",
+      "default": 5,
+      "min": 0.5,
+      "max": 20000,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 35,
+      "symbol": "env1_decay",
+      "name": "ENV 1 DECAY",
+      "default": 200,
+      "min": 0.5,
+      "max": 20000,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 36,
+      "symbol": "env1_sustain",
+      "name": "ENV 1 SUSTAIN",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 37,
+      "symbol": "env1_release",
+      "name": "ENV 1 RELEASE",
+      "default": 300,
+      "min": 0.5,
+      "max": 20000,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 38,
+      "symbol": "env1_range",
+      "name": "ENV 1 RANGE",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "0..5 V"
+        ],
+        [
+          1,
+          "0..10 V"
+        ],
+        [
+          2,
+          "+-5 V"
+        ],
+        [
+          3,
+          "+-10 V"
+        ],
+        [
+          4,
+          "+-2.5 V"
+        ],
+        [
+          5,
+          "0..8 V"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 39,
+      "symbol": "env1_vel",
+      "name": "ENV 1 VELOCITY",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 40,
+      "symbol": "env2_out",
+      "name": "ENV 2 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 41,
+      "symbol": "env2_attack",
+      "name": "ENV 2 ATTACK",
+      "default": 5,
+      "min": 0.5,
+      "max": 20000,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 42,
+      "symbol": "env2_decay",
+      "name": "ENV 2 DECAY",
+      "default": 200,
+      "min": 0.5,
+      "max": 20000,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 43,
+      "symbol": "env2_sustain",
+      "name": "ENV 2 SUSTAIN",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 44,
+      "symbol": "env2_release",
+      "name": "ENV 2 RELEASE",
+      "default": 300,
+      "min": 0.5,
+      "max": 20000,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 45,
+      "symbol": "env2_range",
+      "name": "ENV 2 RANGE",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "0..5 V"
+        ],
+        [
+          1,
+          "0..10 V"
+        ],
+        [
+          2,
+          "+-5 V"
+        ],
+        [
+          3,
+          "+-10 V"
+        ],
+        [
+          4,
+          "+-2.5 V"
+        ],
+        [
+          5,
+          "0..8 V"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 46,
+      "symbol": "env2_vel",
+      "name": "ENV 2 VELOCITY",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 49,
+      "symbol": "tuning",
+      "name": "TUNING",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "DEFAULT"
+        ],
+        [
+          1,
+          "MANUAL"
+        ],
+        [
+          2,
+          "VCO"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 50,
+      "symbol": "scale_trim",
+      "name": "SCALE TRIM",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 51,
+      "symbol": "tune_offset",
+      "name": "OFFSET",
+      "default": 0,
+      "min": -1200,
+      "max": 1200,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 52,
+      "symbol": "profile",
+      "name": "PROFILE",
+      "default": 1,
+      "min": 1,
+      "max": 16,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 53,
+      "symbol": "profile_tune",
+      "name": "PROFILE TUNE",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "PITCH",
+      "controls": [
+        "glide_time",
+        "glide_mode",
+        "glide_shape",
+        "bend_range",
+        "transpose",
+        "semitone",
+        "fine",
+        "root_note"
+      ]
+    },
+    {
+      "title": "TUNE",
+      "controls": [
+        "tuning",
+        "profile",
+        "profile_tune",
+        "scale_trim",
+        "tune_offset",
+        "root_note",
+        "fine",
+        "transpose"
+      ]
+    },
+    {
+      "title": "ENV 1",
+      "controls": [
+        "env1_attack",
+        "env1_decay",
+        "env1_sustain",
+        "env1_release",
+        "env1_range",
+        "env1_vel",
+        "env1_out",
+        "retrigger"
+      ]
+    },
+    {
+      "title": "ENV 2",
+      "controls": [
+        "env2_attack",
+        "env2_decay",
+        "env2_sustain",
+        "env2_release",
+        "env2_range",
+        "env2_vel",
+        "env2_out",
+        "retrigger"
+      ]
+    },
+    {
+      "title": "MOD",
+      "controls": [
+        "mod_a_source",
+        "mod_a_cc",
+        "mod_a_range",
+        "mod_a_slew",
+        "mod_b_source",
+        "mod_b_cc",
+        "mod_b_range",
+        "mod_b_slew"
+      ]
+    },
+    {
+      "title": "MIDI / GATE",
+      "controls": [
+        "channel",
+        "priority",
+        "retrigger",
+        "trig_length",
+        "vel_range",
+        "bend_range",
+        "transpose",
+        "glide_time"
+      ]
+    },
+    {
+      "title": "OUTPUTS",
+      "controls": [
+        "pitch_out",
+        "gate_out",
+        "trig_out",
+        "vel_out",
+        "mod_a_out",
+        "mod_b_out",
+        "env1_out",
+        "env2_out"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "MIDI to CV for Expert Sleepers ES-3 / ES-5 / ESX-8CV / ESX-8GT: pitch (1 V/oct), gate, trigger,",
+    "velocity, two mod CVs and two envelopes. Needs Maquina ES Out running on the ES-3.",
+    "OUTPUTS: the socket each CV goes to (maquina-cv.conf lists the rack)."
+  ]
+}

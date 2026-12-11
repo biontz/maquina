@@ -38,7 +38,7 @@ dpf-patches:
 	done
 
 plugins: engine dpf-patches
-	@for p in $(PLUGIN_DIRS); do $(MAKE) -C $$p || exit 1; done
+	@for p in $(PLUGIN_DIRS) $(CV_PLUGIN_DIRS); do $(MAKE) -C $$p || exit 1; done
 
 ifneq ($(CROSS_COMPILING),true)
 gen: plugins dpf/utils/lv2_ttl_generator
@@ -251,7 +251,7 @@ aarch64: $(SYSROOT_A64)/usr/lib/aarch64-linux-gnu/libc.so dpf-patches
 	$(MAKE) -C lasynth $(A64_ENV) ENGINE_BUILD=$(CURDIR)/build/engine-aarch64
 	$(MAKE) -C stringmachine $(A64_ENV) ENGINE_BUILD=$(CURDIR)/build/engine-aarch64
 	$(MAKE) -C soundscape $(A64_ENV) ENGINE_BUILD=$(CURDIR)/build/engine-aarch64
-	@for p in $(PLUGIN_DIRS); do $(MAKE) -C $$p $(A64_ENV) TARGETS="lv2_dsp clap vst3" || exit 1; done
+	@for p in $(PLUGIN_DIRS) $(CV_PLUGIN_DIRS); do $(MAKE) -C $$p $(A64_ENV) TARGETS="lv2_dsp clap vst3" || exit 1; done
 	clang $(A64_FLAGS) dpf/utils/lv2-ttl-generator/lv2_ttl_generator.c -ldl -o build/aarch64/lv2_ttl_generator
 	@for b in bin-aarch64/*.lv2; do \
 		(cd $$b && $(QEMU_A64) $(CURDIR)/build/aarch64/lv2_ttl_generator ./$$(ls *.so | head -n1)) || exit 1; \

@@ -1,0 +1,1399 @@
+{
+  "schema": 1,
+  "id": "maquina-cv-clock",
+  "uri": "urn:maquina:cv:clock",
+  "title": "Maquina CV Clock",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 3,
+      "symbol": "clock1_out",
+      "name": "CLOCK 1 OUT",
+      "default": 25,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 4,
+      "symbol": "clock2_out",
+      "name": "CLOCK 2 OUT",
+      "default": 26,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 5,
+      "symbol": "clock3_out",
+      "name": "CLOCK 3 OUT",
+      "default": 27,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 6,
+      "symbol": "clock4_out",
+      "name": "CLOCK 4 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 7,
+      "symbol": "rate1",
+      "name": "RATE 1",
+      "default": 6,
+      "min": 0,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "4 BARS"
+        ],
+        [
+          1,
+          "2 BARS"
+        ],
+        [
+          2,
+          "1 BAR"
+        ],
+        [
+          3,
+          "1/2"
+        ],
+        [
+          4,
+          "1/4"
+        ],
+        [
+          5,
+          "1/8"
+        ],
+        [
+          6,
+          "1/16"
+        ],
+        [
+          7,
+          "1/32"
+        ],
+        [
+          8,
+          "1/4 T"
+        ],
+        [
+          9,
+          "1/8 T"
+        ],
+        [
+          10,
+          "1/16 T"
+        ],
+        [
+          11,
+          "24 PPQN"
+        ],
+        [
+          12,
+          "48 PPQN"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 8,
+      "symbol": "rate2",
+      "name": "RATE 2",
+      "default": 4,
+      "min": 0,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "4 BARS"
+        ],
+        [
+          1,
+          "2 BARS"
+        ],
+        [
+          2,
+          "1 BAR"
+        ],
+        [
+          3,
+          "1/2"
+        ],
+        [
+          4,
+          "1/4"
+        ],
+        [
+          5,
+          "1/8"
+        ],
+        [
+          6,
+          "1/16"
+        ],
+        [
+          7,
+          "1/32"
+        ],
+        [
+          8,
+          "1/4 T"
+        ],
+        [
+          9,
+          "1/8 T"
+        ],
+        [
+          10,
+          "1/16 T"
+        ],
+        [
+          11,
+          "24 PPQN"
+        ],
+        [
+          12,
+          "48 PPQN"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 9,
+      "symbol": "rate3",
+      "name": "RATE 3",
+      "default": 2,
+      "min": 0,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "4 BARS"
+        ],
+        [
+          1,
+          "2 BARS"
+        ],
+        [
+          2,
+          "1 BAR"
+        ],
+        [
+          3,
+          "1/2"
+        ],
+        [
+          4,
+          "1/4"
+        ],
+        [
+          5,
+          "1/8"
+        ],
+        [
+          6,
+          "1/16"
+        ],
+        [
+          7,
+          "1/32"
+        ],
+        [
+          8,
+          "1/4 T"
+        ],
+        [
+          9,
+          "1/8 T"
+        ],
+        [
+          10,
+          "1/16 T"
+        ],
+        [
+          11,
+          "24 PPQN"
+        ],
+        [
+          12,
+          "48 PPQN"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 10,
+      "symbol": "rate4",
+      "name": "RATE 4",
+      "default": 11,
+      "min": 0,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "4 BARS"
+        ],
+        [
+          1,
+          "2 BARS"
+        ],
+        [
+          2,
+          "1 BAR"
+        ],
+        [
+          3,
+          "1/2"
+        ],
+        [
+          4,
+          "1/4"
+        ],
+        [
+          5,
+          "1/8"
+        ],
+        [
+          6,
+          "1/16"
+        ],
+        [
+          7,
+          "1/32"
+        ],
+        [
+          8,
+          "1/4 T"
+        ],
+        [
+          9,
+          "1/8 T"
+        ],
+        [
+          10,
+          "1/16 T"
+        ],
+        [
+          11,
+          "24 PPQN"
+        ],
+        [
+          12,
+          "48 PPQN"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 11,
+      "symbol": "width1",
+      "name": "WIDTH 1",
+      "default": 50,
+      "min": 1,
+      "max": 99,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "width2",
+      "name": "WIDTH 2",
+      "default": 50,
+      "min": 1,
+      "max": 99,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "width3",
+      "name": "WIDTH 3",
+      "default": 50,
+      "min": 1,
+      "max": 99,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "width4",
+      "name": "WIDTH 4",
+      "default": 50,
+      "min": 1,
+      "max": 99,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "swing1",
+      "name": "SWING 1",
+      "default": 50,
+      "min": 50,
+      "max": 75,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "swing2",
+      "name": "SWING 2",
+      "default": 50,
+      "min": 50,
+      "max": 75,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "swing3",
+      "name": "SWING 3",
+      "default": 50,
+      "min": 50,
+      "max": 75,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "swing4",
+      "name": "SWING 4",
+      "default": 50,
+      "min": 50,
+      "max": 75,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "shift1",
+      "name": "SHIFT 1",
+      "default": 0,
+      "min": 0,
+      "max": 99,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 20,
+      "symbol": "shift2",
+      "name": "SHIFT 2",
+      "default": 0,
+      "min": 0,
+      "max": 99,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "shift3",
+      "name": "SHIFT 3",
+      "default": 0,
+      "min": 0,
+      "max": 99,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "shift4",
+      "name": "SHIFT 4",
+      "default": 0,
+      "min": 0,
+      "max": 99,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 23,
+      "symbol": "source",
+      "name": "SOURCE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "HOST"
+        ],
+        [
+          1,
+          "INTERNAL"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 24,
+      "symbol": "bpm",
+      "name": "BPM",
+      "default": 120,
+      "min": 20,
+      "max": 300,
+      "integer": false,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 25,
+      "symbol": "run",
+      "name": "RUN",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 26,
+      "symbol": "reset_on_jump",
+      "name": "RESET ON JUMP",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 27,
+      "symbol": "reset_out",
+      "name": "RESET OUT",
+      "default": 32,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 28,
+      "symbol": "run_out",
+      "name": "RUN OUT",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "ES-3 1"
+        ],
+        [
+          2,
+          "ES-3 2"
+        ],
+        [
+          3,
+          "ES-3 3"
+        ],
+        [
+          4,
+          "ES-3 4"
+        ],
+        [
+          5,
+          "ES-3 5"
+        ],
+        [
+          6,
+          "ES-3 6"
+        ],
+        [
+          7,
+          "ES-3 7"
+        ],
+        [
+          8,
+          "ES-3 8"
+        ],
+        [
+          9,
+          "ES-5 GATE 1"
+        ],
+        [
+          10,
+          "ES-5 GATE 2"
+        ],
+        [
+          11,
+          "ES-5 GATE 3"
+        ],
+        [
+          12,
+          "ES-5 GATE 4"
+        ],
+        [
+          13,
+          "ES-5 GATE 5"
+        ],
+        [
+          14,
+          "ES-5 GATE 6"
+        ],
+        [
+          15,
+          "ES-5 GATE 7"
+        ],
+        [
+          16,
+          "ES-5 GATE 8"
+        ],
+        [
+          17,
+          "ESX-8CV 1"
+        ],
+        [
+          18,
+          "ESX-8CV 2"
+        ],
+        [
+          19,
+          "ESX-8CV 3"
+        ],
+        [
+          20,
+          "ESX-8CV 4"
+        ],
+        [
+          21,
+          "ESX-8CV 5"
+        ],
+        [
+          22,
+          "ESX-8CV 6"
+        ],
+        [
+          23,
+          "ESX-8CV 7"
+        ],
+        [
+          24,
+          "ESX-8CV 8"
+        ],
+        [
+          25,
+          "ESX-8GT 1"
+        ],
+        [
+          26,
+          "ESX-8GT 2"
+        ],
+        [
+          27,
+          "ESX-8GT 3"
+        ],
+        [
+          28,
+          "ESX-8GT 4"
+        ],
+        [
+          29,
+          "ESX-8GT 5"
+        ],
+        [
+          30,
+          "ESX-8GT 6"
+        ],
+        [
+          31,
+          "ESX-8GT 7"
+        ],
+        [
+          32,
+          "ESX-8GT 8"
+        ]
+      ],
+      "choice": true
+    }
+  ],
+  "pages": [
+    {
+      "title": "TRANSPORT",
+      "controls": [
+        "source",
+        "bpm",
+        "run",
+        "reset_on_jump",
+        "rate1",
+        "rate2",
+        "rate3",
+        "rate4"
+      ]
+    },
+    {
+      "title": "RATES",
+      "controls": [
+        "rate1",
+        "rate2",
+        "rate3",
+        "rate4",
+        "width1",
+        "width2",
+        "width3",
+        "width4"
+      ]
+    },
+    {
+      "title": "SWING / SHIFT",
+      "controls": [
+        "swing1",
+        "swing2",
+        "swing3",
+        "swing4",
+        "shift1",
+        "shift2",
+        "shift3",
+        "shift4"
+      ]
+    },
+    {
+      "title": "OUTPUTS",
+      "controls": [
+        "clock1_out",
+        "clock2_out",
+        "clock3_out",
+        "clock4_out",
+        "reset_out",
+        "run_out",
+        "source",
+        "run"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Four clock outputs (4 bars to 48 ppqn) with width, swing and shift, plus Reset and Run gates.",
+    "SOURCE HOST follows the transport, INTERNAL its own BPM. Needs Maquina ES Out on the ES-3."
+  ]
+}

@@ -28,6 +28,9 @@ dead:
 | Strings | STRINGS · WAVE · FILTER / BLEND · AMP / FX · VIBRATO / MORE · MIXER |
 | Aether | GENERATOR · PROCESSOR · SHIMMER · VCA / PLAY · MOD SOURCE · MOD QUICK · SHIFT / ATTRACT · WANDER · MATRIX 1-2 · MATRIX 3-4 |
 | Aether FX | PROCESSOR · INPUT / FB · SHIMMER · MOD SOURCE · MOD MATRIX |
+| CV Voice | PITCH · TUNE (tuning mode, VCO profile, trims) · ENV 1 · ENV 2 · MOD · MIDI / GATE · OUTPUTS |
+| CV Clock | TRANSPORT (source, BPM, run, rates) · RATES · SWING / SHIFT · OUTPUTS |
+| CV Macro | VALUES · OUTPUTS · RANGES · SLEW · CC |
 
 The display shows the plugins' short host names uppercased (COARSE, T VOL,
 1 FREQ...); the full list of names, symbols and ranges, and every page knob by
@@ -67,6 +70,19 @@ knob, is in the main README under [Parameters](../README.md#parameters).
   each folder to Machinista's `presets/plugin-banks/`. Without bank files the
   built-in "Init" bank (the plugin defaults) is used. A patch also sets
   KEY TRACK to Off.
+* **CV Tools** (`maquina-cv-*.json`, for the Expert Sleepers ES-3 rack) come
+  from `tools/pages.py` `CV_PAGES` via `python3 tools/gen_cv_pages.py`, which
+  also writes their Bitwig (CLAP) pages and checks them against the built TTL
+  (`make gen` first). Their LV2 port groups are the same pages, so Zynthian's
+  screens of 4 pair up into these pages on a Push. Not tried on Machinista yet:
+  they pass its LV2 host's checks (only `options` required; audio, control and
+  MIDI ports; MIDI in and no audio in = instruments, ES Out too). To check on
+  the hardware: **ES Out's track must reach the ES-3's ADAT outputs unchanged**
+  (0 dB, centre pan, no master limiter or other processing, or the ES-5 data
+  breaks), and ES Out must keep running when no notes play. ES Out (3 controls)
+  has no profile. CV Voice's calibration listens on its sidechain: source
+  **EXT STEREO** (`cvtools/docs/calibration.md`). Machinista runs at 44.1 or
+  48 kHz; both suit the ES-3.
 * Regenerate after changing parameters: `python3 tools/gen_params.py`, `make`,
   `python3 tools/gen_machinista_profiles.py`. LV2 symbols are stable API -
   profiles and saved projects refer to them.
