@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // clap_remote_check - minimal CLAP host: load each .clap, read its
 // remote-controls pages (what Bitwig shows as remote-control pages) and check
-// them against common/RemotePages.generated.hpp: page count, names,
+// them against common/RemotePages.generated.hpp (and
+// cvtools/plugins/RemotePages.generated.hpp for the CV Tools): page count, names,
 // and that every slot points at the parameter with the expected symbol.
 //
 //   clap_remote_check <bundle.clap>... (Linux: the .so itself; macOS: the bundle folder)
@@ -20,6 +21,18 @@
 typedef struct { const char* name; const char* symbols[8]; } ClapRemotePage;
 typedef struct { const ClapRemotePage* pages; uint32_t count; } ClapRemotePages;
 #include "../../common/RemotePages.generated.hpp"
+#define nullptr NULL /* the CV Tools header is C++ (empty slots) */
+#include "../../cvtools/plugins/RemotePages.generated.hpp"
+#undef nullptr
+
+/* Maquina CV Tools (cvtools/): CLAP id -> its pages (tools/gen_cv_pages.py) */
+#define CV_PAGES(a) { a, sizeof a / sizeof a[0] }
+static const struct { const char* id; ClapRemotePages pages; } kCvPlugins[] = {
+    { "org.maquina.cv.voice", CV_PAGES(k_cv_voice_remote_pages) },
+    { "org.maquina.cv.clock", CV_PAGES(k_cv_clock_remote_pages) },
+    { "org.maquina.cv.macro", CV_PAGES(k_cv_macro_remote_pages) },
+    { "org.maquina.cv.es-out", CV_PAGES(k_es_out_remote_pages) },
+};
 
 static const char* const kVoices[] = { "kick", "tom", "snare", "cymbal", "hihat", "dredrum", "plethora", "oneiroi",
                                        "oneiroi_fx", "klang", "klong", "klong_fx", "acida", "acida_fx", "bl101",
@@ -64,17 +77,19 @@ static int check(const char* path)
         if (!strcmp(kVoices[v], "la50")) snprintf(id, sizeof id, "org.maquina.la-50");
         if (!strcmp(desc->id, id)) voice = v;
     }
+    const ClapRemotePages* want = voice >= 0 ? &k_remote_pages[voice] : NULL;
+    for (int c = 0; c < (int)(sizeof kCvPlugins / sizeof kCvPlugins[0]); ++c)
+        if (!strcmp(desc->id, kCvPlugins[c].id)) want = &kCvPlugins[c].pages;
     int bad = 0;
     const clap_plugin_params_t* params = (const clap_plugin_params_t*)plugin->get_extension(plugin, CLAP_EXT_PARAMS);
     const clap_plugin_remote_controls_t* rc =
         (const clap_plugin_remote_controls_t*)plugin->get_extension(plugin, CLAP_EXT_REMOTE_CONTROLS);
     const clap_plugin_remote_controls_t* rcCompat =
         (const clap_plugin_remote_controls_t*)plugin->get_extension(plugin, CLAP_EXT_REMOTE_CONTROLS_COMPAT);
-    if (voice < 0 || !params || !rc || rc != rcCompat) {
+    if (!want || !params || !rc || rc != rcCompat) {
         printf("  %s: unknown plugin id or remote-controls extension missing  FAIL\n", desc->id);
         bad = 1;
     } else {
-        const ClapRemotePages* want = &k_remote_pages[voice];
         const uint32_t count = rc->count(plugin), nparams = params->count(plugin);
         if (count != want->count) {
             printf("  %s: %u pages, expected %u\n", desc->name, count, want->count);

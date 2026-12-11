@@ -309,3 +309,46 @@ def clap_pages(voice):
             controls = [c for c in controls if not c.startswith("@")] + CLAP_FILL[voice]
         pages.append((title, list(controls)))
     return pages
+
+
+# Maquina CV Tools (cvtools/): pages of 8 for Machinista, the Push on Zynthian
+# (zynthpush reads the Machinista profiles) and Bitwig (CLAP pages), written by
+# tools/gen_cv_pages.py. Each plugin's LV2 port groups are these pages
+# (cvtools/plugins/*/Params.hpp paramGroup): every control sits in the group
+# of one page it is on, so Zynthian's screens of 4 come in pairs that a Push
+# driver without the profile packs back into the same page. A control may
+# repeat on another page to fill it. None = empty slot (CLAP only; a plugin
+# with one has no Machinista profile).
+CV_PAGES = {
+    "cv_voice": [
+        ("PITCH", ["glide_time", "glide_mode", "glide_shape", "bend_range",
+                   "transpose", "semitone", "fine", "root_note"]),
+        ("ENV 1", ["env1_attack", "env1_decay", "env1_sustain", "env1_release",
+                   "env1_range", "env1_vel", "env1_out", "retrigger"]),
+        ("ENV 2", ["env2_attack", "env2_decay", "env2_sustain", "env2_release",
+                   "env2_range", "env2_vel", "env2_out", "retrigger"]),
+        ("MOD", ["mod_a_source", "mod_a_cc", "mod_a_range", "mod_a_slew",
+                 "mod_b_source", "mod_b_cc", "mod_b_range", "mod_b_slew"]),
+        ("MIDI / GATE", ["channel", "priority", "retrigger", "trig_length",
+                         "vel_range", "bend_range", "transpose", "glide_time"]),
+        ("OUTPUTS", ["pitch_out", "gate_out", "trig_out", "vel_out",
+                     "mod_a_out", "mod_b_out", "env1_out", "env2_out"]),
+    ],
+    "cv_clock": [
+        ("TRANSPORT", ["source", "bpm", "run", "reset_on_jump", "rate1", "rate2", "rate3", "rate4"]),
+        ("RATES", ["rate1", "rate2", "rate3", "rate4", "width1", "width2", "width3", "width4"]),
+        ("SWING / SHIFT", ["swing1", "swing2", "swing3", "swing4", "shift1", "shift2", "shift3", "shift4"]),
+        ("OUTPUTS", ["clock1_out", "clock2_out", "clock3_out", "clock4_out",
+                     "reset_out", "run_out", "source", "run"]),
+    ],
+    "cv_macro": [
+        ("VALUES", [f"value_{i}" for i in range(1, 9)]),
+        ("OUTPUTS", [f"output_{i}" for i in range(1, 9)]),
+        ("RANGES", [f"range_{i}" for i in range(1, 9)]),
+        ("SLEW", [f"slew_{i}" for i in range(1, 9)]),
+        ("CC", [f"cc_{i}" for i in range(1, 9)]),
+    ],
+    "es_out": [
+        ("ES OUT", ["pair", "test", "test_volts", None, None, None, None, None]),
+    ],
+}

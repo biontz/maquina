@@ -40,4 +40,10 @@ inline ParamDef paramDef(uint32_t index)
     }
 }
 
+// Port groups: the settings (one CLAP page, tools/pages.py CV_PAGES["es_out"]) and the readouts.
+enum GroupId { gOutput, gStatus, kNumGroups };
+inline const ParamGroupDef kGroups[kNumGroups] = {{"ES Out", "es_out"}, {"Status", "status"}};
+
+inline uint32_t paramGroup(uint32_t index) { return index <= kParamTestVolts ? gOutput : gStatus; }
+
 END_NAMESPACE_DISTRHO

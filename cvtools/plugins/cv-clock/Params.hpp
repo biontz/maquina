@@ -57,4 +57,21 @@ inline ParamDef paramDef(uint32_t index)
     }
 }
 
+// Port groups = the pages of tools/pages.py CV_PAGES["cv_clock"].
+enum GroupId { gTransport, gRates, gSwingShift, gOutputs, gStatus, kNumGroups };
+inline const ParamGroupDef kGroups[kNumGroups] = {
+    {"Transport", "transport"}, {"Rates", "rates"}, {"Swing / Shift", "swing_shift"}, {"Outputs", "outputs"}, {"Status", "status"}};
+
+inline uint32_t paramGroup(uint32_t index)
+{
+    if (index < uint32_t(pRate1)) return gOutputs;
+    if (index < uint32_t(pSwing1)) return gRates;   // rate, width
+    if (index < uint32_t(pSource)) return gSwingShift;
+    switch (index) {
+    case pSource: case pBpm: case pRun: case pResetOnJump: return gTransport;
+    case pResetOut: case pRunOut: return gOutputs;
+    default: return gStatus; // readouts
+    }
+}
+
 END_NAMESPACE_DISTRHO

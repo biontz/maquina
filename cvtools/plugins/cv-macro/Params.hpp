@@ -37,4 +37,12 @@ inline ParamDef paramDef(uint32_t index)
     }
 }
 
+// Port groups = the banks of 8 above = the pages of tools/pages.py
+// CV_PAGES["cv_macro"]; Conflicts (a readout) in Status.
+inline const ParamGroupDef kGroups[kNumGroups + 1] = {
+    {"Values", "values"}, {"Outputs", "outputs"}, {"Ranges", "ranges"}, {"Slew", "slew"}, {"CC", "cc"}, {"Status", "status"}};
+constexpr uint32_t kNumPortGroups = kNumGroups + 1;
+
+inline uint32_t paramGroup(uint32_t index) { return index >= kParamConflicts ? uint32_t(kNumGroups) : index / kMacroChannels; }
+
 END_NAMESPACE_DISTRHO

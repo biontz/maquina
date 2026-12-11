@@ -78,4 +78,27 @@ inline const ParamDef kDefs[pCount] = {
     {"Env 2", "env2_volts", kPkOutFloat, -10, 10, 0, "V"},
 };
 
+// Port groups = the pages of tools/pages.py CV_PAGES["cv_voice"] (each control
+// in the group of one page it is on).
+enum GroupId { gPitch, gEnv1, gEnv2, gMod, gMidi, gOutputs, gStatus, kNumGroups };
+inline const ParamGroupDef kGroups[kNumGroups] = {
+    {"Pitch", "pitch"}, {"Env 1", "env_1"}, {"Env 2", "env_2"}, {"Mod", "mod"},
+    {"MIDI / Gate", "midi_gate"}, {"Outputs", "outputs"}, {"Status", "status"}};
+
+inline uint32_t paramGroup(uint32_t index)
+{
+    switch (index) {
+    case pGlideTime: case pGlideMode: case pGlideShape: case pBendRange:
+    case pTranspose: case pSemitone: case pFine: case pRootNote: return gPitch;
+    case pEnv1Attack: case pEnv1Decay: case pEnv1Sustain: case pEnv1Release: case pEnv1Range: case pEnv1Vel: return gEnv1;
+    case pEnv2Attack: case pEnv2Decay: case pEnv2Sustain: case pEnv2Release: case pEnv2Range: case pEnv2Vel: return gEnv2;
+    case pModASource: case pModACc: case pModARange: case pModASlew:
+    case pModBSource: case pModBCc: case pModBRange: case pModBSlew: return gMod;
+    case pChannel: case pPriority: case pRetrigger: case pTrigLength: case pVelRange: return gMidi;
+    case pPitchOut: case pGateOut: case pTrigOut: case pVelOut:
+    case pModAOut: case pModBOut: case pEnv1Out: case pEnv2Out: return gOutputs;
+    default: return gStatus; // readouts
+    }
+}
+
 END_NAMESPACE_DISTRHO

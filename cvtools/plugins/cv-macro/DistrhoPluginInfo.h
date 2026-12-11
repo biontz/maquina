@@ -20,6 +20,7 @@
 #define DISTRHO_PLUGIN_HAS_UI          0
 #endif
 #define DISTRHO_PLUGIN_IS_RT_SAFE      1
+#define DISTRHO_PLUGIN_CLAP_REMOTE_CONTROLS 1  // pages: tools/pages.py CV_PAGES (patches/dpf/0002)
 // An instrument (MIDI in for the knobs' CCs, silent stereo out), so it gets its
 // own track / chain in Zynthian and DAWs.
 #define DISTRHO_PLUGIN_IS_SYNTH        1

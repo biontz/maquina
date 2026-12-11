@@ -78,6 +78,22 @@ inline void fillParameter(const ParamDef &d, Parameter &p)
 
 inline bool isOutputKind(ParamKind k) { return k == kPkOutFloat || k == kPkOutInt; }
 
+// Port groups: each group is one page of up to 8 controls of tools/pages.py
+// CV_PAGES (Machinista, Bitwig's CLAP pages, the Push on Zynthian), so
+// Zynthian's screens of 4 come in pairs that a Push driver packs back into
+// that page. Read-only readouts go in a last group (Status).
+struct ParamGroupDef {
+    const char *name;
+    const char *symbol;
+};
+
+inline void fillPortGroup(const ParamGroupDef *groups, uint32_t count, uint32_t groupId, PortGroup &g)
+{
+    if (groupId >= count) return;
+    g.name = groups[groupId].name;
+    g.symbol = groups[groupId].symbol;
+}
+
 inline int clampInt(float v, int lo, int hi)
 {
     const int i = int(v < 0.f ? v - 0.5f : v + 0.5f);
