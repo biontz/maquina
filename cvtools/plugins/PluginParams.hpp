@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #pragma once
 
-#include "DistrhoPlugin.hpp"
+#include "DistrhoDetails.hpp" // Parameter, ParameterEnumerationValue (plugin and UI)
 
 #include "CvSockets.hpp"
 
@@ -64,9 +64,19 @@ inline void fillParameter(const ParamDef &d, Parameter &p)
         p.enumValues.deleteLater = false;
         break;
     case kPkOutFloat: p.hints = kParameterIsOutput; break;
-    case kPkOutInt: p.hints = kParameterIsOutput | kParameterIsInteger; break;
+    case kPkOutInt:
+        p.hints = kParameterIsOutput | kParameterIsInteger;
+        if (d.menu) {
+            p.enumValues.count = int(d.max - d.min) + 1;
+            p.enumValues.restrictedMode = true;
+            p.enumValues.values = const_cast<ParameterEnumerationValue *>(d.menu);
+            p.enumValues.deleteLater = false;
+        }
+        break;
     }
 }
+
+inline bool isOutputKind(ParamKind k) { return k == kPkOutFloat || k == kPkOutInt; }
 
 inline int clampInt(float v, int lo, int hi)
 {

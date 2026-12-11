@@ -16,6 +16,7 @@
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 
@@ -78,7 +79,12 @@ public:
     CvBus &operator=(const CvBus &) = delete;
     ~CvBus() { close(); }
 
-    static const char *defaultName() { return "/maquina-cv"; }
+    // MAQUINA_CV_BUS=/name: another bus (tests, screenshots), never the rack's
+    static const char *defaultName()
+    {
+        const char *e = std::getenv("MAQUINA_CV_BUS");
+        return e && e[0] == '/' ? e : "/maquina-cv";
+    }
 
     // Open or create the bus. Not real-time safe.
     bool open(const char *name = defaultName())

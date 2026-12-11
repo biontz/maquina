@@ -13,6 +13,8 @@
 
 #include "DistrhoPlugin.hpp"
 
+#include "Params.hpp"
+
 #include "CvBus.hpp"
 #include "CvSettings.hpp"
 #include "EsOutEngine.hpp"
@@ -29,17 +31,7 @@ START_NAMESPACE_DISTRHO
 
 using namespace maquina::cv;
 
-enum Params {
-    kParamPair,
-    kParamTest,
-    kParamTestVolts,
-    // outputs (read-only)
-    kParamRole,
-    kParamFinderPair,
-    kParamWriters,
-    kParamStatus,
-    kParamCount
-};
+
 
 class EsOutPlugin : public Plugin {
 public:
@@ -73,84 +65,7 @@ protected:
     const char *getLicense() const override { return "GPL-3.0-only"; }
     uint32_t getVersion() const override { return d_version(0, 1, 0); }
 
-    void initParameter(uint32_t index, Parameter &p) override
-    {
-        switch (index) {
-        case kParamPair: {
-            p.hints = kParameterIsAutomatable | kParameterIsInteger;
-            p.name = "ES-3 Pair";
-            p.symbol = "pair";
-            p.ranges = ParameterRanges(3, 0, 3);
-            static ParameterEnumerationValue v[] = {{0, "1/2"}, {1, "3/4"}, {2, "5/6"}, {3, "7/8"}};
-            p.enumValues.count = 4;
-            p.enumValues.restrictedMode = true;
-            p.enumValues.values = v;
-            p.enumValues.deleteLater = false;
-            break;
-        }
-        case kParamTest: {
-            p.hints = kParameterIsAutomatable | kParameterIsInteger;
-            p.name = "Test";
-            p.symbol = "test";
-            p.ranges = ParameterRanges(0, 0, kNumTestModes - 1);
-            static ParameterEnumerationValue v[] = {{0, "Off"}, {1, "DC"}, {2, "Walk"}, {3, "Ramp"}, {4, "Pair finder"}, {5, "Tone"}};
-            p.enumValues.count = kNumTestModes;
-            p.enumValues.restrictedMode = true;
-            p.enumValues.values = v;
-            p.enumValues.deleteLater = false;
-            break;
-        }
-        case kParamTestVolts:
-            p.hints = kParameterIsAutomatable;
-            p.name = "Test Volts";
-            p.symbol = "test_volts";
-            p.unit = "V";
-            p.ranges = ParameterRanges(0.f, -10.f, 10.f);
-            break;
-        case kParamRole: {
-            p.hints = kParameterIsOutput | kParameterIsInteger;
-            p.name = "Role";
-            p.symbol = "role";
-            p.ranges = ParameterRanges(0, 0, 1);
-            static ParameterEnumerationValue v[] = {{0, "CV pair"}, {1, "ES-5"}};
-            p.enumValues.count = 2;
-            p.enumValues.restrictedMode = true;
-            p.enumValues.values = v;
-            p.enumValues.deleteLater = false;
-            break;
-        }
-        case kParamFinderPair: {
-            p.hints = kParameterIsOutput | kParameterIsInteger;
-            p.name = "Finder Pair";
-            p.symbol = "finder_pair";
-            p.ranges = ParameterRanges(0, 0, 4);
-            static ParameterEnumerationValue v[] = {{0, "-"}, {1, "1/2"}, {2, "3/4"}, {3, "5/6"}, {4, "7/8"}};
-            p.enumValues.count = 5;
-            p.enumValues.restrictedMode = true;
-            p.enumValues.values = v;
-            p.enumValues.deleteLater = false;
-            break;
-        }
-        case kParamWriters:
-            p.hints = kParameterIsOutput | kParameterIsInteger;
-            p.name = "Active Outputs";
-            p.symbol = "active_outputs";
-            p.ranges = ParameterRanges(0, 0, kNumSockets - 1);
-            break;
-        case kParamStatus: {
-            p.hints = kParameterIsOutput | kParameterIsInteger;
-            p.name = "Status";
-            p.symbol = "status";
-            p.ranges = ParameterRanges(0, 0, 2);
-            static ParameterEnumerationValue v[] = {{0, "OK"}, {1, "Settings errors"}, {2, "No bus"}};
-            p.enumValues.count = 3;
-            p.enumValues.restrictedMode = true;
-            p.enumValues.values = v;
-            p.enumValues.deleteLater = false;
-            break;
-        }
-        }
-    }
+    void initParameter(uint32_t index, Parameter &p) override { fillParameter(paramDef(index), p); }
 
     float getParameterValue(uint32_t index) const override
     {

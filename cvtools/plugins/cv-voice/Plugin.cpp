@@ -3,13 +3,14 @@
 // glide, gate, trigger, velocity and two mod CVs.
 //
 // Parameter pages of 8 (Push / remote pages): Outputs, Glide & tuning, Mod A/B,
-// then bend, velocity range, trigger length and the readouts.
+// then bend, velocity range, trigger length and the readouts; Env 1 / Env 2
+// (appended later) after those.
 //
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "DistrhoPlugin.hpp"
 
-#include "../PluginParams.hpp"
+#include "Params.hpp"
 #include "CvBus.hpp"
 #include "CvSettings.hpp"
 #include "CvVoiceEngine.hpp"
@@ -19,55 +20,6 @@
 START_NAMESPACE_DISTRHO
 
 using namespace maquina::cv;
-
-enum Param {
-    pPitchOut, pGateOut, pTrigOut, pVelOut, pModAOut, pModBOut, pChannel, pPriority,
-    pGlideMode, pGlideShape, pGlideTime, pRetrigger, pRootNote, pTranspose, pSemitone, pFine,
-    pModASource, pModACc, pModARange, pModASlew, pModBSource, pModBCc, pModBRange, pModBSlew,
-    pBendRange, pVelRange, pTrigLength, pPitchVolts, pGate, pConflicts,
-    pCount
-};
-
-static const ParameterEnumerationValue kChannelMenu[] = {
-    {0, "Omni"}, {1, "1"}, {2, "2"}, {3, "3"}, {4, "4"}, {5, "5"}, {6, "6"}, {7, "7"}, {8, "8"},
-    {9, "9"}, {10, "10"}, {11, "11"}, {12, "12"}, {13, "13"}, {14, "14"}, {15, "15"}, {16, "16"}};
-static const ParameterEnumerationValue kPriorityMenu[] = {{0, "Last"}, {1, "Low"}, {2, "High"}};
-static const ParameterEnumerationValue kGlideModeMenu[] = {{0, "Off"}, {1, "Always"}, {2, "Legato"}};
-static const ParameterEnumerationValue kGlideShapeMenu[] = {{0, "Linear"}, {1, "Exponential"}};
-static const ParameterEnumerationValue kModSourceMenu[] = {{0, "Mod Wheel"}, {1, "Aftertouch"}, {2, "Pitch Bend"}, {3, "Velocity"}, {4, "CC"}};
-
-static const ParamDef kDefs[pCount] = {
-    {"Pitch Out", "pitch_out", kPkSocket, 0, kNumSockets - 1, float(kEsx8CvFirst)},
-    {"Gate Out", "gate_out", kPkSocket, 0, kNumSockets - 1, float(kEs5GateFirst)},
-    {"Trigger Out", "trig_out", kPkSocket, 0, kNumSockets - 1, 0},
-    {"Velocity Out", "vel_out", kPkSocket, 0, kNumSockets - 1, 0},
-    {"Mod A Out", "mod_a_out", kPkSocket, 0, kNumSockets - 1, 0},
-    {"Mod B Out", "mod_b_out", kPkSocket, 0, kNumSockets - 1, 0},
-    {"Channel", "channel", kPkMenu, 0, 16, 0, "", kChannelMenu},
-    {"Priority", "priority", kPkMenu, 0, 2, 0, "", kPriorityMenu},
-    {"Glide Mode", "glide_mode", kPkMenu, 0, 2, 0, "", kGlideModeMenu},
-    {"Glide Shape", "glide_shape", kPkMenu, 0, 1, 0, "", kGlideShapeMenu},
-    {"Glide Time", "glide_time", kPkFloat, 1, 5000, 100, "ms", nullptr, true},
-    {"Retrigger", "retrigger", kPkBool, 0, 1, 1},
-    {"Root Note", "root_note", kPkInt, 0, 127, 48},
-    {"Transpose", "transpose", kPkInt, -4, 4, 0, "oct"},
-    {"Semitone", "semitone", kPkInt, -12, 12, 0, "st"},
-    {"Fine", "fine", kPkFloat, -100, 100, 0, "ct"},
-    {"Mod A Source", "mod_a_source", kPkMenu, 0, 4, 0, "", kModSourceMenu},
-    {"Mod A CC", "mod_a_cc", kPkInt, 0, 127, 1},
-    {"Mod A Range", "mod_a_range", kPkRange, 0, kNumMacroRanges - 1, 0},
-    {"Mod A Slew", "mod_a_slew", kPkFloat, 0, 5000, 0, "ms"},
-    {"Mod B Source", "mod_b_source", kPkMenu, 0, 4, 1, "", kModSourceMenu},
-    {"Mod B CC", "mod_b_cc", kPkInt, 0, 127, 74},
-    {"Mod B Range", "mod_b_range", kPkRange, 0, kNumMacroRanges - 1, 0},
-    {"Mod B Slew", "mod_b_slew", kPkFloat, 0, 5000, 0, "ms"},
-    {"Bend Range", "bend_range", kPkInt, 0, 24, 2, "st"},
-    {"Velocity Range", "vel_range", kPkRange, 0, kNumMacroRanges - 1, 0},
-    {"Trigger Length", "trig_length", kPkFloat, 1, 50, 5, "ms"},
-    {"Pitch", "pitch_volts", kPkOutFloat, -10, 10, 0, "V"},
-    {"Gate", "gate", kPkOutInt, 0, 1, 0},
-    {"Conflicts", "conflicts", kPkOutInt, 0, 1000000, 0},
-};
 
 class CvVoicePlugin : public Plugin {
 public:
@@ -102,13 +54,15 @@ protected:
         case pPitchVolts: return fEngine.lastPitchVolts();
         case pGate: return fEngine.gate() ? 1.f : 0.f;
         case pConflicts: return float(fBus.conflicts());
+        case pEnv1Volts: return fEngine.envVolts(0);
+        case pEnv2Volts: return fEngine.envVolts(1);
         default: return fValues[index];
         }
     }
 
     void setParameterValue(uint32_t index, float v) override
     {
-        if (index >= pPitchVolts) return;
+        if (isOutput(index)) return;
         fValues[index] = v;
         apply(index);
     }
@@ -132,6 +86,11 @@ protected:
     }
 
 private:
+    static bool isOutput(uint32_t index)
+    {
+        return index == pPitchVolts || index == pGate || index == pConflicts || index == pEnv1Volts || index == pEnv2Volts || index >= pCount;
+    }
+
     void apply(uint32_t index)
     {
         VoiceSettings &s = fEngine.s;
@@ -167,6 +126,13 @@ private:
         case pBendRange: s.bendRange = iv; break;
         case pVelRange: s.velRange = MacroRange(iv); break;
         case pTrigLength: s.trigMs = fv; break;
+        case pEnv1Out: case pEnv2Out: s.envOut[index == pEnv2Out] = iv; break;
+        case pEnv1Attack: case pEnv2Attack: s.env[index == pEnv2Attack].attackMs = fv; break;
+        case pEnv1Decay: case pEnv2Decay: s.env[index == pEnv2Decay].decayMs = fv; break;
+        case pEnv1Sustain: case pEnv2Sustain: s.env[index == pEnv2Sustain].sustain = fv * 0.01f; break;
+        case pEnv1Release: case pEnv2Release: s.env[index == pEnv2Release].releaseMs = fv; break;
+        case pEnv1Range: case pEnv2Range: s.envRange[index == pEnv2Range] = MacroRange(iv); break;
+        case pEnv1Vel: case pEnv2Vel: s.envVel[index == pEnv2Vel] = fv * 0.01f; break;
         default: break;
         }
     }

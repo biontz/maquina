@@ -12,6 +12,8 @@
 
 #include "DistrhoPlugin.hpp"
 
+#include "Params.hpp"
+
 #include "CvBus.hpp"
 #include "CvMacroEngine.hpp"
 
@@ -20,23 +22,6 @@
 START_NAMESPACE_DISTRHO
 
 using namespace maquina::cv;
-
-enum Group { kValue, kOutput, kRange, kSlew, kCc, kNumGroups };
-constexpr uint32_t kParamConflicts = kNumGroups * kMacroChannels;
-constexpr uint32_t kParamCount = kParamConflicts + 1;
-
-// The Output menu: every socket by name (hosts cannot change a menu at run time,
-// so all sockets are listed; ones your setup lacks stay silent).
-static ParameterEnumerationValue *socketMenu()
-{
-    static ParameterEnumerationValue values[kNumSockets];
-    static bool init = false;
-    if (!init) {
-        for (int s = 0; s < kNumSockets; ++s) values[s] = ParameterEnumerationValue(float(s), socketName(s).c_str());
-        init = true;
-    }
-    return values;
-}
 
 class CvMacroPlugin : public Plugin {
 public:
@@ -60,63 +45,13 @@ protected:
 
     void initParameter(uint32_t index, Parameter &p) override
     {
-        if (index == kParamConflicts) {
-            p.hints = kParameterIsOutput | kParameterIsInteger;
-            p.name = "Conflicts";
-            p.symbol = "conflicts";
-            p.ranges = ParameterRanges(0, 0, 1000000);
-            return;
-        }
-        const int g = int(index) / kMacroChannels, i = int(index) % kMacroChannels;
-        const String n(i + 1);
-        switch (g) {
-        case kValue:
-            p.hints = kParameterIsAutomatable;
-            p.name = String("Value ") + n;
-            p.symbol = String("value_") + n;
-            p.ranges = ParameterRanges(0.f, 0.f, 1.f);
-            break;
-        case kOutput:
-            p.hints = kParameterIsAutomatable | kParameterIsInteger;
-            p.name = String("Output ") + n;
-            p.symbol = String("output_") + n;
-            p.ranges = ParameterRanges(0, 0, kNumSockets - 1);
-            p.enumValues.count = kNumSockets;
-            p.enumValues.restrictedMode = true;
-            p.enumValues.values = socketMenu();
-            p.enumValues.deleteLater = false;
-            break;
-        case kRange: {
-            p.hints = kParameterIsAutomatable | kParameterIsInteger;
-            p.name = String("Range ") + n;
-            p.symbol = String("range_") + n;
-            p.ranges = ParameterRanges(0, 0, kNumMacroRanges - 1);
-            static ParameterEnumerationValue v[] = {{0, "0..5 V"}, {1, "0..10 V"}, {2, "+-5 V"}, {3, "+-10 V"}, {4, "+-2.5 V"}, {5, "0..8 V"}};
-            p.enumValues.count = kNumMacroRanges;
-            p.enumValues.restrictedMode = true;
-            p.enumValues.values = v;
-            p.enumValues.deleteLater = false;
-            break;
-        }
-        case kSlew:
-            p.hints = kParameterIsAutomatable;
-            p.name = String("Slew ") + n;
-            p.symbol = String("slew_") + n;
-            p.unit = "ms";
-            p.ranges = ParameterRanges(0.f, 0.f, 5000.f);
-            break;
-        case kCc: {
-            p.hints = kParameterIsAutomatable | kParameterIsInteger;
-            p.name = String("CC ") + n;
-            p.symbol = String("cc_") + n;
-            p.ranges = ParameterRanges(0, 0, 119);
+        fillParameter(paramDef(index), p);
+        if (index / kMacroChannels == kCc && index < kParamConflicts) {
             static ParameterEnumerationValue off[] = {{0, "Off"}};
             p.enumValues.count = 1;
             p.enumValues.restrictedMode = false;
             p.enumValues.values = off;
             p.enumValues.deleteLater = false;
-            break;
-        }
         }
     }
 

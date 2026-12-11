@@ -11,6 +11,7 @@
 #pragma once
 
 #include "CvBus.hpp"
+#include "CvEnvelope.hpp"
 #include "CvSockets.hpp"
 #include "CvWrite.hpp"
 
@@ -25,6 +26,7 @@ enum class GlideShape : int { Linear = 0, Exponential, Count }; // constant time
 enum class ModSource : int { ModWheel = 0, Aftertouch, PitchBend, Velocity, Cc, Count };
 
 constexpr int kVoiceMods = 2;
+constexpr int kVoiceEnvs = 2;
 constexpr int kNoteStack = 16;
 
 struct VoiceSettings {
@@ -51,6 +53,11 @@ struct VoiceSettings {
     float modSlewMs[kVoiceMods] = {0.f, 0.f};
     float cvGateVolts = 5.f; // level of a gate or trigger sent to a CV socket
     float trigMs = 5.f;
+    // Env 1 / Env 2: ADSR on the voice gate, scaled by Range and velocity.
+    EnvSettings env[kVoiceEnvs];
+    int envOut[kVoiceEnvs] = {kSocketOff, kSocketOff};
+    MacroRange envRange[kVoiceEnvs] = {MacroRange::Uni5, MacroRange::Uni5};
+    float envVel[kVoiceEnvs] = {0.f, 0.f}; // 0..1: how much velocity scales the envelope
 };
 
 class CvVoiceEngine {
@@ -75,6 +82,10 @@ public:
         fGliding = false;
         fJumped = true;
         fLastBend = 0.f;
+        for (int e = 0; e < kVoiceEnvs; ++e) {
+            fEnv[e].reset();
+            fEnvVolts[e] = 0.f;
+        }
     }
 
     // One MIDI message (in order of arrival).
@@ -136,6 +147,7 @@ public:
             gate = fCount > 0 || fMinGatePending;
             fMinGatePending = false;
         }
+        const bool rising = gate && !fLastGate;
         fLastGate = gate;
         const bool trig = fTrig.next(frames);
 
@@ -168,10 +180,20 @@ public:
             fOut[4 + m].follow(bus, s.modOut[m]);
             writeVolts(bus, s.modOut[m], fModVolts[m], true, s.cvGateVolts);
         }
+        for (int e = 0; e < kVoiceEnvs; ++e) {
+            const float level = fEnv[e].process(s.env[e], gate, rising, frames, sampleRate);
+            const float vel = s.envVel[e] < 0.f ? 0.f : s.envVel[e] > 1.f ? 1.f : s.envVel[e];
+            float lo, hi;
+            macroRangeVolts(s.envRange[e], lo, hi);
+            fEnvVolts[e] = lo + (hi - lo) * level * (1.f - vel + vel * fVelocity);
+            fOut[4 + kVoiceMods + e].follow(bus, s.envOut[e]);
+            writeVolts(bus, s.envOut[e], fEnvVolts[e], true, s.cvGateVolts);
+        }
         bus.heartbeat();
     }
 
     // Readouts.
+    float envVolts(int e) const { return fEnvVolts[e]; }
     float pitchVolts() const
     {
         const float semis = fPitch - float(s.rootNote) + float(s.transposeOct * 12 + s.semitone) + s.fineCents * 0.01f
@@ -324,7 +346,9 @@ private:
     float fVelVolts = 0.f, fPitchVolts = 0.f;
     float fModVolts[kVoiceMods] = {};
     bool fModPrimed[kVoiceMods] = {};
-    OutputSocket fOut[4 + kVoiceMods];
+    OutputSocket fOut[4 + kVoiceMods + kVoiceEnvs];
+    CvEnvelope fEnv[kVoiceEnvs];
+    float fEnvVolts[kVoiceEnvs] = {};
 };
 
 } // namespace maquina::cv

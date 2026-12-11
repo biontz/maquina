@@ -10,7 +10,15 @@
 #define DISTRHO_PLUGIN_BRAND_ID Mqna
 #define DISTRHO_PLUGIN_UNIQUE_ID McVo
 
+#ifndef MAQUINA_NO_UI
+#define DISTRHO_PLUGIN_HAS_UI          1
+#define DISTRHO_UI_USE_NANOVG          1
+#define DISTRHO_UI_USER_RESIZABLE      1
+#define DISTRHO_UI_DEFAULT_WIDTH       1100
+#define DISTRHO_UI_DEFAULT_HEIGHT      420
+#else
 #define DISTRHO_PLUGIN_HAS_UI          0
+#endif
 #define DISTRHO_PLUGIN_IS_RT_SAFE      1
 // An instrument (MIDI notes in, silent stereo out), so it gets its
 // own track / chain in Zynthian and DAWs.

@@ -15,12 +15,31 @@ endif
 
 FILES_DSP = Plugin.cpp
 
+# The editor (cvtools/ui/CvEditor.hpp, Graphene look from common/ui) for
+# plugins that have a UI.cpp; MAQUINA_NO_UI=true: DSP-only (Raspberry Pi).
+ifneq ($(MAQUINA_NO_UI),true)
+ifneq ($(wildcard UI.cpp),)
+FILES_UI = UI.cpp
+UI_TYPE = opengl
+CV_HAS_UI = true
+endif
+endif
+
 include $(MAQUINA_ROOT)/dpf/Makefile.plugins.mk
 
-BUILD_CXX_FLAGS += -std=gnu++17 -I$(MAQUINA_ROOT)/cvtools/common
+BUILD_CXX_FLAGS += -std=gnu++17 -I$(MAQUINA_ROOT)/cvtools/common -I$(MAQUINA_ROOT)/cvtools/ui -I$(MAQUINA_ROOT)/common
+ifeq ($(CV_HAS_UI),true)
+BUILD_CXX_FLAGS += -DMAQUINA_THEME=2 -DMAQUINA_VOICE_INDEX=-1
+else
+BUILD_CXX_FLAGS += -DMAQUINA_NO_UI
+endif
 LINK_FLAGS += -lrt -lpthread
 
-# No plugin GUI yet: hosts show their generic parameter view (Zynthian always does).
+# Zynthian / the Pi: DSP-only, hosts show their generic parameter view.
+ifeq ($(CV_HAS_UI),true)
+TARGETS ?= lv2_sep clap vst3
+else
 TARGETS ?= lv2_dsp clap vst3
+endif
 
 all: $(TARGETS)

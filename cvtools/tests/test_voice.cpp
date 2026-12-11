@@ -201,6 +201,58 @@ int main()
         CHECK(!gate(v), "all notes off");
     }
 
+    // Envelopes: attack time, decay to sustain, release, velocity, legato.
+    {
+        CvVoiceEngine v = fresh();
+        const int out = kEsx8CvFirst + 1;
+        v.s.envOut[0] = out;
+        v.s.envRange[0] = MacroRange::Uni10;
+        v.s.env[0] = {100.f, 200.f, 0.5f, 400.f};
+        block(v);
+        CHECK(reader.read(out) == 0.f, "env idle = 0 V");
+        on(v, 60, 127);
+        const int aBlocks = int(std::ceil(0.1 * sr / n)); // 38 blocks for 100 ms
+        for (int b = 0; b < aBlocks - 2; ++b) block(v);
+        CHECK(reader.read(out) > 8.f && reader.read(out) < 10.f, "attack nearly up: %g", reader.read(out));
+        block(v); block(v);
+        CHECK(reader.read(out) == 10.f || reader.read(out) > 9.9f, "attack peak after 100 ms: %g", reader.read(out));
+        for (int b = 0; b < int(0.2 * sr / n); ++b) block(v);
+        CHECK(std::fabs(reader.read(out) - 5.f) < 0.15f, "decay 98 %% to sustain after 200 ms: %g", reader.read(out));
+        for (int b = 0; b < 200; ++b) block(v);
+        CHECK(reader.read(out) == 5.f, "sustain 5 V: %g", reader.read(out));
+        float val; bool smooth;
+        reader.readSlot(out, val, smooth);
+        CHECK(smooth, "env written smooth");
+        off(v, 60);
+        for (int b = 0; b < int(0.4 * sr / n) + 1; ++b) block(v);
+        CHECK(reader.read(out) < 0.15f, "release 98 %% after 400 ms: %g", reader.read(out));
+        for (int b = 0; b < 400; ++b) block(v);
+        CHECK(reader.read(out) == 0.f, "back to 0 V");
+
+        // Velocity 100 %: half velocity -> half the sustain level.
+        v.s.envVel[0] = 1.f;
+        on(v, 60, 64);
+        for (int b = 0; b < 600; ++b) block(v);
+        CHECK(std::fabs(reader.read(out) - 5.f * 64.f / 127.f) < 1e-3f, "velocity scales: %g", reader.read(out));
+        off(v, 60);
+        for (int b = 0; b < 600; ++b) block(v);
+
+        // Retrigger off: a legato note keeps the envelope at sustain.
+        v.s.envVel[0] = 0.f;
+        v.s.retrigger = false;
+        on(v, 60);
+        for (int b = 0; b < 600; ++b) block(v);
+        on(v, 62); block(v); block(v);
+        CHECK(reader.read(out) == 5.f, "legato, retrigger off: stays at sustain %g", reader.read(out));
+        // Retrigger on: gap block, then a new attack from the sustain level (no jump to 0).
+        v.s.retrigger = true;
+        on(v, 64); block(v);
+        const float gapV = reader.read(out);
+        CHECK(gapV < 5.f && gapV > 4.f, "gap block starts release, no jump: %g", gapV);
+        block(v); block(v);
+        CHECK(reader.read(out) > gapV, "new attack rises: %g", reader.read(out));
+    }
+
     // Changing Output releases the old socket.
     {
         CvVoiceEngine v = fresh();
