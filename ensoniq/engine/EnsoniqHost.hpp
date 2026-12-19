@@ -164,6 +164,8 @@ private:
 
     std::unique_ptr<Asr10> fMachine;
     std::vector<unsigned char> fCpuCtx;
+    std::mutex fStateMx;                     // one state save at a time (owns fStateRaw)
+    std::vector<uint8_t> fStateRaw;          // reused raw copy of the machine for state saves
 
     double fSampleRate = 48000.0;
     std::atomic<bool> fBooted{false};

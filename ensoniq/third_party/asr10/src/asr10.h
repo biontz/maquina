@@ -24,6 +24,7 @@ public:
     // file, the SCSI drives stay as they are). load_state() refuses a state made with other ROMs.
     std::vector<uint8_t> save_state();
     std::vector<uint8_t> save_state_raw();                     // (the same in two steps: the copy, quick,
+    void save_state_raw(std::vector<uint8_t> &into);            //  (into a buffer that is reused: no new pages)
     static std::vector<uint8_t> pack_state(const std::vector<uint8_t> &raw);   //  and the packing, done without the machine)
     bool load_state(const std::vector<uint8_t> &data, std::string *why = nullptr);
     Asr10();

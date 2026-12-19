@@ -39,7 +39,7 @@ include $(MAQUINA_ROOT)/dpf/Makefile.plugins.mk
 
 ASR_INCLUDES := -I$(ENSONIQ_DIR)/engine -I$(ASR10_DIR)/src -I$(ASR10_DIR)/musashi
 
-BUILD_CXX_FLAGS += -std=gnu++17 $(ASR_INCLUDES)
+BUILD_CXX_FLAGS += -std=gnu++17 $(ASR_INCLUDES) $(ASR_OPT)
 ifeq ($(MAQUINA_NO_UI),true)
 BUILD_CXX_FLAGS += -DMAQUINA_NO_UI
 endif
@@ -47,7 +47,7 @@ ifeq ($(MAQUINA_STEREO_OUT),1)
 BUILD_CXX_FLAGS += -DMAQUINA_STEREO_OUT=1
 endif
 
-LINK_FLAGS += $(ENGINE_BUILD)/libensoniq.a -lpthread -lm
+LINK_FLAGS += $(ASR_OPT) $(ENGINE_BUILD)/libensoniq.a -lpthread -lm
 $(lv2) $(lv2_dsp) $(clap) $(vst3) $(jack): $(ENGINE_BUILD)/libensoniq.a
 
 ifeq ($(MAQUINA_STEREO_OUT),1)

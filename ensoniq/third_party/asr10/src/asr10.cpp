@@ -686,12 +686,19 @@ void Asr10::snap(StateIO &s) {
 }
 
 std::vector<uint8_t> Asr10::save_state_raw() {
+    std::vector<uint8_t> out;
+    save_state_raw(out);
+    return out;
+}
+void Asr10::save_state_raw(std::vector<uint8_t> &into) {
     StateIO s; s.saving = true;
+    s.out.swap(into);                       // keep the caller's capacity (pages already mapped)
+    s.out.clear();
     s.out.reserve(ram.size() + (1 << 20));
     uint64_t id = rom_id(rom); s(id);
     std::string disk = fdc.has_disk() ? fdc.path : std::string(); s(disk);
     snap(s);
-    return std::move(s.out);
+    into.swap(s.out);
 }
 std::vector<uint8_t> Asr10::pack_state(const std::vector<uint8_t> &raw) { return StateIO::pack(raw, "ASR-10"); }
 std::vector<uint8_t> Asr10::save_state() { return pack_state(save_state_raw()); }

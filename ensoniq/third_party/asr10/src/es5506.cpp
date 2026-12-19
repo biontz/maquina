@@ -188,10 +188,16 @@ void ES5506::generate_voice(Voice &v, int32_t *dest) {
         s1 = interpolate(s1, s2, accum);
         if (!(v.control & CONTROL_DIR)) accum = (accum + freqcount) & m_acc_mask;
         else accum = (accum - freqcount) & m_acc_mask;
-        apply_filters(v, s1);
+        // The OS keeps idle voices running on silent sample data. With a zero input and zero
+        // filter history every filter stage outputs exactly 0 and the history stays 0, so the
+        // filters and the volume multiplies can be skipped without changing a single bit.
+        const bool silent = (s1 | v.o1n1 | v.o2n1 | v.o2n2 | v.o3n1 | v.o3n2 | v.o4n1) == 0;
+        if (!silent) apply_filters(v, s1);
         if (v.ecount != 0) update_envelopes(v);
-        dest[0] += (int32_t)get_sample(s1, v.lvol);
-        dest[1] += (int32_t)get_sample(s1, v.rvol);
+        if (!silent) {
+            dest[0] += (int32_t)get_sample(s1, v.lvol);
+            dest[1] += (int32_t)get_sample(s1, v.rvol);
+        }
         if (!(v.control & CONTROL_DIR)) check_for_end_forward(v, accum);
         else check_for_end_reverse(v, accum);
     } else {

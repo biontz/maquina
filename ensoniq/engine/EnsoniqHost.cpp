@@ -322,6 +322,12 @@ bool EnsoniqHost::boot(double sampleRate)
 
     fMachine->fx_enabled = !fFxBypass.load(std::memory_order_relaxed);
     fErrorText.clear();
+    {   // Map the state-save buffer now (boot is not on the audio path), so the first state
+        // save in a session does not fault in ~17 MB of fresh pages while holding the CPU lock.
+        std::lock_guard<std::mutex> st(fStateMx);
+        fStateRaw.assign(fMachine->ram.size() + (4u << 20), 0);
+        fStateRaw.clear();
+    }
     fBooted.store(true, std::memory_order_relaxed);
     fSleeping.store(false, std::memory_order_relaxed);
     fSilentFrames = 0;
@@ -861,11 +867,19 @@ std::string EnsoniqHost::currentDiskPath() const
 
 std::vector<uint8_t> EnsoniqHost::saveMachineState()
 {
-    std::lock_guard<std::mutex> g(g_cpuMx);
-    if (!fMachine || !fBooted.load(std::memory_order_relaxed))
-        return {};
-    activateLocked();
-    return fMachine->save_state();
+    // Only the copy of the machine needs the CPU lock (the audio thread waits for it);
+    // the packing runs without it, so a host's state save no longer stalls audio blocks.
+    // The raw copy goes into a buffer kept between saves, so the copy under the lock
+    // does not have to map fresh memory pages (that was most of its time).
+    std::lock_guard<std::mutex> st(fStateMx);
+    {
+        std::lock_guard<std::mutex> g(g_cpuMx);
+        if (!fMachine || !fBooted.load(std::memory_order_relaxed))
+            return {};
+        activateLocked();
+        fMachine->save_state_raw(fStateRaw);
+    }
+    return Asr10::pack_state(fStateRaw);
 }
 
 bool EnsoniqHost::loadMachineState(const std::vector<uint8_t>& data)

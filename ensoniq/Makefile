@@ -16,8 +16,17 @@ OBJ := $(ENGINE_BUILD)/ensoniq
 
 ASR_INC := -I$(ASR10_DIR)/src -I$(ASR10_DIR)/musashi -I$(ASR10_DIR)/musashi/softfloat
 
-ASR_CFLAGS   := -O3 -fPIC -fvisibility=hidden -w $(ASR_INC)
-ASR_CXXFLAGS := -std=gnu++17 -O3 -fPIC -fvisibility=hidden -w $(ASR_INC)
+# Optional extra optimisation, off by default because release builds must run on any CPU:
+#   make ASR_OPT="-march=x86-64-v3 -flto=auto"     (CPUs from about 2015 on, this machine only)
+# measured on the emulator: -march=x86-64-v3 about 10 % less CPU, with -flto=auto about 20 %.
+# The same value must reach the plugin link (plugins/asr/Makefile reads ASR_OPT too).
+ASR_OPT ?=
+ifneq ($(findstring -flto,$(ASR_OPT)),)
+AR := gcc-ar
+endif
+
+ASR_CFLAGS   := -O3 -fPIC -fvisibility=hidden -w $(ASR_OPT) $(ASR_INC)
+ASR_CXXFLAGS := -std=gnu++17 -O3 -fPIC -fvisibility=hidden -w $(ASR_OPT) $(ASR_INC)
 
 MUSASHI_C := \
 	musashi/m68kcpu.c \
