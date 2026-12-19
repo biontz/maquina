@@ -98,6 +98,14 @@ int main()
                                                                     !std::strcmp(p.symbol, "rng_on") ||
                                                                     !std::strcmp(p.symbol, "sloth_on") ||
                                                                     !std::strcmp(p.symbol, "wog_on")
+                                 // Array: performance controls (freeze, input gain, MIDI pitch) never randomized
+                                 : maquina::isArray(d.voice) ? p.page == 7 || !std::strcmp(p.symbol, "freeze") ||
+                                                                   !std::strcmp(p.symbol, "in_gain") ||
+                                                                   !std::strcmp(p.symbol, "midi_pitch")
+                                 // Nebel: performance controls (freeze, input gain, MIDI pitch) never randomized
+                                 : maquina::isNebel(d.voice) ? p.page == 7 || !std::strcmp(p.symbol, "freeze") ||
+                                                                   !std::strcmp(p.symbol, "in_gain") ||
+                                                                   !std::strcmp(p.symbol, "midi_pitch")
                                  : maquina::hasChannels(d.voice)
                                      ? !std::strcmp(p.symbol, "trig_mode") || std::strstr(p.symbol, "_mute") != nullptr
                                      : p.page == 7;

@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Synced Tape Delay
+category = Delay
+tags = clean, modulated, long
+time = 58
+density = 0
+size = 127
+shape = 0
+pitch = 0
+rand_time = 24
+rand_size = 0
+rand_shape = 0
+rand_pitch = 0
+feedback = 56
+dry_wet = 58
+reverb = 32
+quality = Sunny
+stereo = 88
+source = Audio
+wt_bank = Harmonics
+seed_mode = Latched
+sync = On

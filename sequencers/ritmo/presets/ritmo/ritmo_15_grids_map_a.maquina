@@ -1,0 +1,16 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Grids Map A
+category = Grids
+tags = map mode, steady
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+mode = 1
+map_x = 20
+map_y = 70
+t1_density = 55
+t2_density = 45
+t3_density = 55
+t4_density = 25

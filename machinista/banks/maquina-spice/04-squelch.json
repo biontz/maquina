@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:spice",
+ "name": "Squelch",
+ "patches": [
+  {
+   "name": "Liquid Squelch",
+   "controls": {
+    "tune": 0,
+    "cutoff": 30,
+    "resonance": 122,
+    "env_mod": 118,
+    "decay": 48,
+    "accent": 116,
+    "waveform": 0,
+    "filter_mode": 0,
+    "slide_time": 36,
+    "accent_decay": 44,
+    "amp_sustain": 0,
+    "feedback_hpf": 88,
+    "square_drive": 78,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Chirp Resonance",
+   "controls": {
+    "tune": 0,
+    "cutoff": 60,
+    "resonance": 125,
+    "env_mod": 124,
+    "decay": 24,
+    "accent": 120,
+    "waveform": 96,
+    "filter_mode": 0,
+    "slide_time": 18,
+    "accent_decay": 32,
+    "amp_sustain": 0,
+    "feedback_hpf": 98,
+    "square_drive": 96,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  }
+ ]
+}

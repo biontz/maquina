@@ -1,0 +1,17 @@
+# Maquina Spice factory preset
+voice = spice
+name = Rubber Square Bass
+category = Bass
+tags = short, punchy, clean
+waveform = 127
+filter_mode = TB-303
+cutoff = 24
+resonance = 54
+env_mod = 52
+decay = 36
+accent = 64
+slide_time = 22
+accent_decay = 50
+amp_sustain = 0
+feedback_hpf = 65
+square_drive = 72

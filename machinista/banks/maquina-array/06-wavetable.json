@@ -1,0 +1,61 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:array",
+ "name": "Wavetable",
+ "patches": [
+  {
+   "name": "Plaits Formant Pad",
+   "controls": {
+    "time": 54,
+    "density": 30,
+    "size": 92,
+    "shape": 84,
+    "pitch": 0,
+    "rand_time": 26,
+    "rand_size": -20,
+    "rand_shape": 12,
+    "rand_pitch": -10,
+    "feedback": 42,
+    "dry_wet": 82,
+    "reverb": 76,
+    "quality": 1,
+    "freeze": 0,
+    "stereo": 98,
+    "source": 1,
+    "wt_bank": 1,
+    "seed_mode": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Plaits Crystal Keys",
+   "controls": {
+    "time": 36,
+    "density": 40,
+    "size": 72,
+    "shape": 54,
+    "pitch": 12,
+    "rand_time": 18,
+    "rand_size": -14,
+    "rand_shape": 10,
+    "rand_pitch": -12,
+    "feedback": 34,
+    "dry_wet": 64,
+    "reverb": 62,
+    "quality": 1,
+    "freeze": 0,
+    "stereo": 90,
+    "source": 1,
+    "wt_bank": 3,
+    "seed_mode": 1,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

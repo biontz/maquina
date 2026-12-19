@@ -1,0 +1,17 @@
+# Maquina Spice factory preset
+voice = spice
+name = Warehouse Acid Line
+category = Acid
+tags = dirty, punchy, bright
+waveform = 28
+filter_mode = TB-303
+cutoff = 52
+resonance = 114
+env_mod = 96
+decay = 58
+accent = 102
+slide_time = 32
+accent_decay = 48
+amp_sustain = 0
+feedback_hpf = 72
+square_drive = 92

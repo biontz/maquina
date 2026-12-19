@@ -7,12 +7,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #pragma once
 
-#define MAQUINA_THEME_SILVER303 1 // Acida, Acida FX
+#define MAQUINA_THEME_SILVER303 1 // Acida, Acida FX, Spice
 #define MAQUINA_THEME_GRAPHENE 2  // BL-101, BL-101 FX, LA-50
 #define MAQUINA_THEME_LXR 3       // Kick, Tom, Snare, Cymbal, HiHat
 #define MAQUINA_THEME_BEFACO 4    // Oneiroi, Oneiroi FX, Plethora
-#define MAQUINA_THEME_MUTABLE 5   // Klang, Klong, Klong FX, Strings
+#define MAQUINA_THEME_MUTABLE 5   // Klang, Klong, Klong FX, Strings, Array, Nebel
 #define MAQUINA_THEME_ERICA 6     // Dredrum, Aether, Aether FX
+#define MAQUINA_THEME_DARKMETAL 7 // Elektron series: dark brushed graphene + LXR red + Dredrum knobs/OLED
 
 #ifndef MAQUINA_THEME
 #if defined(MAQUINA_VOICE_INDEX) && MAQUINA_VOICE_INDEX >= 0 && MAQUINA_VOICE_INDEX <= 4 // Kick, Tom, Snare, Cymbal, HiHat
@@ -23,10 +24,12 @@
 #define MAQUINA_THEME MAQUINA_THEME_BEFACO
 #elif MAQUINA_VOICE_INDEX >= 14 && MAQUINA_VOICE_INDEX <= 16 // BL-101, BL-101 FX, LA-50
 #define MAQUINA_THEME MAQUINA_THEME_GRAPHENE
-#elif MAQUINA_VOICE_INDEX == 12 || MAQUINA_VOICE_INDEX == 13 // Acida, Acida FX
+#elif MAQUINA_VOICE_INDEX == 12 || MAQUINA_VOICE_INDEX == 13 || MAQUINA_VOICE_INDEX == 20 // Acida, Acida FX, Spice
 #define MAQUINA_THEME MAQUINA_THEME_SILVER303
-#elif (MAQUINA_VOICE_INDEX >= 9 && MAQUINA_VOICE_INDEX <= 11) || MAQUINA_VOICE_INDEX == 17 // Klang, Klong, Klong FX, Strings
+#elif (MAQUINA_VOICE_INDEX >= 9 && MAQUINA_VOICE_INDEX <= 11) || MAQUINA_VOICE_INDEX == 17 || MAQUINA_VOICE_INDEX == 21 || MAQUINA_VOICE_INDEX == 22 // Klang, Klong, Klong FX, Strings, Array, Nebel
 #define MAQUINA_THEME MAQUINA_THEME_MUTABLE
+#elif MAQUINA_VOICE_INDEX >= 23 && MAQUINA_VOICE_INDEX <= 35 // Elektron Drum / Mono series (all-in-one + single + FX)
+#define MAQUINA_THEME MAQUINA_THEME_DARKMETAL
 #else
 #error "no editor theme for this MAQUINA_VOICE_INDEX (common/ui/Theme.hpp)"
 #endif
@@ -34,14 +37,15 @@
 
 struct Rgb { int r, g, b; };
 
-enum class ThemeId { Silver303, Graphene, Lxr, Befaco, Mutable, Erica };
+enum class ThemeId { Silver303, Graphene, Lxr, Befaco, Mutable, Erica, DarkMetal };
 
 constexpr ThemeId kTheme = MAQUINA_THEME == MAQUINA_THEME_SILVER303 ? ThemeId::Silver303
                            : MAQUINA_THEME == MAQUINA_THEME_GRAPHENE ? ThemeId::Graphene
                            : MAQUINA_THEME == MAQUINA_THEME_LXR      ? ThemeId::Lxr
                            : MAQUINA_THEME == MAQUINA_THEME_BEFACO   ? ThemeId::Befaco
                            : MAQUINA_THEME == MAQUINA_THEME_MUTABLE  ? ThemeId::Mutable
-                                                                     : ThemeId::Erica;
+                           : MAQUINA_THEME == MAQUINA_THEME_DARKMETAL ? ThemeId::DarkMetal
+                                                                      : ThemeId::Erica;
 
 // a knob: value ring (inside the knob, or around it), skirt (a ring round the cap, or a
 // knurled body), cap (radial stops), pointer
@@ -179,13 +183,24 @@ constexpr Theme kLxr {
       200, 7.f, 3.f },
 };
 
+// Dark brushed graphene metal + LXR red accents + Dredrum knobs & OLED displays
+constexpr Theme kDarkMetal {
+    1100.f,
+    { 0xe0, 0x29, 0x4a }, { 0xff, 0x5a, 0x72 }, { 0xff, 0xff, 0xff },
+    { 0x5a, 0x2a, 0x33 }, { 0x3a, 0x22, 0x28 },
+    { 0x14, 0x15, 0x18 }, 8.f,
+    { 0xf2, 0xf2, 0xf2 }, { 0xff, 0x3b, 0x30 },
+    {},
+};
+
 constexpr const Theme& theme()
 {
     return kTheme == ThemeId::Silver303 ? kSilver303
-         : kTheme == ThemeId::Mutable   ? (MAQUINA_VOICE_INDEX == 17 ? kMutableStrings : kMutable)
+         : kTheme == ThemeId::Mutable   ? ((MAQUINA_VOICE_INDEX == 17 || MAQUINA_VOICE_INDEX == 21 || MAQUINA_VOICE_INDEX == 22) ? kMutableStrings : kMutable)
          : kTheme == ThemeId::Lxr       ? kLxr
          : kTheme == ThemeId::Befaco    ? kBefaco
          : kTheme == ThemeId::Erica     ? kErica
+         : kTheme == ThemeId::DarkMetal ? kDarkMetal
                                         : (MAQUINA_VOICE_INDEX == 16 ? kGrapheneLa50 : kGraphene);
 }
 

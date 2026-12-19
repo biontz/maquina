@@ -1,0 +1,17 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Boom Bap
+category = Hip Hop
+tags = laid back, swing
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 15
+branch = 3
+t2_density = 12.5
+t3_density = 50
+t3_vdepth = 45
+t3_humanize = 30
+swing = 62
+accent = 60

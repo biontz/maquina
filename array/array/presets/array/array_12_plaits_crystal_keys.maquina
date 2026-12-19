@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Plaits Crystal Keys
+category = Wavetable
+tags = bright, pitched, clean, modulated
+time = 36
+density = 40
+size = 72
+shape = 54
+pitch = 12
+rand_time = 18
+rand_size = -14
+rand_shape = 10
+rand_pitch = -12
+feedback = 34
+dry_wet = 64
+reverb = 62
+quality = Sunny
+stereo = 90
+source = Wavetable
+wt_bank = Organ
+seed_mode = Gated
+sync = Off

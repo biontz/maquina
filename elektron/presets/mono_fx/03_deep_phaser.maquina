@@ -1,0 +1,18 @@
+# Maquina preset
+voice = mono_fx
+name = Deep Phaser
+category = Phaser
+tags = modulated, metallic, dark
+em_model = FX-PHAS
+em_s1 = 84
+em_s2 = 28
+em_s3 = 76
+em_s4 = 64
+em_s5 = 92
+em_s6 = 72
+em_s7 = 84
+em_s8 = 127
+em_amp_hold = 127
+em_amp_dec = 127
+em_amp_rel = 127
+em_amp_vol = 118

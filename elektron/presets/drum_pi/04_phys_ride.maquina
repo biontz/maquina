@@ -1,0 +1,15 @@
+# Maquina preset
+voice = drum_pi
+name = Physical Ride
+category = Cymbal
+tags = metallic, bright, long
+ed_model = PI-RC
+ed_s1 = 64
+ed_s2 = 96
+ed_s3 = 72
+ed_s4 = 68
+ed_s5 = 72
+ed_s6 = 60
+ed_s7 = 56
+ed_s8 = 127
+ed_vol = 112

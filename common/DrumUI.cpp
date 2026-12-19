@@ -62,6 +62,10 @@
 #include "VoiceTables.generated.hpp"
 #include "StringsUnits.hpp" // Maquina Strings: step -> Hz / s / ct (stringmachine/strings/engine/)
 #include "AetherUnits.hpp"  // Maquina Aether / Aether FX: units & algorithm metadata
+#include "SpiceUnits.hpp"   // Maquina Spice: physical parameter readouts
+#include "ArrayUnits.hpp"   // Maquina Array: physical parameter readouts
+#include "NebelUnits.hpp"   // Maquina Nebel: mode-aware Clouds Superparasites labels & units
+#include "ElektronMachines.hpp" // Maquina Elektron series: dynamic P1..P8 hardware labels & machine info
 
 START_NAMESPACE_DISTRHO
 
@@ -458,7 +462,8 @@ struct Ctl {
     Rgb ledRgb {};
     bool led = false, bigLabel = false;
     uint8_t cols = 0; // Seg: options per row (0: all in one row)
-    uint8_t tabGroup = 0; // Aether Row 4 tab filter: 0 = always, 1 = CHAOS MOD, 2 = MOD MATRIX
+    uint8_t tabGroup = 0; // Aether / Elektron Row 4 tab filter: 0 = always, 1..4 = tab index
+    uint8_t trackGroup = 0; // Multi-track Elektron filter: 0 = always, 1..16 = active track + 1
     const char* const* segLabels = nullptr; // Seg: shown instead of the parameter's labels
     int alt = -1; // Befaco: the parameter this control edits while SHIFT is latched
     // Cluster: a row of n items (LEDs or colour dots) at xs[], picking a value of the bank
@@ -1153,6 +1158,20 @@ protected:
         const VoiceParam& p = paramAt(voiceDef(), i);
         const int iv = int(std::lround(v));
         if (maquina::isStrings(voiceDef().voice) && stringsValueText(p, iv, buf, n)) return;
+        if (maquina::isSpice(voiceDef().voice) && p.kind == ParamKind::Int &&
+            maquina::spice::formatValue(p.symbol, iv, buf, n)) return;
+        if (maquina::isArray(voiceDef().voice) && p.kind == ParamKind::Int) {
+            if (!std::strcmp(p.symbol, "time")) {
+                const int sp = findParam("sync"), sz = findParam("size");
+                if (sp >= 0 && sz >= 0 && intOf(sp) != 0 && intOf(sz) >= 127) {
+                    std::snprintf(buf, n, "%s", maquina::array_dsp::kSyncDivNames[maquina::array_dsp::timeToSyncDiv(iv)]);
+                    return;
+                }
+            }
+            if (maquina::array_dsp::formatValue(p.symbol, iv, buf, n)) return;
+        }
+        if (maquina::isNebel(voiceDef().voice) && p.kind == ParamKind::Int &&
+            maquina::nebel::formatValue(p.symbol, iv, buf, n)) return;
         if (maquina::isAether(voiceDef().voice)) {
             const int sp = findParam("sync");
             const int rp = findParam("rng_mode");
@@ -1224,6 +1243,10 @@ protected:
         if (kTheme == ThemeId::Mutable) drawMutablePanel(*this, L.panel.x, L.panel.y, L.panel.w, L.panel.h, T.panelRadius);
         if (kTheme == ThemeId::Lxr) drawLxrPanel(*this, L.panel.x, L.panel.y, L.panel.w, L.panel.h, T.panelRadius);
         if (kTheme == ThemeId::Graphene) drawGrPanel(*this, L.panel.x, L.panel.y, L.panel.w, L.panel.h, T.panelRadius);
+        if (kTheme == ThemeId::DarkMetal) {
+            ensureDmBrushTex();
+            drawDmPanel(*this, L.panel.x, L.panel.y, L.panel.w, L.panel.h, T.panelRadius, &fDmBrushTex);
+        }
         if (kTheme == ThemeId::Erica) {
             boxShadow(*this, L.panel.x, L.panel.y, L.panel.w, L.panel.h, 4, 8, 22, 180);
             beginPath();
@@ -1251,7 +1274,12 @@ protected:
         if (L.bf.used) drawBefacoPanel();
         if (L.oled.w > 0) {
             if (maquina::isAether(voiceDef().voice)) drawAetherOled();
+            else if (maquina::isElektron(voiceDef().voice)) drawElektronOled();
             else drawDredrumOled();
+        }
+        if (maquina::isElektron(voiceDef().voice)) {
+            drawElektronTrackStrip();
+            drawElektronTabStrip();
         }
         if (maquina::isAether(voiceDef().voice)) {
             drawAetherBadges();
@@ -1261,6 +1289,7 @@ protected:
         for (const Graph& g : fGraphs) drawGraph(g);
         for (const Ctl& c : fCtls) {
             if (c.tabGroup != 0 && int(c.tabGroup) != (fAetherTab + 1)) continue;
+            if (c.trackGroup != 0 && int(c.trackGroup) != (fElektronTrack + 1)) continue;
             drawCtlNew(c);
         }
         if (!L.noDrawer) drawDrawerNew();
@@ -1606,6 +1635,33 @@ protected:
             break;
         }
         case Deco::LxrBox: { // outlined section, the title on its top edge
+            if (kTheme == ThemeId::DarkMetal) {
+                // Sleek recessed matte anodized well for brushed black aluminum
+                beginPath();
+                roundedRect(d.b.x, d.b.y, d.b.w, d.b.h, 6.f);
+                fillColor(Color(0.f, 0.f, 0.f, 0.24f));
+                fill();
+                strokeColor(col({ 0x2c, 0x30, 0x38 }));
+                strokeWidth(1.f);
+                stroke();
+                if (d.text) {
+                    useFace(*this, "print");
+                    fontPx(*this, 11.5f);
+                    textLetterSpacing(11.5f * 0.08f);
+                    const float tw = textWidth(d.text);
+                    // Subtle pill backdrop behind title on top border
+                    beginPath();
+                    roundedRect(d.b.x + d.b.w * 0.5f - tw * 0.5f - 8.f, d.b.y - 7.f, tw + 16.f, 14.f, 3.f);
+                    fillColor(col({ 0x16, 0x18, 0x1c }));
+                    fill();
+                    textAlign(ALIGN_CENTER | ALIGN_MIDDLE);
+                    fillColor(col({ 0xd0, 0xd4, 0xdc }));
+                    text(d.b.x + d.b.w / 2, d.b.y, d.text, nullptr);
+                    textLetterSpacing(0);
+                    useFace(*this, "mono");
+                }
+                break;
+            }
             useFace(*this, "print");
             fontPx(*this, 12.5f);
             textLetterSpacing(12.5f * 0.06f);
@@ -1646,8 +1702,33 @@ protected:
                 useFace(*this, "mono");
                 break;
             }
-            if (kTheme == ThemeId::Erica) { // DREDRUM or AETHER / AETHER FX
+            if (kTheme == ThemeId::Erica || kTheme == ThemeId::DarkMetal) { // DREDRUM, AETHER, or ELEKTRON DARKMETAL
                 const float top = d.b.y + (d.b.h - 52) / 2;
+                if (kTheme == ThemeId::DarkMetal) {
+                    const auto ek = maquina::elektron::pluginKindForVoice(voiceDef().voice);
+                    std::string up = voiceDef().name;
+                    for (char& ch : up) ch = char(std::toupper(static_cast<unsigned char>(ch)));
+                    useFace(*this, "pixel-b");
+                    float px = 28.f;
+                    fontPx(*this, px);
+                    textLetterSpacing(px * 0.02f);
+                    if (const float tw = textWidth(up.c_str()); tw > d.b.w) {
+                        px *= d.b.w / tw;
+                        fontPx(*this, px);
+                        textLetterSpacing(px * 0.02f);
+                    }
+                    textAlign(ALIGN_LEFT | ALIGN_MIDDLE);
+                    fillColor(col({ 0xff, 0xff, 0xff }));
+                    text(d.b.x, top + 16.f, up.c_str(), nullptr);
+                    useFace(*this, "print");
+                    fontPx(*this, 10.5f);
+                    textLetterSpacing(10.5f * 0.11f);
+                    fillColor(col(T.accentText));
+                    text(d.b.x, top + 30.f + 12.f, maquina::elektron::pluginSubtitle(ek), nullptr);
+                    textLetterSpacing(0);
+                    useFace(*this, "mono");
+                    break;
+                }
                 const bool aether = maquina::isAether(voiceDef().voice);
                 const bool aetherFx = voiceDef().voice == maquina::kAetherFxVoice;
                 useFace(*this, "pixel-b");
@@ -1682,20 +1763,24 @@ protected:
                 break;
             }
             {
-            // "Acida" / BASS LINE VOICE / the smiley (mockups/acida.html)
+            // "Acida" / "Spice" / BASS LINE VOICE / the smiley (mockups/acida.html)
+            const bool spice = maquina::isSpice(voiceDef().voice);
             const float cx = d.b.x + d.b.w / 2, top = d.b.y + (d.b.h - 136) / 2;
             useFace(*this, "logo");
             fontPx(*this, 32);
             textLetterSpacing(-0.64f);
             textAlign(ALIGN_CENTER | ALIGN_MIDDLE);
             fillColor(col(T.print));
-            text(cx, top + 16, "Acida", nullptr);
+            text(cx, top + 16, spice ? "Spice" : "Acida", nullptr);
             textLetterSpacing(0);
             useFace(*this, "mono-sb");
             fontPx(*this, 9.5f);
             textLetterSpacing(9.5f * 0.12f);
             fillColor(col(T.value));
-            text(cx, top + 42, voiceDef().voice == maquina::kAcidaFxVoice ? "EFFECT CHAIN" : "BASS LINE VOICE", nullptr);
+            const char* subtitle = spice ? "DIODE ACID VOICE"
+                                 : voiceDef().voice == maquina::kAcidaFxVoice ? "EFFECT CHAIN"
+                                                                              : "BASS LINE VOICE";
+            text(cx, top + 42, subtitle, nullptr);
             textLetterSpacing(0);
             useFace(*this, "mono");
             drawSmiley(*this, cx, top + 99, voiceDef().voice == maquina::kAcidaFxVoice ? 62.f : 74.f, T.print);
@@ -1794,13 +1879,47 @@ protected:
             else { fPopup = int(c.param); fPopupHover = -1; }
             return true;
         }
+        case Ctl::ErButton: {
+            if (kTheme == ThemeId::DarkMetal) {
+                setValue(c.param, fValues[c.param] >= 0.5f ? 0.f : 1.f, true);
+                return true;
+            }
+            return false;
+        }
         default: return false;
         }
     }
 
-    // Maquina Strings: FILTER's knobs read FREQ / FEEDBACK in COMB mode
+    // Maquina Strings: FILTER's knobs read FREQ / FEEDBACK in COMB mode;
+    // Maquina Nebel: all 9 knobs re-label dynamically for Oliverb, Loop Delay, Beat Repeat, etc.
     const char* stringsLabel(const Ctl& c) const
     {
+        if (maquina::isElektron(voiceDef().voice)) {
+            const VoiceParam& vp = paramAt(voiceDef(), c.param);
+            const uint16_t loc = vp.fwPar & 0xFF;
+            if (loc >= 10 && loc < 18) {
+                const auto ek = maquina::elektron::pluginKindForVoice(voiceDef().voice);
+                int mp = -1;
+                if (maquina::isElektronMulti(voiceDef().voice)) {
+                    const int trk = int(vp.fwPar >> 8); // 1..16
+                    char ms[20];
+                    std::snprintf(ms, sizeof ms, "t%d_model", trk > 0 ? trk : (fElektronTrack + 1));
+                    mp = findParam(ms);
+                } else {
+                    mp = findParam(maquina::isElektronDrum(voiceDef().voice) ? "ed_model" : "em_model");
+                }
+                const int mIdx = mp >= 0 ? intOf(mp) : 0;
+                return maquina::elektron::machineSpec(ek, mIdx).pLabels[loc - 10];
+            }
+            return c.label;
+        }
+        if (maquina::isNebel(voiceDef().voice) && c.label) {
+            static const int modeP = findParam("mode");
+            if (modeP >= 0) {
+                const char* sym = paramAt(voiceDef(), c.param).symbol;
+                return maquina::nebel::modeKnobLabel(intOf(modeP), sym, c.label);
+            }
+        }
         if (!maquina::isStrings(voiceDef().voice) || !c.label) return c.label;
         static const int mode = findParam("filter_mode");
         if (mode < 0 || intOf(mode) != 3) return c.label;
@@ -2017,7 +2136,7 @@ protected:
             break;
         }
         case Ctl::LedButton:
-            drawLed(*this, c.ledX, c.ay, fValues[c.param] >= 0.5f, { 0x3f, 0xd3, 0x4a });
+            drawLed(*this, c.ledX, c.ay, fValues[c.param] >= 0.5f, c.led ? c.ledRgb : Rgb { 0x3f, 0xd3, 0x4a });
             drawRoundButton(*this, c.stepX, c.ay, false);
             label(c.label, c.labelX, c.ay, true, true);
             break;
@@ -2070,7 +2189,7 @@ protected:
     void lxrTouch(uint32_t param)
     {
         if (layout().oled.w > 0) {
-            if (maquina::isAether(voiceDef().voice)) {
+            if (maquina::isAether(voiceDef().voice) || maquina::isElektron(voiceDef().voice)) {
                 fAetherLast = int(param);
                 return;
             }
@@ -3227,8 +3346,405 @@ protected:
         useFace(*this, "mono");
     }
 
+    // Generate seamless 256x256 anisotropic micro-brushed anodized black aluminum GPU texture once
+    void ensureDmBrushTex()
+    {
+        if (fDmBrushTex.isValid()) return;
+        constexpr int W = 256, H = 256;
+        std::vector<uint8_t> rgba(size_t(W) * H * 4);
+        uint32_t rng = 0x9e3779b9u;
+        auto nextF = [&]() -> float {
+            rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5;
+            return float(rng & 0xFFFFu) / 65535.f - 0.5f;
+        };
+        std::array<float, W> rowBuf{};
+        for (int y = 0; y < H; ++y) {
+            // Subtle row base variance + long seamless horizontal anisotropic streaks
+            const float rowBias = nextF() * 0.25f;
+            for (int x = 0; x < W; ++x) rowBuf[x] = nextF();
+            // Two circular-wrapped horizontal low-pass passes -> long fine metal brush strokes
+            for (int pass = 0; pass < 2; ++pass) {
+                float acc = rowBuf[W - 1];
+                for (int x = 0; x < W * 2; ++x) {
+                    const int ix = x & (W - 1);
+                    acc = acc * 0.935f + rowBuf[ix] * 0.065f;
+                    if (x >= W) rowBuf[ix] = acc;
+                }
+            }
+            for (int x = 0; x < W; ++x) {
+                // Combine fine brush streak + ultra-subtle anodized bead grain
+                const float v = rowBias + rowBuf[x] * 2.4f + nextF() * 0.12f;
+                const int lum = std::clamp(int(128.f + v * 110.f), 0, 255);
+                const size_t off = (size_t(y) * W + size_t(x)) * 4;
+                rgba[off + 0] = uint8_t(lum);
+                rgba[off + 1] = uint8_t(lum);
+                rgba[off + 2] = uint8_t(std::min(255, lum + 4)); // cool aluminum tint
+                rgba[off + 3] = 22; // ~8.6% subtle micro-texture, zero harsh stripes
+            }
+        }
+        fDmBrushTex = createImageFromRGBA(W, H, rgba.data(),
+                                          NanoVG::IMAGE_REPEAT_X | NanoVG::IMAGE_REPEAT_Y);
+    }
+
+    // Elektron DarkMetal (brushed black aluminum + LXR red accents + Dredrum knobs & OLED)
+    void drawCtlDarkMetal(const Ctl& c)
+    {
+        const VoiceParam& vp = paramAt(voiceDef(), c.param);
+        const bool hot = fDrag == int(c.param) || fPopup == int(c.param);
+        const Rgb white { 0xf2, 0xf2, 0xf2 };
+        const Rgb redVal { 0xff, 0x3b, 0x30 };
+        const Rgb redLed { 0xff, 0x3d, 0x5a };
+        char buf[64];
+        valueText(c.param, buf, sizeof buf);
+
+        switch (c.look) {
+        case Ctl::ErKnob: {
+            const char* lbl = stringsLabel(c);
+            const bool unused = lbl && std::strcmp(lbl, "\xe2\x80\x94") == 0;
+            const uint16_t loc = vp.fwPar & 0xFF;
+            const bool isDrumV = maquina::isElektronDrum(voiceDef().voice);
+            const bool bip = !unused && (
+                (isDrumV && (loc == 23 || loc == 32)) ||                       // EQ Gain, Pan
+                (!isDrumV && (loc == 104 || loc == 106 || loc == 116 || loc == 117 || loc == 121))); // Dist, Pan, BOfs, WOfs, EQG
+            drawErKnob(*this, c.ax, c.ay, c.size, unused ? 0.f : valueFraction(c.param), hot, bip,
+                       unused ? Rgb { 0x45, 0x48, 0x50 } : (hot ? Rgb { 0xff, 0x62, 0x7c } : redLed));
+            erText(lbl ? lbl : vp.name, c.ax, c.labelY, 11.f,
+                   unused ? Rgb { 0x55, 0x58, 0x60 } : white, "print");
+            erText(unused ? "---" : buf, c.ax, c.valueY, 10.5f,
+                   unused ? Rgb { 0x48, 0x4b, 0x52 } : redVal, "pixel", ALIGN_CENTER, 0.f);
+            break;
+        }
+        case Ctl::ErButton: {
+            const bool on = fValues[c.param] >= 0.5f;
+            if (c.label) erText(c.label, c.ax, c.labelY, 10.5f, white, "print");
+            drawLxrButton(*this, c.ax, c.ay, on, false, hot);
+            erText(buf, c.ax, c.valueY, 9.5f, on ? redLed : Rgb { 0x90, 0x94, 0x9c }, "pixel", ALIGN_CENTER, 0.02f);
+            break;
+        }
+        case Ctl::LxrSel: {
+            if (c.label) erText(c.label, c.ax, c.labelY, 10.5f, white, "print");
+            drawLxrButton(*this, c.ax - c.bw / 2 - 12.5f, c.ay, false, true, false);
+            drawLxrButton(*this, c.ax + c.bw / 2 + 12.5f, c.ay, false, true, false);
+            drawErOled(*this, c.ax - c.bw / 2, c.ay - c.bh / 2, c.bw, c.bh, hot);
+            erText(buf, c.ax, c.ay + 1.f, 11.f, redLed, "pixel", ALIGN_CENTER, 0.04f);
+            break;
+        }
+        case Ctl::Window: {
+            const float x = c.ax - c.bw / 2, y = c.ay - c.bh / 2;
+            drawErOled(*this, x, y, c.bw, c.bh, hot);
+            const float fpx = std::strlen(buf) >= 7 ? 9.f : 10.f;
+            erText(buf, c.ax - 4.f, c.ay + 1.f, fpx, redLed, "pixel", ALIGN_CENTER, 0.02f);
+            const float ax = x + c.bw - 8.f;
+            beginPath();
+            moveTo(ax - 3.f, c.ay - 1.5f); lineTo(ax + 3.f, c.ay - 1.5f); lineTo(ax, c.ay + 2.5f); closePath();
+            fillColor(col(hot ? white : redLed));
+            fill();
+            if (c.label) erText(c.label, c.ax, c.labelY, 10.5f, white, "print");
+            break;
+        }
+        default: break;
+        }
+        useFace(*this, "mono");
+    }
+
+    // Dredrum-style OLED display for the Elektron DarkMetal plugins: shows active track/machine,
+    // 8-bar synthesis meter, and last-touched parameter readout
+    void drawElektronOled()
+    {
+        const Box& o = layout().oled;
+        drawErOled(*this, o.x, o.y, o.w, o.h, false);
+        const auto ek = maquina::elektron::pluginKindForVoice(voiceDef().voice);
+        const bool isDrum = maquina::isElektronDrum(voiceDef().voice);
+        const bool isMulti = maquina::isElektronMulti(voiceDef().voice);
+        int mp = -1;
+        if (isMulti) {
+            char ms[20];
+            std::snprintf(ms, sizeof ms, "t%d_model", fElektronTrack + 1);
+            mp = findParam(ms);
+        } else {
+            mp = findParam(isDrum ? "ed_model" : "em_model");
+        }
+        const int mIdx = mp >= 0 ? intOf(mp) : 0;
+        const auto& spec = maquina::elektron::machineSpec(ek, mIdx);
+
+        const Rgb white { 0xf5, 0xf5, 0xf5 };
+        const Rgb red { 0xff, 0x3d, 0x5a };
+        const Rgb dim { 0x80, 0x84, 0x8c };
+        const float lx = o.x + 14.f, rx = o.x + o.w - 14.f;
+        const float yTop = o.y + 15.f, yBot = o.y + o.h - 14.f;
+
+        // Top-left: active track + hardware machine short & full name
+        if (isMulti) {
+            char head[40];
+            if (isDrum)
+                std::snprintf(head, sizeof head, "T%02d %s %s", fElektronTrack + 1,
+                              maquina::elektron::kMdTrackNames[fElektronTrack & 15], spec.shortName);
+            else
+                std::snprintf(head, sizeof head, "T%d %s", fElektronTrack + 1, spec.shortName);
+            erText(head, lx, yTop, 12.f, red, "pixel-b", ALIGN_LEFT, 0.03f);
+            erText(spec.displayName, lx + 168.f, yTop, 10.f, dim, "pixel", ALIGN_LEFT, 0.02f);
+        } else {
+            erText(spec.shortName, lx, yTop, 13.f, red, "pixel-b", ALIGN_LEFT, 0.04f);
+            erText(spec.displayName, lx + 112.f, yTop, 10.5f, dim, "pixel", ALIGN_LEFT, 0.03f);
+        }
+
+        // Top-right: voice / bus / FX mode badge
+        const char* badge = "DRUM";
+        if (voiceDef().voice == maquina::kDrumFxVoice || voiceDef().voice == maquina::kMonoFxVoice) {
+            badge = "STEREO FX";
+        } else if (voiceDef().voice == maquina::kDrumAllVoice) {
+            char os[16];
+            std::snprintf(os, sizeof os, "t%d_out", fElektronTrack + 1);
+            const int op = findParam(os);
+            static const char* const kOutNames[7] = { "OUT AB", "OUT A", "OUT B", "OUT C", "OUT D", "OUT E", "OUT F" };
+            badge = kOutNames[(op >= 0 ? intOf(op) : 0) % 7];
+        } else if (voiceDef().voice == maquina::kMonoAllVoice) {
+            const int vp = findParam("mm_voicing");
+            badge = (vp >= 0 && intOf(vp) != 0) ? "POLY-6" : "MULTI 6";
+        } else if (!isDrum) {
+            const int vp = findParam("em_voicing");
+            badge = (vp >= 0 && intOf(vp) != 0) ? "POLY-6" : "MONO";
+        } else {
+            const int kp = findParam("ed_key_track");
+            badge = (kp >= 0 && intOf(kp) != 0) ? "KEY TRK" : "TRIG";
+        }
+        erText(badge, rx, yTop, 10.f, white, "pixel", ALIGN_RIGHT, 0.04f);
+
+        // Middle: 8 live synthesis P1..P8 pixel bars
+        const float barY0 = o.y + 30.f, barH = o.h - 58.f;
+        const float barW = (o.w - 28.f) / 8.f;
+        for (int i = 0; i < 8; ++i) {
+            char sym[20];
+            if (isMulti) std::snprintf(sym, sizeof sym, "t%d_s%d", fElektronTrack + 1, i + 1);
+            else         std::snprintf(sym, sizeof sym, isDrum ? "ed_s%d" : "em_s%d", i + 1);
+            const int p = findParam(sym);
+            const float f = p >= 0 ? valueFraction(uint32_t(p)) : 0.f;
+            const bool unused = std::strcmp(spec.pLabels[i], "\xe2\x80\x94") == 0;
+            const float bx = lx + float(i) * barW + 4.f;
+            const float bw = barW - 8.f;
+            beginPath();
+            rect(bx, barY0, bw, barH);
+            fillColor(col({ 0x16, 0x16, 0x1a }));
+            fill();
+            if (!unused && f > 0.005f) {
+                const float fh = std::max(2.f, barH * f);
+                beginPath();
+                rect(bx + 1.f, barY0 + barH - fh, bw - 2.f, fh);
+                fillColor(col(p == fAetherLast ? white : red));
+                fill();
+            }
+        }
+
+        // Bottom: last-touched parameter & value
+        char defSym[20];
+        if (isMulti) std::snprintf(defSym, sizeof defSym, "t%d_s1", fElektronTrack + 1);
+        else         std::snprintf(defSym, sizeof defSym, "%s", isDrum ? "ed_s1" : "em_s1");
+        const int showP = (fAetherLast >= 0 && fAetherLast < int(maquina::numAllParams(voiceDef())))
+                              ? fAetherLast
+                              : findParam(defSym);
+        if (showP >= 0) {
+            const VoiceParam& svp = paramAt(voiceDef(), uint32_t(showP));
+            const char* lbl = svp.name;
+            const uint16_t loc = svp.fwPar & 0xFF;
+            if (loc >= 10 && loc < 18) lbl = spec.pLabels[loc - 10];
+            char vbuf[48];
+            valueText(uint32_t(showP), vbuf, sizeof vbuf);
+            char line[80];
+            std::snprintf(line, sizeof line, "%s : %s", lbl, vbuf);
+            erText(line, lx, yBot, 10.5f, white, "pixel", ALIGN_LEFT, 0.03f);
+        }
+        erText(isDrum ? "OS 1.63" : "OS 1.32B", rx, yBot, 10.f, dim, "pixel", ALIGN_RIGHT, 0.04f);
+        useFace(*this, "mono");
+    }
+
+    // Track selector strip for All-in-One Maquina Drum (16 pads + TRIG) and Maquina Mono (6 tracks)
+    int elektronTrackCount() const
+    {
+        if (voiceDef().voice == maquina::kDrumAllVoice) return 16;
+        if (voiceDef().voice == maquina::kMonoAllVoice) return 6;
+        return 0;
+    }
+
+    Box elektronTrackBox(int idx) const
+    {
+        const Layout& L = layout();
+        const float x0 = L.panel.x + 22.f;
+        const float innerW = L.panel.w - 44.f;
+        const float y = L.oled.y + L.oled.h + 14.f;
+        const float h = 38.f;
+        const int n = elektronTrackCount();
+        if (n == 16) {
+            // 16 track pads + 1 red TRIG audition button on the right
+            const float trigW = 64.f, gap = 4.f;
+            const float padsW = innerW - trigW - 10.f;
+            const float pw = (padsW - gap * 15.f) / 16.f;
+            if (idx == 16) return { x0 + padsW + 10.f, y, trigW, h }; // TRIG button
+            return { x0 + float(idx) * (pw + gap), y, pw, h };
+        }
+        const float gap = 8.f;
+        const float pw = (innerW - gap * 5.f) / 6.f;
+        return { x0 + float(idx) * (pw + gap), y, pw, h };
+    }
+
+    void drawElektronTrackStrip()
+    {
+        const int n = elektronTrackCount();
+        if (n == 0) return;
+        const bool isDrumAll = (n == 16);
+        const auto ek = maquina::elektron::pluginKindForVoice(voiceDef().voice);
+
+        for (int i = 0; i < n; ++i) {
+            const Box b = elektronTrackBox(i);
+            const bool sel = (i == fElektronTrack);
+            char ms[20], us[20];
+            std::snprintf(ms, sizeof ms, "t%d_model", i + 1);
+            std::snprintf(us, sizeof us, "t%d_mute", i + 1);
+            const int mp = findParam(ms), up = findParam(us);
+            const int mIdx = mp >= 0 ? intOf(mp) : 0;
+            const bool muted = up >= 0 && intOf(up) != 0;
+            const bool active = mIdx > 0;
+
+            beginPath();
+            roundedRect(b.x, b.y, b.w, b.h, 4.f);
+            fillColor(col(sel ? Rgb { 0x2a, 0x16, 0x1b } : (muted ? Rgb { 0x14, 0x15, 0x18 } : Rgb { 0x19, 0x1b, 0x20 })));
+            fill();
+            strokeColor(col(sel ? Rgb { 0xff, 0x3d, 0x5a } : Rgb { 0x2e, 0x32, 0x3b }));
+            strokeWidth(sel ? 1.6f : 1.f);
+            stroke();
+
+            // Active / Muted status LED dot
+            beginPath();
+            circle(b.x + b.w - 7.f, b.y + 7.f, 2.5f);
+            fillColor(col(muted ? Rgb { 0x55, 0x20, 0x26 } : (active ? Rgb { 0xff, 0x3d, 0x5a } : Rgb { 0x30, 0x34, 0x3c })));
+            fill();
+
+            if (isDrumAll) {
+                char num[8];
+                std::snprintf(num, sizeof num, "%02d", i + 1);
+                erText(num, b.x + b.w * 0.5f - 2.f, b.y + 12.f, 9.5f,
+                       sel ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0x90, 0x95, 0xa0 }, "pixel", ALIGN_CENTER, 0.02f);
+                erText(maquina::elektron::kMdTrackNames[i], b.x + b.w * 0.5f, b.y + 27.f, 10.f,
+                       muted ? Rgb { 0x60, 0x38, 0x3e } : (sel ? Rgb { 0xff, 0x4c, 0x66 } : (active ? Rgb { 0xd8, 0xdc, 0xe4 } : Rgb { 0x54, 0x58, 0x62 })),
+                       "pixel-b", ALIGN_CENTER, 0.02f);
+            } else {
+                const auto& spec = maquina::elektron::machineSpec(ek, mIdx);
+                char hdr[32];
+                std::snprintf(hdr, sizeof hdr, "T%d · %s", i + 1, spec.shortName);
+                erText(hdr, b.x + b.w * 0.5f - 4.f, b.y + 14.f, 10.5f,
+                       muted ? Rgb { 0x66, 0x3a, 0x40 } : (sel ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0xd0, 0xd4, 0xdc }),
+                       "pixel-b", ALIGN_CENTER, 0.02f);
+                erText(muted ? "MUTED" : spec.displayName, b.x + b.w * 0.5f, b.y + 28.f, 8.5f,
+                       sel ? Rgb { 0xff, 0x4c, 0x66 } : Rgb { 0x76, 0x7c, 0x86 }, "pixel", ALIGN_CENTER, 0.02f);
+            }
+        }
+
+        if (isDrumAll) {
+            const Box tb = elektronTrackBox(16);
+            beginPath();
+            roundedRect(tb.x, tb.y, tb.w, tb.h, 4.f);
+            fillColor(col({ 0x8c, 0x18, 0x2c }));
+            fill();
+            strokeColor(col({ 0xff, 0x4a, 0x66 }));
+            strokeWidth(1.4f);
+            stroke();
+            erText("TRIG", tb.x + tb.w * 0.5f, tb.y + tb.h * 0.5f + 1.f, 11.f,
+                   { 0xff, 0xff, 0xff }, "pixel-b", ALIGN_CENTER, 0.05f);
+        }
+        useFace(*this, "mono");
+    }
+
+    bool elektronTrackClick(float x, float y, uint button, bool shift)
+    {
+        const int n = elektronTrackCount();
+        if (n == 0) return false;
+        if (n == 16 && elektronTrackBox(16).hit(x, y)) {
+#if DISTRHO_PLUGIN_WANT_MIDI_INPUT
+            sendNote(0, uint8_t(36 + fElektronTrack), 115);
+#endif
+            return true;
+        }
+        for (int i = 0; i < n; ++i) {
+            if (elektronTrackBox(i).hit(x, y)) {
+                if (button == 3 || shift) {
+                    char us[20];
+                    std::snprintf(us, sizeof us, "t%d_mute", i + 1);
+                    const int up = findParam(us);
+                    if (up >= 0) setValue(uint32_t(up), fValues[up] >= 0.5f ? 0.f : 1.f, true);
+                } else {
+                    fElektronTrack = i;
+                    fPopup = -1;
+                    fAetherLast = -1;
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    int elektronTabCount() const
+    {
+        if (voiceDef().voice == maquina::kDrumFxVoice || voiceDef().voice == maquina::kDrumAllVoice ||
+            maquina::isElektronMono(voiceDef().voice)) return 4;
+        return 0;
+    }
+
+    Box elektronTabBox(int idx) const
+    {
+        const Layout& L = layout();
+        const float x0 = L.panel.x + 22.f + 12.f;
+        // Tab bar sits inside the top of the bottom LxrBox
+        float boxY = 0.f;
+        for (const Deco& d : L.decos)
+            if (d.kind == Deco::LxrBox && d.b.y > boxY) boxY = d.b.y;
+        const float tw = 112.f, th = 20.f, gap = 8.f;
+        return { x0 + float(idx) * (tw + gap), boxY + 9.f, tw, th };
+    }
+
+    void drawElektronTabStrip()
+    {
+        const int n = elektronTabCount();
+        if (n == 0) return;
+        const bool drumFx = (voiceDef().voice == maquina::kDrumFxVoice || voiceDef().voice == maquina::kDrumAllVoice);
+        static const char* const kDrumFxTabs[4] = { "DELAY", "REVERB", "MASTER EQ", "DYNAMIX" };
+        static const char* const kMonoTabs[4] = { "EFFECTS", "LFO 1", "LFO 2", "LFO 3" };
+        const char* const* names = drumFx ? kDrumFxTabs : kMonoTabs;
+        for (int i = 0; i < n; ++i) {
+            const Box b = elektronTabBox(i);
+            const bool on = (fAetherTab == i);
+            beginPath();
+            roundedRect(b.x, b.y, b.w, b.h, 3.f);
+            fillColor(col(on ? Rgb { 0x2c, 0x14, 0x1a } : Rgb { 0x16, 0x18, 0x1c }));
+            fill();
+            strokeColor(col(on ? Rgb { 0xff, 0x3d, 0x5a } : Rgb { 0x3a, 0x3e, 0x46 }));
+            strokeWidth(1.f);
+            stroke();
+            // LXR red status dot on left
+            beginPath();
+            circle(b.x + 10.f, b.y + b.h * 0.5f, 3.f);
+            fillColor(col(on ? Rgb { 0xff, 0x3d, 0x5a } : Rgb { 0x3c, 0x40, 0x48 }));
+            fill();
+            erText(names[i], b.x + 18.f + (b.w - 22.f) * 0.5f, b.y + b.h * 0.5f + 0.5f, 9.5f,
+                   on ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0x90, 0x94, 0x9c }, "pixel", ALIGN_CENTER, 0.03f);
+        }
+        useFace(*this, "mono");
+    }
+
+    bool elektronTabClick(float x, float y)
+    {
+        const int n = elektronTabCount();
+        for (int i = 0; i < n; ++i) {
+            if (elektronTabBox(i).hit(x, y)) {
+                fAetherTab = i;
+                fPopup = -1;
+                return true;
+            }
+        }
+        return false;
+    }
+
     void drawCtlNew(const Ctl& c)
     {
+        if (kTheme == ThemeId::DarkMetal) { drawCtlDarkMetal(c); return; }
         if (kTheme == ThemeId::Erica) { drawCtlErica(c); return; }
         if (kTheme == ThemeId::Befaco) { drawCtlBefaco(c); return; }
         if (kTheme == ThemeId::Mutable) { drawCtlMutable(c); return; }
@@ -5968,6 +6484,7 @@ protected:
     {
         for (const Ctl& c : fCtls) {
             if (c.tabGroup != 0 && int(c.tabGroup) != (fAetherTab + 1)) continue;
+            if (c.trackGroup != 0 && int(c.trackGroup) != (fElektronTrack + 1)) continue;
             if (x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h) return &c;
         }
         return nullptr;
@@ -6194,6 +6711,11 @@ protected:
         }
 
         if (kTheme == ThemeId::Lxr && lxrStripClick(x, y)) { repaint(); return true; }
+        if (kTheme == ThemeId::DarkMetal &&
+            (elektronTrackClick(x, y, ev.button, (ev.mod & kModifierShift) != 0) || elektronTabClick(x, y))) {
+            repaint();
+            return true;
+        }
         fClickTime = ev.time;
         if (kTheme == ThemeId::Befaco && bfClick(x, y)) return true;
         const Ctl* c = ctlAt(x, y);
@@ -6482,6 +7004,8 @@ private:
         return (e && std::strcmp(e, "1") == 0) ? 1 : 0;
     }();                          // Aether Synth Row 4 tab: 0 = CHAOS MOD, 1 = MOD MATRIX
     int fAetherResetHover = -1;   // hovered M1..M4 reset button (-1 = none)
+    int fElektronTrack = 0;       // All-in-One Elektron active track (0..15 Drum, 0..5 Mono)
+    NanoImage fDmBrushTex;        // seamless 256x256 GPU micro-brushed anodized aluminum texture
     bool fFooterHover = false;       // hovered "by modular voyage" panel footer link
     int fPleSel = 0;              // Plethora (new look): the program display's channel (A / B)
     bool fPleBank = false;        //   bank mode (PROGRAM held)

@@ -1,0 +1,17 @@
+# Maquina Spice factory preset
+voice = spice
+name = Hollow Square 303
+category = Acid
+tags = short, punchy, dark
+waveform = 127
+filter_mode = TB-303
+cutoff = 42
+resonance = 104
+env_mod = 76
+decay = 44
+accent = 78
+slide_time = 28
+accent_decay = 52
+amp_sustain = 0
+feedback_hpf = 80
+square_drive = 86

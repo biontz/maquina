@@ -1,0 +1,22 @@
+# Maquina preset
+voice = mono_fm
+name = FM+ Rubber Bass
+category = Bass
+tags = punchy, metallic, dark
+em_model = FM+-DYN
+em_voicing = Mono
+em_s1 = 32
+em_s2 = 32
+em_s3 = 76
+em_s4 = 54
+em_s5 = 42
+em_s6 = 36
+em_s7 = 32
+em_s8 = 118
+em_amp_atk = 0
+em_amp_hold = 10
+em_amp_dec = 48
+em_amp_rel = 20
+em_amp_dist = 82
+em_flt_base = 0
+em_flt_wdth = 84

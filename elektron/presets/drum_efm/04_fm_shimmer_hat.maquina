@@ -1,0 +1,15 @@
+# Maquina preset
+voice = drum_efm
+name = FM Shimmer Hat
+category = Hat
+tags = metallic, bright, modulated
+ed_model = EFM-HH
+ed_s1 = 74
+ed_s2 = 44
+ed_s3 = 32
+ed_s4 = 68
+ed_s5 = 102
+ed_s6 = 92
+ed_s7 = 60
+ed_s8 = 62
+ed_vol = 112

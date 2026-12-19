@@ -17,7 +17,7 @@
 #include "fonts/Inter/Inter-ExtraBold.subset.ttf.hpp"
 #include "fonts/Inter/Inter-ExtraBoldItalic.subset.ttf.hpp"
 #endif
-#if MAQUINA_THEME == MAQUINA_THEME_ERICA
+#if MAQUINA_THEME == MAQUINA_THEME_ERICA || MAQUINA_THEME == MAQUINA_THEME_DARKMETAL
 #include "fonts/ChakraPetch/ChakraPetch-SemiBold.subset.ttf.hpp"
 #include "fonts/Silkscreen/Silkscreen-Regular.subset.ttf.hpp"
 #include "fonts/Silkscreen/Silkscreen-Bold.subset.ttf.hpp"
@@ -86,7 +86,7 @@ inline void loadThemeFonts(NanoVG& v)
     addFace(v, "print-xb", k_font_inter_extrabold, k_font_inter_extrabold_size);
     addFace(v, "logo", k_font_inter_extrabolditalic, k_font_inter_extrabolditalic_size);
 #endif
-#if MAQUINA_THEME == MAQUINA_THEME_ERICA
+#if MAQUINA_THEME == MAQUINA_THEME_ERICA || MAQUINA_THEME == MAQUINA_THEME_DARKMETAL
     addFace(v, "print", k_font_chakrapetch_semibold, k_font_chakrapetch_semibold_size);
     addFace(v, "pixel", k_font_silkscreen_regular, k_font_silkscreen_regular_size);
     addFace(v, "pixel-b", k_font_silkscreen_bold, k_font_silkscreen_bold_size);

@@ -1,0 +1,17 @@
+# Maquina Spice factory preset
+voice = spice
+name = Classic Saw Acid
+category = Acid
+tags = punchy, bright, modulated
+waveform = 0
+filter_mode = TB-303
+cutoff = 36
+resonance = 98
+env_mod = 82
+decay = 52
+accent = 86
+slide_time = 28
+accent_decay = 57
+amp_sustain = 0
+feedback_hpf = 80
+square_drive = 78

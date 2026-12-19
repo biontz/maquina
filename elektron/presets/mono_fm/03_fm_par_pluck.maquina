@@ -1,0 +1,20 @@
+# Maquina preset
+voice = mono_fm
+name = FM+ Parallel Pluck
+category = Pluck
+tags = short, bright, clean
+em_model = FM+-PAR
+em_voicing = Poly 6
+em_s1 = 32
+em_s2 = 64
+em_s3 = 60
+em_s4 = 52
+em_s5 = 48
+em_s6 = 44
+em_s7 = 64
+em_s8 = 112
+em_amp_atk = 0
+em_amp_hold = 8
+em_amp_dec = 52
+em_amp_rel = 36
+em_fx_ds = 36

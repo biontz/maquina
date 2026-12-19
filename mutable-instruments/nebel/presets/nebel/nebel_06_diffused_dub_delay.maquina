@@ -1,0 +1,18 @@
+# Maquina Nebel factory preset
+voice = nebel
+name = Diffused Dub Delay
+category = Loop Delay
+tags = dark, long, dirty, modulated
+mode = Loop Delay
+quality = 8b Stereo
+position = 68
+size = 72
+pitch = 0
+density = 74
+texture = 38
+dry_wet = 66
+stereo = 92
+feedback = 84
+reverb = 52
+reverse = Off
+sync = On

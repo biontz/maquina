@@ -1,0 +1,15 @@
+# Maquina preset
+voice = drum_pi
+name = Tight Skin Kick
+category = Kick
+tags = punchy, clean, short
+ed_model = PI-BD
+ed_s1 = 44
+ed_s2 = 64
+ed_s3 = 80
+ed_s4 = 44
+ed_s5 = 46
+ed_s6 = 36
+ed_s7 = 60
+ed_s8 = 32
+ed_vol = 118

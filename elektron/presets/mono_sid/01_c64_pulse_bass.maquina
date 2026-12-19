@@ -1,0 +1,22 @@
+# Maquina preset
+voice = mono_sid
+name = C64 Pulse Bass
+category = Bass
+tags = lo-fi, punchy, dirty
+em_voicing = Mono
+em_s1 = 2
+em_s2 = 56
+em_s3 = 36
+em_s4 = 44
+em_s5 = 0
+em_s6 = 64
+em_s7 = 0
+em_s8 = 0
+em_amp_atk = 0
+em_amp_hold = 16
+em_amp_dec = 48
+em_amp_rel = 20
+em_amp_dist = 88
+em_flt_base = 8
+em_flt_wdth = 78
+em_flt_lpq = 32

@@ -1,0 +1,14 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = House Classic
+category = House
+tags = four, offbeat hat, clap
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 25
+t3_density = 50
+t4_density = 25
+t7_density = 12.5
+swing = 54

@@ -1,0 +1,18 @@
+# Maquina Nebel factory preset
+voice = nebel
+name = Fifth Shimmer Delay
+category = Loop Delay
+tags = bright, pitched, long, modulated
+mode = Loop Delay
+quality = 16b Stereo
+position = 46
+size = 78
+pitch = 7
+density = 56
+texture = 66
+dry_wet = 62
+stereo = 100
+feedback = 70
+reverb = 64
+reverse = Off
+sync = On

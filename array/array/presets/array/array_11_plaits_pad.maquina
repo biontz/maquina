@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Plaits Formant Pad
+category = Wavetable
+tags = long, soft, pitched, modulated
+time = 54
+density = 30
+size = 92
+shape = 84
+pitch = 0
+rand_time = 26
+rand_size = -20
+rand_shape = 12
+rand_pitch = -10
+feedback = 42
+dry_wet = 82
+reverb = 76
+quality = Sunny
+stereo = 98
+source = Wavetable
+wt_bank = Formants
+seed_mode = Latched
+sync = Off

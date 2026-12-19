@@ -1,0 +1,18 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Grids Map B
+category = Grids
+tags = map mode, broken, chaos
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+mode = 1
+map_x = 75
+map_y = 30
+t1_density = 60
+t2_density = 55
+t3_density = 65
+t4_density = 30
+chaos = 35
+chaos_seed = 7

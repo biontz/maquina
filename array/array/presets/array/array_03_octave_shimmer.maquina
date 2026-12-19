@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Octave Shimmer
+category = Shimmer
+tags = long, bright, pitched, clean
+time = 44
+density = 36
+size = 80
+shape = 82
+pitch = 12
+rand_time = 24
+rand_size = -22
+rand_shape = 8
+rand_pitch = -12
+feedback = 58
+dry_wet = 78
+reverb = 82
+quality = Sunny
+stereo = 104
+source = Audio
+wt_bank = Harmonics
+seed_mode = Latched
+sync = Off

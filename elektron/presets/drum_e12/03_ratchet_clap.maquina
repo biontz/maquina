@@ -1,0 +1,16 @@
+# Maquina preset
+voice = drum_e12
+name = Ratchet Clap
+category = Clap
+tags = lo-fi, punchy, modulated
+ed_model = E12-CP
+ed_s1 = 68
+ed_s2 = 80
+ed_s3 = 20
+ed_s4 = 12
+ed_s5 = 0
+ed_s6 = 2
+ed_s7 = 28
+ed_s8 = 68
+ed_del_send = 32
+ed_vol = 115

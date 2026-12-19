@@ -1,0 +1,15 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Techno Drive
+category = Techno
+tags = four, 16th hats, clap
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 25
+t3_density = 100
+t3_vdepth = 55
+t4_density = 25
+t7_density = 12.5
+auto_fill = 2

@@ -1,0 +1,10956 @@
+{
+  "schema": 1,
+  "id": "maquina-drum",
+  "uri": "urn:maquina:drum",
+  "title": "Maquina Drum",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 9,
+      "symbol": "t1_model",
+      "name": "T1 MODEL",
+      "default": 4,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 10,
+      "symbol": "t1_lev",
+      "name": "T1 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "t1_mute",
+      "name": "T1 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "t1_out",
+      "name": "T1 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 13,
+      "symbol": "t1_s1",
+      "name": "T1 P1",
+      "default": 40,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "t1_s2",
+      "name": "T1 P2",
+      "default": 72,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "t1_s3",
+      "name": "T1 P3",
+      "default": 52,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "t1_s4",
+      "name": "T1 P4",
+      "default": 24,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "t1_s5",
+      "name": "T1 P5",
+      "default": 40,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "t1_s6",
+      "name": "T1 P6",
+      "default": 8,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "t1_s7",
+      "name": "T1 P7",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 20,
+      "symbol": "t1_s8",
+      "name": "T1 P8",
+      "default": 16,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "t1_am_d",
+      "name": "T1 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "t1_am_r",
+      "name": "T1 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 23,
+      "symbol": "t1_eq_f",
+      "name": "T1 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 24,
+      "symbol": "t1_eq_g",
+      "name": "T1 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 25,
+      "symbol": "t1_flt_b",
+      "name": "T1 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 26,
+      "symbol": "t1_flt_w",
+      "name": "T1 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 27,
+      "symbol": "t1_flt_q",
+      "name": "T1 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 28,
+      "symbol": "t1_srr",
+      "name": "T1 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 29,
+      "symbol": "t1_dist",
+      "name": "T1 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 30,
+      "symbol": "t1_vol",
+      "name": "T1 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 31,
+      "symbol": "t1_pan",
+      "name": "T1 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 32,
+      "symbol": "t1_del_send",
+      "name": "T1 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 33,
+      "symbol": "t1_rev_send",
+      "name": "T1 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 34,
+      "symbol": "t1_lfo_spd",
+      "name": "T1 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 35,
+      "symbol": "t1_lfo_dpth",
+      "name": "T1 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 36,
+      "symbol": "t1_lfo_shp",
+      "name": "T1 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 37,
+      "symbol": "t1_lfo_dest",
+      "name": "T1 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 38,
+      "symbol": "t1_lfo_w1",
+      "name": "T1 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 39,
+      "symbol": "t1_lfo_w2",
+      "name": "T1 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 40,
+      "symbol": "t1_lfo_mode",
+      "name": "T1 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 41,
+      "symbol": "t2_model",
+      "name": "T2 MODEL",
+      "default": 5,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 42,
+      "symbol": "t2_lev",
+      "name": "T2 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 43,
+      "symbol": "t2_mute",
+      "name": "T2 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 44,
+      "symbol": "t2_out",
+      "name": "T2 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 45,
+      "symbol": "t2_s1",
+      "name": "T2 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 46,
+      "symbol": "t2_s2",
+      "name": "T2 P2",
+      "default": 56,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 47,
+      "symbol": "t2_s3",
+      "name": "T2 P3",
+      "default": 36,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 48,
+      "symbol": "t2_s4",
+      "name": "T2 P4",
+      "default": 40,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 49,
+      "symbol": "t2_s5",
+      "name": "T2 P5",
+      "default": 88,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 50,
+      "symbol": "t2_s6",
+      "name": "T2 P6",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 51,
+      "symbol": "t2_s7",
+      "name": "T2 P7",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 52,
+      "symbol": "t2_s8",
+      "name": "T2 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 53,
+      "symbol": "t2_am_d",
+      "name": "T2 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 54,
+      "symbol": "t2_am_r",
+      "name": "T2 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 55,
+      "symbol": "t2_eq_f",
+      "name": "T2 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 56,
+      "symbol": "t2_eq_g",
+      "name": "T2 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 57,
+      "symbol": "t2_flt_b",
+      "name": "T2 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 58,
+      "symbol": "t2_flt_w",
+      "name": "T2 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 59,
+      "symbol": "t2_flt_q",
+      "name": "T2 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 60,
+      "symbol": "t2_srr",
+      "name": "T2 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 61,
+      "symbol": "t2_dist",
+      "name": "T2 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 62,
+      "symbol": "t2_vol",
+      "name": "T2 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 63,
+      "symbol": "t2_pan",
+      "name": "T2 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 64,
+      "symbol": "t2_del_send",
+      "name": "T2 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 65,
+      "symbol": "t2_rev_send",
+      "name": "T2 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 66,
+      "symbol": "t2_lfo_spd",
+      "name": "T2 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 67,
+      "symbol": "t2_lfo_dpth",
+      "name": "T2 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 68,
+      "symbol": "t2_lfo_shp",
+      "name": "T2 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 69,
+      "symbol": "t2_lfo_dest",
+      "name": "T2 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 70,
+      "symbol": "t2_lfo_w1",
+      "name": "T2 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 71,
+      "symbol": "t2_lfo_w2",
+      "name": "T2 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 72,
+      "symbol": "t2_lfo_mode",
+      "name": "T2 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 73,
+      "symbol": "t3_model",
+      "name": "T3 MODEL",
+      "default": 18,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 74,
+      "symbol": "t3_lev",
+      "name": "T3 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 75,
+      "symbol": "t3_mute",
+      "name": "T3 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 76,
+      "symbol": "t3_out",
+      "name": "T3 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 77,
+      "symbol": "t3_s1",
+      "name": "T3 P1",
+      "default": 56,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 78,
+      "symbol": "t3_s2",
+      "name": "T3 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 79,
+      "symbol": "t3_s3",
+      "name": "T3 P3",
+      "default": 44,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 80,
+      "symbol": "t3_s4",
+      "name": "T3 P4",
+      "default": 44,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 81,
+      "symbol": "t3_s5",
+      "name": "T3 P5",
+      "default": 40,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 82,
+      "symbol": "t3_s6",
+      "name": "T3 P6",
+      "default": 56,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 83,
+      "symbol": "t3_s7",
+      "name": "T3 P7",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 84,
+      "symbol": "t3_s8",
+      "name": "T3 P8",
+      "default": 12,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 85,
+      "symbol": "t3_am_d",
+      "name": "T3 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 86,
+      "symbol": "t3_am_r",
+      "name": "T3 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 87,
+      "symbol": "t3_eq_f",
+      "name": "T3 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 88,
+      "symbol": "t3_eq_g",
+      "name": "T3 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 89,
+      "symbol": "t3_flt_b",
+      "name": "T3 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 90,
+      "symbol": "t3_flt_w",
+      "name": "T3 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 91,
+      "symbol": "t3_flt_q",
+      "name": "T3 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 92,
+      "symbol": "t3_srr",
+      "name": "T3 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 93,
+      "symbol": "t3_dist",
+      "name": "T3 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 94,
+      "symbol": "t3_vol",
+      "name": "T3 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 95,
+      "symbol": "t3_pan",
+      "name": "T3 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 96,
+      "symbol": "t3_del_send",
+      "name": "T3 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 97,
+      "symbol": "t3_rev_send",
+      "name": "T3 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 98,
+      "symbol": "t3_lfo_spd",
+      "name": "T3 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 99,
+      "symbol": "t3_lfo_dpth",
+      "name": "T3 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 100,
+      "symbol": "t3_lfo_shp",
+      "name": "T3 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 101,
+      "symbol": "t3_lfo_dest",
+      "name": "T3 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 102,
+      "symbol": "t3_lfo_w1",
+      "name": "T3 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 103,
+      "symbol": "t3_lfo_w2",
+      "name": "T3 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 104,
+      "symbol": "t3_lfo_mode",
+      "name": "T3 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 105,
+      "symbol": "t4_model",
+      "name": "T4 MODEL",
+      "default": 27,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 106,
+      "symbol": "t4_lev",
+      "name": "T4 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 107,
+      "symbol": "t4_mute",
+      "name": "T4 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 108,
+      "symbol": "t4_out",
+      "name": "T4 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 109,
+      "symbol": "t4_s1",
+      "name": "T4 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 110,
+      "symbol": "t4_s2",
+      "name": "T4 P2",
+      "default": 84,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 111,
+      "symbol": "t4_s3",
+      "name": "T4 P3",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 112,
+      "symbol": "t4_s4",
+      "name": "T4 P4",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 113,
+      "symbol": "t4_s5",
+      "name": "T4 P5",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 114,
+      "symbol": "t4_s6",
+      "name": "T4 P6",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 115,
+      "symbol": "t4_s7",
+      "name": "T4 P7",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 116,
+      "symbol": "t4_s8",
+      "name": "T4 P8",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 117,
+      "symbol": "t4_am_d",
+      "name": "T4 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 118,
+      "symbol": "t4_am_r",
+      "name": "T4 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 119,
+      "symbol": "t4_eq_f",
+      "name": "T4 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 120,
+      "symbol": "t4_eq_g",
+      "name": "T4 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 121,
+      "symbol": "t4_flt_b",
+      "name": "T4 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 122,
+      "symbol": "t4_flt_w",
+      "name": "T4 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 123,
+      "symbol": "t4_flt_q",
+      "name": "T4 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 124,
+      "symbol": "t4_srr",
+      "name": "T4 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 125,
+      "symbol": "t4_dist",
+      "name": "T4 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 126,
+      "symbol": "t4_vol",
+      "name": "T4 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 127,
+      "symbol": "t4_pan",
+      "name": "T4 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 128,
+      "symbol": "t4_del_send",
+      "name": "T4 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 129,
+      "symbol": "t4_rev_send",
+      "name": "T4 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 130,
+      "symbol": "t4_lfo_spd",
+      "name": "T4 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 131,
+      "symbol": "t4_lfo_dpth",
+      "name": "T4 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 132,
+      "symbol": "t4_lfo_shp",
+      "name": "T4 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 133,
+      "symbol": "t4_lfo_dest",
+      "name": "T4 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 134,
+      "symbol": "t4_lfo_w1",
+      "name": "T4 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 135,
+      "symbol": "t4_lfo_w2",
+      "name": "T4 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 136,
+      "symbol": "t4_lfo_mode",
+      "name": "T4 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 137,
+      "symbol": "t5_model",
+      "name": "T5 MODEL",
+      "default": 42,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 138,
+      "symbol": "t5_lev",
+      "name": "T5 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 139,
+      "symbol": "t5_mute",
+      "name": "T5 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 140,
+      "symbol": "t5_out",
+      "name": "T5 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 141,
+      "symbol": "t5_s1",
+      "name": "T5 P1",
+      "default": 56,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 142,
+      "symbol": "t5_s2",
+      "name": "T5 P2",
+      "default": 68,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 143,
+      "symbol": "t5_s3",
+      "name": "T5 P3",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 144,
+      "symbol": "t5_s4",
+      "name": "T5 P4",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 145,
+      "symbol": "t5_s5",
+      "name": "T5 P5",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 146,
+      "symbol": "t5_s6",
+      "name": "T5 P6",
+      "default": 28,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 147,
+      "symbol": "t5_s7",
+      "name": "T5 P7",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 148,
+      "symbol": "t5_s8",
+      "name": "T5 P8",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 149,
+      "symbol": "t5_am_d",
+      "name": "T5 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 150,
+      "symbol": "t5_am_r",
+      "name": "T5 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 151,
+      "symbol": "t5_eq_f",
+      "name": "T5 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 152,
+      "symbol": "t5_eq_g",
+      "name": "T5 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 153,
+      "symbol": "t5_flt_b",
+      "name": "T5 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 154,
+      "symbol": "t5_flt_w",
+      "name": "T5 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 155,
+      "symbol": "t5_flt_q",
+      "name": "T5 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 156,
+      "symbol": "t5_srr",
+      "name": "T5 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 157,
+      "symbol": "t5_dist",
+      "name": "T5 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 158,
+      "symbol": "t5_vol",
+      "name": "T5 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 159,
+      "symbol": "t5_pan",
+      "name": "T5 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 160,
+      "symbol": "t5_del_send",
+      "name": "T5 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 161,
+      "symbol": "t5_rev_send",
+      "name": "T5 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 162,
+      "symbol": "t5_lfo_spd",
+      "name": "T5 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 163,
+      "symbol": "t5_lfo_dpth",
+      "name": "T5 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 164,
+      "symbol": "t5_lfo_shp",
+      "name": "T5 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 165,
+      "symbol": "t5_lfo_dest",
+      "name": "T5 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 166,
+      "symbol": "t5_lfo_w1",
+      "name": "T5 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 167,
+      "symbol": "t5_lfo_w2",
+      "name": "T5 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 168,
+      "symbol": "t5_lfo_mode",
+      "name": "T5 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 169,
+      "symbol": "t6_model",
+      "name": "T6 MODEL",
+      "default": 7,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 170,
+      "symbol": "t6_lev",
+      "name": "T6 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 171,
+      "symbol": "t6_mute",
+      "name": "T6 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 172,
+      "symbol": "t6_out",
+      "name": "T6 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 173,
+      "symbol": "t6_s1",
+      "name": "T6 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 174,
+      "symbol": "t6_s2",
+      "name": "T6 P2",
+      "default": 72,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 175,
+      "symbol": "t6_s3",
+      "name": "T6 P3",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 176,
+      "symbol": "t6_s4",
+      "name": "T6 P4",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 177,
+      "symbol": "t6_s5",
+      "name": "T6 P5",
+      "default": 56,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 178,
+      "symbol": "t6_s6",
+      "name": "T6 P6",
+      "default": 36,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 179,
+      "symbol": "t6_s7",
+      "name": "T6 P7",
+      "default": 52,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 180,
+      "symbol": "t6_s8",
+      "name": "T6 P8",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 181,
+      "symbol": "t6_am_d",
+      "name": "T6 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 182,
+      "symbol": "t6_am_r",
+      "name": "T6 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 183,
+      "symbol": "t6_eq_f",
+      "name": "T6 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 184,
+      "symbol": "t6_eq_g",
+      "name": "T6 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 185,
+      "symbol": "t6_flt_b",
+      "name": "T6 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 186,
+      "symbol": "t6_flt_w",
+      "name": "T6 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 187,
+      "symbol": "t6_flt_q",
+      "name": "T6 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 188,
+      "symbol": "t6_srr",
+      "name": "T6 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 189,
+      "symbol": "t6_dist",
+      "name": "T6 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 190,
+      "symbol": "t6_vol",
+      "name": "T6 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 191,
+      "symbol": "t6_pan",
+      "name": "T6 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 192,
+      "symbol": "t6_del_send",
+      "name": "T6 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 193,
+      "symbol": "t6_rev_send",
+      "name": "T6 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 194,
+      "symbol": "t6_lfo_spd",
+      "name": "T6 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 195,
+      "symbol": "t6_lfo_dpth",
+      "name": "T6 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 196,
+      "symbol": "t6_lfo_shp",
+      "name": "T6 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 197,
+      "symbol": "t6_lfo_dest",
+      "name": "T6 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 198,
+      "symbol": "t6_lfo_w1",
+      "name": "T6 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 199,
+      "symbol": "t6_lfo_w2",
+      "name": "T6 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 200,
+      "symbol": "t6_lfo_mode",
+      "name": "T6 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 201,
+      "symbol": "t7_model",
+      "name": "T7 MODEL",
+      "default": 10,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 202,
+      "symbol": "t7_lev",
+      "name": "T7 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 203,
+      "symbol": "t7_mute",
+      "name": "T7 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 204,
+      "symbol": "t7_out",
+      "name": "T7 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 205,
+      "symbol": "t7_s1",
+      "name": "T7 P1",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 206,
+      "symbol": "t7_s2",
+      "name": "T7 P2",
+      "default": 36,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 207,
+      "symbol": "t7_s3",
+      "name": "T7 P3",
+      "default": 56,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 208,
+      "symbol": "t7_s4",
+      "name": "T7 P4",
+      "default": 96,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 209,
+      "symbol": "t7_s5",
+      "name": "T7 P5",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 210,
+      "symbol": "t7_s6",
+      "name": "T7 P6",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 211,
+      "symbol": "t7_s7",
+      "name": "T7 P7",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 212,
+      "symbol": "t7_s8",
+      "name": "T7 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 213,
+      "symbol": "t7_am_d",
+      "name": "T7 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 214,
+      "symbol": "t7_am_r",
+      "name": "T7 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 215,
+      "symbol": "t7_eq_f",
+      "name": "T7 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 216,
+      "symbol": "t7_eq_g",
+      "name": "T7 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 217,
+      "symbol": "t7_flt_b",
+      "name": "T7 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 218,
+      "symbol": "t7_flt_w",
+      "name": "T7 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 219,
+      "symbol": "t7_flt_q",
+      "name": "T7 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 220,
+      "symbol": "t7_srr",
+      "name": "T7 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 221,
+      "symbol": "t7_dist",
+      "name": "T7 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 222,
+      "symbol": "t7_vol",
+      "name": "T7 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 223,
+      "symbol": "t7_pan",
+      "name": "T7 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 224,
+      "symbol": "t7_del_send",
+      "name": "T7 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 225,
+      "symbol": "t7_rev_send",
+      "name": "T7 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 226,
+      "symbol": "t7_lfo_spd",
+      "name": "T7 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 227,
+      "symbol": "t7_lfo_dpth",
+      "name": "T7 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 228,
+      "symbol": "t7_lfo_shp",
+      "name": "T7 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 229,
+      "symbol": "t7_lfo_dest",
+      "name": "T7 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 230,
+      "symbol": "t7_lfo_w1",
+      "name": "T7 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 231,
+      "symbol": "t7_lfo_w2",
+      "name": "T7 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 232,
+      "symbol": "t7_lfo_mode",
+      "name": "T7 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 233,
+      "symbol": "t8_model",
+      "name": "T8 MODEL",
+      "default": 11,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 234,
+      "symbol": "t8_lev",
+      "name": "T8 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 235,
+      "symbol": "t8_mute",
+      "name": "T8 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 236,
+      "symbol": "t8_out",
+      "name": "T8 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 237,
+      "symbol": "t8_s1",
+      "name": "T8 P1",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 238,
+      "symbol": "t8_s2",
+      "name": "T8 P2",
+      "default": 76,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 239,
+      "symbol": "t8_s3",
+      "name": "T8 P3",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 240,
+      "symbol": "t8_s4",
+      "name": "T8 P4",
+      "default": 96,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 241,
+      "symbol": "t8_s5",
+      "name": "T8 P5",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 242,
+      "symbol": "t8_s6",
+      "name": "T8 P6",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 243,
+      "symbol": "t8_s7",
+      "name": "T8 P7",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 244,
+      "symbol": "t8_s8",
+      "name": "T8 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 245,
+      "symbol": "t8_am_d",
+      "name": "T8 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 246,
+      "symbol": "t8_am_r",
+      "name": "T8 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 247,
+      "symbol": "t8_eq_f",
+      "name": "T8 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 248,
+      "symbol": "t8_eq_g",
+      "name": "T8 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 249,
+      "symbol": "t8_flt_b",
+      "name": "T8 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 250,
+      "symbol": "t8_flt_w",
+      "name": "T8 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 251,
+      "symbol": "t8_flt_q",
+      "name": "T8 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 252,
+      "symbol": "t8_srr",
+      "name": "T8 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 253,
+      "symbol": "t8_dist",
+      "name": "T8 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 254,
+      "symbol": "t8_vol",
+      "name": "T8 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 255,
+      "symbol": "t8_pan",
+      "name": "T8 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 256,
+      "symbol": "t8_del_send",
+      "name": "T8 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 257,
+      "symbol": "t8_rev_send",
+      "name": "T8 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 258,
+      "symbol": "t8_lfo_spd",
+      "name": "T8 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 259,
+      "symbol": "t8_lfo_dpth",
+      "name": "T8 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 260,
+      "symbol": "t8_lfo_shp",
+      "name": "T8 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 261,
+      "symbol": "t8_lfo_dest",
+      "name": "T8 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 262,
+      "symbol": "t8_lfo_w1",
+      "name": "T8 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 263,
+      "symbol": "t8_lfo_w2",
+      "name": "T8 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 264,
+      "symbol": "t8_lfo_mode",
+      "name": "T8 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 265,
+      "symbol": "t9_model",
+      "name": "T9 MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 266,
+      "symbol": "t9_lev",
+      "name": "T9 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 267,
+      "symbol": "t9_mute",
+      "name": "T9 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 268,
+      "symbol": "t9_out",
+      "name": "T9 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 269,
+      "symbol": "t9_s1",
+      "name": "T9 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 270,
+      "symbol": "t9_s2",
+      "name": "T9 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 271,
+      "symbol": "t9_s3",
+      "name": "T9 P3",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 272,
+      "symbol": "t9_s4",
+      "name": "T9 P4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 273,
+      "symbol": "t9_s5",
+      "name": "T9 P5",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 274,
+      "symbol": "t9_s6",
+      "name": "T9 P6",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 275,
+      "symbol": "t9_s7",
+      "name": "T9 P7",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 276,
+      "symbol": "t9_s8",
+      "name": "T9 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 277,
+      "symbol": "t9_am_d",
+      "name": "T9 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 278,
+      "symbol": "t9_am_r",
+      "name": "T9 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 279,
+      "symbol": "t9_eq_f",
+      "name": "T9 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 280,
+      "symbol": "t9_eq_g",
+      "name": "T9 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 281,
+      "symbol": "t9_flt_b",
+      "name": "T9 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 282,
+      "symbol": "t9_flt_w",
+      "name": "T9 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 283,
+      "symbol": "t9_flt_q",
+      "name": "T9 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 284,
+      "symbol": "t9_srr",
+      "name": "T9 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 285,
+      "symbol": "t9_dist",
+      "name": "T9 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 286,
+      "symbol": "t9_vol",
+      "name": "T9 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 287,
+      "symbol": "t9_pan",
+      "name": "T9 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 288,
+      "symbol": "t9_del_send",
+      "name": "T9 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 289,
+      "symbol": "t9_rev_send",
+      "name": "T9 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 290,
+      "symbol": "t9_lfo_spd",
+      "name": "T9 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 291,
+      "symbol": "t9_lfo_dpth",
+      "name": "T9 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 292,
+      "symbol": "t9_lfo_shp",
+      "name": "T9 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 293,
+      "symbol": "t9_lfo_dest",
+      "name": "T9 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 294,
+      "symbol": "t9_lfo_w1",
+      "name": "T9 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 295,
+      "symbol": "t9_lfo_w2",
+      "name": "T9 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 296,
+      "symbol": "t9_lfo_mode",
+      "name": "T9 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 297,
+      "symbol": "t10_model",
+      "name": "T10 MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 298,
+      "symbol": "t10_lev",
+      "name": "T10 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 299,
+      "symbol": "t10_mute",
+      "name": "T10 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 300,
+      "symbol": "t10_out",
+      "name": "T10 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 301,
+      "symbol": "t10_s1",
+      "name": "T10 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 302,
+      "symbol": "t10_s2",
+      "name": "T10 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 303,
+      "symbol": "t10_s3",
+      "name": "T10 P3",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 304,
+      "symbol": "t10_s4",
+      "name": "T10 P4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 305,
+      "symbol": "t10_s5",
+      "name": "T10 P5",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 306,
+      "symbol": "t10_s6",
+      "name": "T10 P6",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 307,
+      "symbol": "t10_s7",
+      "name": "T10 P7",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 308,
+      "symbol": "t10_s8",
+      "name": "T10 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 309,
+      "symbol": "t10_am_d",
+      "name": "T10 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 310,
+      "symbol": "t10_am_r",
+      "name": "T10 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 311,
+      "symbol": "t10_eq_f",
+      "name": "T10 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 312,
+      "symbol": "t10_eq_g",
+      "name": "T10 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 313,
+      "symbol": "t10_flt_b",
+      "name": "T10 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 314,
+      "symbol": "t10_flt_w",
+      "name": "T10 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 315,
+      "symbol": "t10_flt_q",
+      "name": "T10 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 316,
+      "symbol": "t10_srr",
+      "name": "T10 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 317,
+      "symbol": "t10_dist",
+      "name": "T10 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 318,
+      "symbol": "t10_vol",
+      "name": "T10 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 319,
+      "symbol": "t10_pan",
+      "name": "T10 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 320,
+      "symbol": "t10_del_send",
+      "name": "T10 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 321,
+      "symbol": "t10_rev_send",
+      "name": "T10 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 322,
+      "symbol": "t10_lfo_spd",
+      "name": "T10 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 323,
+      "symbol": "t10_lfo_dpth",
+      "name": "T10 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 324,
+      "symbol": "t10_lfo_shp",
+      "name": "T10 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 325,
+      "symbol": "t10_lfo_dest",
+      "name": "T10 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 326,
+      "symbol": "t10_lfo_w1",
+      "name": "T10 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 327,
+      "symbol": "t10_lfo_w2",
+      "name": "T10 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 328,
+      "symbol": "t10_lfo_mode",
+      "name": "T10 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 329,
+      "symbol": "t11_model",
+      "name": "T11 MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 330,
+      "symbol": "t11_lev",
+      "name": "T11 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 331,
+      "symbol": "t11_mute",
+      "name": "T11 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 332,
+      "symbol": "t11_out",
+      "name": "T11 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 333,
+      "symbol": "t11_s1",
+      "name": "T11 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 334,
+      "symbol": "t11_s2",
+      "name": "T11 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 335,
+      "symbol": "t11_s3",
+      "name": "T11 P3",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 336,
+      "symbol": "t11_s4",
+      "name": "T11 P4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 337,
+      "symbol": "t11_s5",
+      "name": "T11 P5",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 338,
+      "symbol": "t11_s6",
+      "name": "T11 P6",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 339,
+      "symbol": "t11_s7",
+      "name": "T11 P7",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 340,
+      "symbol": "t11_s8",
+      "name": "T11 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 341,
+      "symbol": "t11_am_d",
+      "name": "T11 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 342,
+      "symbol": "t11_am_r",
+      "name": "T11 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 343,
+      "symbol": "t11_eq_f",
+      "name": "T11 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 344,
+      "symbol": "t11_eq_g",
+      "name": "T11 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 345,
+      "symbol": "t11_flt_b",
+      "name": "T11 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 346,
+      "symbol": "t11_flt_w",
+      "name": "T11 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 347,
+      "symbol": "t11_flt_q",
+      "name": "T11 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 348,
+      "symbol": "t11_srr",
+      "name": "T11 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 349,
+      "symbol": "t11_dist",
+      "name": "T11 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 350,
+      "symbol": "t11_vol",
+      "name": "T11 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 351,
+      "symbol": "t11_pan",
+      "name": "T11 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 352,
+      "symbol": "t11_del_send",
+      "name": "T11 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 353,
+      "symbol": "t11_rev_send",
+      "name": "T11 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 354,
+      "symbol": "t11_lfo_spd",
+      "name": "T11 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 355,
+      "symbol": "t11_lfo_dpth",
+      "name": "T11 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 356,
+      "symbol": "t11_lfo_shp",
+      "name": "T11 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 357,
+      "symbol": "t11_lfo_dest",
+      "name": "T11 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 358,
+      "symbol": "t11_lfo_w1",
+      "name": "T11 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 359,
+      "symbol": "t11_lfo_w2",
+      "name": "T11 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 360,
+      "symbol": "t11_lfo_mode",
+      "name": "T11 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 361,
+      "symbol": "t12_model",
+      "name": "T12 MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 362,
+      "symbol": "t12_lev",
+      "name": "T12 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 363,
+      "symbol": "t12_mute",
+      "name": "T12 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 364,
+      "symbol": "t12_out",
+      "name": "T12 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 365,
+      "symbol": "t12_s1",
+      "name": "T12 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 366,
+      "symbol": "t12_s2",
+      "name": "T12 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 367,
+      "symbol": "t12_s3",
+      "name": "T12 P3",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 368,
+      "symbol": "t12_s4",
+      "name": "T12 P4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 369,
+      "symbol": "t12_s5",
+      "name": "T12 P5",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 370,
+      "symbol": "t12_s6",
+      "name": "T12 P6",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 371,
+      "symbol": "t12_s7",
+      "name": "T12 P7",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 372,
+      "symbol": "t12_s8",
+      "name": "T12 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 373,
+      "symbol": "t12_am_d",
+      "name": "T12 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 374,
+      "symbol": "t12_am_r",
+      "name": "T12 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 375,
+      "symbol": "t12_eq_f",
+      "name": "T12 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 376,
+      "symbol": "t12_eq_g",
+      "name": "T12 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 377,
+      "symbol": "t12_flt_b",
+      "name": "T12 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 378,
+      "symbol": "t12_flt_w",
+      "name": "T12 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 379,
+      "symbol": "t12_flt_q",
+      "name": "T12 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 380,
+      "symbol": "t12_srr",
+      "name": "T12 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 381,
+      "symbol": "t12_dist",
+      "name": "T12 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 382,
+      "symbol": "t12_vol",
+      "name": "T12 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 383,
+      "symbol": "t12_pan",
+      "name": "T12 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 384,
+      "symbol": "t12_del_send",
+      "name": "T12 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 385,
+      "symbol": "t12_rev_send",
+      "name": "T12 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 386,
+      "symbol": "t12_lfo_spd",
+      "name": "T12 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 387,
+      "symbol": "t12_lfo_dpth",
+      "name": "T12 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 388,
+      "symbol": "t12_lfo_shp",
+      "name": "T12 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 389,
+      "symbol": "t12_lfo_dest",
+      "name": "T12 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 390,
+      "symbol": "t12_lfo_w1",
+      "name": "T12 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 391,
+      "symbol": "t12_lfo_w2",
+      "name": "T12 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 392,
+      "symbol": "t12_lfo_mode",
+      "name": "T12 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 393,
+      "symbol": "t13_model",
+      "name": "T13 MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 394,
+      "symbol": "t13_lev",
+      "name": "T13 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 395,
+      "symbol": "t13_mute",
+      "name": "T13 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 396,
+      "symbol": "t13_out",
+      "name": "T13 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 397,
+      "symbol": "t13_s1",
+      "name": "T13 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 398,
+      "symbol": "t13_s2",
+      "name": "T13 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 399,
+      "symbol": "t13_s3",
+      "name": "T13 P3",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 400,
+      "symbol": "t13_s4",
+      "name": "T13 P4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 401,
+      "symbol": "t13_s5",
+      "name": "T13 P5",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 402,
+      "symbol": "t13_s6",
+      "name": "T13 P6",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 403,
+      "symbol": "t13_s7",
+      "name": "T13 P7",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 404,
+      "symbol": "t13_s8",
+      "name": "T13 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 405,
+      "symbol": "t13_am_d",
+      "name": "T13 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 406,
+      "symbol": "t13_am_r",
+      "name": "T13 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 407,
+      "symbol": "t13_eq_f",
+      "name": "T13 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 408,
+      "symbol": "t13_eq_g",
+      "name": "T13 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 409,
+      "symbol": "t13_flt_b",
+      "name": "T13 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 410,
+      "symbol": "t13_flt_w",
+      "name": "T13 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 411,
+      "symbol": "t13_flt_q",
+      "name": "T13 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 412,
+      "symbol": "t13_srr",
+      "name": "T13 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 413,
+      "symbol": "t13_dist",
+      "name": "T13 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 414,
+      "symbol": "t13_vol",
+      "name": "T13 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 415,
+      "symbol": "t13_pan",
+      "name": "T13 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 416,
+      "symbol": "t13_del_send",
+      "name": "T13 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 417,
+      "symbol": "t13_rev_send",
+      "name": "T13 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 418,
+      "symbol": "t13_lfo_spd",
+      "name": "T13 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 419,
+      "symbol": "t13_lfo_dpth",
+      "name": "T13 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 420,
+      "symbol": "t13_lfo_shp",
+      "name": "T13 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 421,
+      "symbol": "t13_lfo_dest",
+      "name": "T13 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 422,
+      "symbol": "t13_lfo_w1",
+      "name": "T13 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 423,
+      "symbol": "t13_lfo_w2",
+      "name": "T13 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 424,
+      "symbol": "t13_lfo_mode",
+      "name": "T13 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 425,
+      "symbol": "t14_model",
+      "name": "T14 MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 426,
+      "symbol": "t14_lev",
+      "name": "T14 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 427,
+      "symbol": "t14_mute",
+      "name": "T14 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 428,
+      "symbol": "t14_out",
+      "name": "T14 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 429,
+      "symbol": "t14_s1",
+      "name": "T14 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 430,
+      "symbol": "t14_s2",
+      "name": "T14 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 431,
+      "symbol": "t14_s3",
+      "name": "T14 P3",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 432,
+      "symbol": "t14_s4",
+      "name": "T14 P4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 433,
+      "symbol": "t14_s5",
+      "name": "T14 P5",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 434,
+      "symbol": "t14_s6",
+      "name": "T14 P6",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 435,
+      "symbol": "t14_s7",
+      "name": "T14 P7",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 436,
+      "symbol": "t14_s8",
+      "name": "T14 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 437,
+      "symbol": "t14_am_d",
+      "name": "T14 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 438,
+      "symbol": "t14_am_r",
+      "name": "T14 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 439,
+      "symbol": "t14_eq_f",
+      "name": "T14 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 440,
+      "symbol": "t14_eq_g",
+      "name": "T14 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 441,
+      "symbol": "t14_flt_b",
+      "name": "T14 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 442,
+      "symbol": "t14_flt_w",
+      "name": "T14 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 443,
+      "symbol": "t14_flt_q",
+      "name": "T14 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 444,
+      "symbol": "t14_srr",
+      "name": "T14 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 445,
+      "symbol": "t14_dist",
+      "name": "T14 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 446,
+      "symbol": "t14_vol",
+      "name": "T14 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 447,
+      "symbol": "t14_pan",
+      "name": "T14 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 448,
+      "symbol": "t14_del_send",
+      "name": "T14 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 449,
+      "symbol": "t14_rev_send",
+      "name": "T14 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 450,
+      "symbol": "t14_lfo_spd",
+      "name": "T14 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 451,
+      "symbol": "t14_lfo_dpth",
+      "name": "T14 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 452,
+      "symbol": "t14_lfo_shp",
+      "name": "T14 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 453,
+      "symbol": "t14_lfo_dest",
+      "name": "T14 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 454,
+      "symbol": "t14_lfo_w1",
+      "name": "T14 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 455,
+      "symbol": "t14_lfo_w2",
+      "name": "T14 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 456,
+      "symbol": "t14_lfo_mode",
+      "name": "T14 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 457,
+      "symbol": "t15_model",
+      "name": "T15 MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 458,
+      "symbol": "t15_lev",
+      "name": "T15 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 459,
+      "symbol": "t15_mute",
+      "name": "T15 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 460,
+      "symbol": "t15_out",
+      "name": "T15 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 461,
+      "symbol": "t15_s1",
+      "name": "T15 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 462,
+      "symbol": "t15_s2",
+      "name": "T15 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 463,
+      "symbol": "t15_s3",
+      "name": "T15 P3",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 464,
+      "symbol": "t15_s4",
+      "name": "T15 P4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 465,
+      "symbol": "t15_s5",
+      "name": "T15 P5",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 466,
+      "symbol": "t15_s6",
+      "name": "T15 P6",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 467,
+      "symbol": "t15_s7",
+      "name": "T15 P7",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 468,
+      "symbol": "t15_s8",
+      "name": "T15 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 469,
+      "symbol": "t15_am_d",
+      "name": "T15 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 470,
+      "symbol": "t15_am_r",
+      "name": "T15 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 471,
+      "symbol": "t15_eq_f",
+      "name": "T15 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 472,
+      "symbol": "t15_eq_g",
+      "name": "T15 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 473,
+      "symbol": "t15_flt_b",
+      "name": "T15 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 474,
+      "symbol": "t15_flt_w",
+      "name": "T15 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 475,
+      "symbol": "t15_flt_q",
+      "name": "T15 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 476,
+      "symbol": "t15_srr",
+      "name": "T15 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 477,
+      "symbol": "t15_dist",
+      "name": "T15 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 478,
+      "symbol": "t15_vol",
+      "name": "T15 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 479,
+      "symbol": "t15_pan",
+      "name": "T15 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 480,
+      "symbol": "t15_del_send",
+      "name": "T15 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 481,
+      "symbol": "t15_rev_send",
+      "name": "T15 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 482,
+      "symbol": "t15_lfo_spd",
+      "name": "T15 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 483,
+      "symbol": "t15_lfo_dpth",
+      "name": "T15 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 484,
+      "symbol": "t15_lfo_shp",
+      "name": "T15 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 485,
+      "symbol": "t15_lfo_dest",
+      "name": "T15 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 486,
+      "symbol": "t15_lfo_w1",
+      "name": "T15 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 487,
+      "symbol": "t15_lfo_w2",
+      "name": "T15 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 488,
+      "symbol": "t15_lfo_mode",
+      "name": "T15 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 489,
+      "symbol": "t16_model",
+      "name": "T16 MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 48,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "GND-SN"
+        ],
+        [
+          2,
+          "GND-NS"
+        ],
+        [
+          3,
+          "TRX-BD"
+        ],
+        [
+          4,
+          "TRX-B2"
+        ],
+        [
+          5,
+          "TRX-SD"
+        ],
+        [
+          6,
+          "TRX-XT"
+        ],
+        [
+          7,
+          "TRX-CP"
+        ],
+        [
+          8,
+          "TRX-RS"
+        ],
+        [
+          9,
+          "TRX-CB"
+        ],
+        [
+          10,
+          "TRX-CH"
+        ],
+        [
+          11,
+          "TRX-OH"
+        ],
+        [
+          12,
+          "TRX-CY"
+        ],
+        [
+          13,
+          "TRX-MA"
+        ],
+        [
+          14,
+          "TRX-CL"
+        ],
+        [
+          15,
+          "TRX-XC"
+        ],
+        [
+          16,
+          "EFM-BD"
+        ],
+        [
+          17,
+          "EFM-SD"
+        ],
+        [
+          18,
+          "EFM-XT"
+        ],
+        [
+          19,
+          "EFM-CP"
+        ],
+        [
+          20,
+          "EFM-RS"
+        ],
+        [
+          21,
+          "EFM-CB"
+        ],
+        [
+          22,
+          "EFM-HH"
+        ],
+        [
+          23,
+          "EFM-CY"
+        ],
+        [
+          24,
+          "E12-BD"
+        ],
+        [
+          25,
+          "E12-SD"
+        ],
+        [
+          26,
+          "E12-HT"
+        ],
+        [
+          27,
+          "E12-LT"
+        ],
+        [
+          28,
+          "E12-CP"
+        ],
+        [
+          29,
+          "E12-RS"
+        ],
+        [
+          30,
+          "E12-CB"
+        ],
+        [
+          31,
+          "E12-CH"
+        ],
+        [
+          32,
+          "E12-OH"
+        ],
+        [
+          33,
+          "E12-RC"
+        ],
+        [
+          34,
+          "E12-CC"
+        ],
+        [
+          35,
+          "E12-BR"
+        ],
+        [
+          36,
+          "E12-TA"
+        ],
+        [
+          37,
+          "E12-TR"
+        ],
+        [
+          38,
+          "E12-SH"
+        ],
+        [
+          39,
+          "E12-BC"
+        ],
+        [
+          40,
+          "PI-BD"
+        ],
+        [
+          41,
+          "PI-SD"
+        ],
+        [
+          42,
+          "PI-XT"
+        ],
+        [
+          43,
+          "PI-ML"
+        ],
+        [
+          44,
+          "PI-MA"
+        ],
+        [
+          45,
+          "PI-RS"
+        ],
+        [
+          46,
+          "PI-RC"
+        ],
+        [
+          47,
+          "PI-CC"
+        ],
+        [
+          48,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 490,
+      "symbol": "t16_lev",
+      "name": "T16 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 491,
+      "symbol": "t16_mute",
+      "name": "T16 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 492,
+      "symbol": "t16_out",
+      "name": "T16 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "C"
+        ],
+        [
+          4,
+          "D"
+        ],
+        [
+          5,
+          "E"
+        ],
+        [
+          6,
+          "F"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 493,
+      "symbol": "t16_s1",
+      "name": "T16 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 494,
+      "symbol": "t16_s2",
+      "name": "T16 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 495,
+      "symbol": "t16_s3",
+      "name": "T16 P3",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 496,
+      "symbol": "t16_s4",
+      "name": "T16 P4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 497,
+      "symbol": "t16_s5",
+      "name": "T16 P5",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 498,
+      "symbol": "t16_s6",
+      "name": "T16 P6",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 499,
+      "symbol": "t16_s7",
+      "name": "T16 P7",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 500,
+      "symbol": "t16_s8",
+      "name": "T16 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 501,
+      "symbol": "t16_am_d",
+      "name": "T16 AMD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 502,
+      "symbol": "t16_am_r",
+      "name": "T16 AMR",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 503,
+      "symbol": "t16_eq_f",
+      "name": "T16 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 504,
+      "symbol": "t16_eq_g",
+      "name": "T16 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 505,
+      "symbol": "t16_flt_b",
+      "name": "T16 FLTB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 506,
+      "symbol": "t16_flt_w",
+      "name": "T16 FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 507,
+      "symbol": "t16_flt_q",
+      "name": "T16 FLTQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 508,
+      "symbol": "t16_srr",
+      "name": "T16 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 509,
+      "symbol": "t16_dist",
+      "name": "T16 DIST",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 510,
+      "symbol": "t16_vol",
+      "name": "T16 VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 511,
+      "symbol": "t16_pan",
+      "name": "T16 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 512,
+      "symbol": "t16_del_send",
+      "name": "T16 DEL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 513,
+      "symbol": "t16_rev_send",
+      "name": "T16 REV",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 514,
+      "symbol": "t16_lfo_spd",
+      "name": "T16 LSPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 515,
+      "symbol": "t16_lfo_dpth",
+      "name": "T16 LDPT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 516,
+      "symbol": "t16_lfo_shp",
+      "name": "T16 LSHP",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 517,
+      "symbol": "t16_lfo_dest",
+      "name": "T16 LDST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 518,
+      "symbol": "t16_lfo_w1",
+      "name": "T16 LW1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 519,
+      "symbol": "t16_lfo_w2",
+      "name": "T16 LW2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 520,
+      "symbol": "t16_lfo_mode",
+      "name": "T16 LMOD",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 521,
+      "symbol": "ed_mdel_time",
+      "name": "DEL TIME",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 522,
+      "symbol": "ed_mdel_mod",
+      "name": "DEL MOD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 523,
+      "symbol": "ed_mdel_mfrq",
+      "name": "DEL MFRQ",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 524,
+      "symbol": "ed_mdel_fb",
+      "name": "DEL FB",
+      "default": 44,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 525,
+      "symbol": "ed_mdel_fltf",
+      "name": "DEL FLTF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 526,
+      "symbol": "ed_mdel_fltw",
+      "name": "DEL FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 527,
+      "symbol": "ed_mdel_mono",
+      "name": "DEL MONO",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 528,
+      "symbol": "ed_mdel_lev",
+      "name": "DEL LEV",
+      "default": 100,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 529,
+      "symbol": "ed_mrev_dvol",
+      "name": "REV DVOL",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 530,
+      "symbol": "ed_mrev_pred",
+      "name": "REV PRED",
+      "default": 16,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 531,
+      "symbol": "ed_mrev_dec",
+      "name": "REV DEC",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 532,
+      "symbol": "ed_mrev_damp",
+      "name": "REV DAMP",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 533,
+      "symbol": "ed_mrev_hpf",
+      "name": "REV HPF",
+      "default": 16,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 534,
+      "symbol": "ed_mrev_lpf",
+      "name": "REV LPF",
+      "default": 112,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 535,
+      "symbol": "ed_mrev_gate",
+      "name": "REV GATE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 536,
+      "symbol": "ed_mrev_lev",
+      "name": "REV LEV",
+      "default": 100,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 537,
+      "symbol": "ed_meq_lf",
+      "name": "MEQ LF",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 538,
+      "symbol": "ed_meq_lg",
+      "name": "MEQ LG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 539,
+      "symbol": "ed_meq_hf",
+      "name": "MEQ HF",
+      "default": 96,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 540,
+      "symbol": "ed_meq_hg",
+      "name": "MEQ HG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 541,
+      "symbol": "ed_meq_pf",
+      "name": "MEQ PF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 542,
+      "symbol": "ed_meq_pg",
+      "name": "MEQ PG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 543,
+      "symbol": "ed_meq_pq",
+      "name": "MEQ PQ",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 544,
+      "symbol": "ed_meq_gn",
+      "name": "MEQ GAIN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 545,
+      "symbol": "ed_mdyn_atk",
+      "name": "DYN ATK",
+      "default": 16,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 546,
+      "symbol": "ed_mdyn_rel",
+      "name": "DYN REL",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 547,
+      "symbol": "ed_mdyn_trsh",
+      "name": "DYN TRSH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 548,
+      "symbol": "ed_mdyn_rat",
+      "name": "DYN RAT",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 549,
+      "symbol": "ed_mdyn_knee",
+      "name": "DYN KNEE",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 550,
+      "symbol": "ed_mdyn_hpf",
+      "name": "DYN HPF",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 551,
+      "symbol": "ed_mdyn_out",
+      "name": "DYN OUT",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 552,
+      "symbol": "ed_mdyn_mix",
+      "name": "DYN MIX",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 553,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "MIXER 1-8",
+      "controls": [
+        "@bank",
+        "@patch",
+        "t1_lev",
+        "t2_lev",
+        "t3_lev",
+        "t4_lev",
+        "t5_lev",
+        "t6_lev"
+      ]
+    },
+    {
+      "title": "MIXER 9-16",
+      "controls": [
+        "t7_lev",
+        "t8_lev",
+        "t9_lev",
+        "t10_lev",
+        "t11_lev",
+        "t12_lev",
+        "t13_lev",
+        "t14_lev"
+      ]
+    },
+    {
+      "title": "MUTES 1-8",
+      "controls": [
+        "t1_mute",
+        "t2_mute",
+        "t3_mute",
+        "t4_mute",
+        "t5_mute",
+        "t6_mute",
+        "t7_mute",
+        "t8_mute"
+      ]
+    },
+    {
+      "title": "MUTES 9-16",
+      "controls": [
+        "t9_mute",
+        "t10_mute",
+        "t11_mute",
+        "t12_mute",
+        "t13_mute",
+        "t14_mute",
+        "t15_mute",
+        "t16_mute"
+      ]
+    },
+    {
+      "title": "T1 BD",
+      "controls": [
+        "t1_model",
+        "t1_s1",
+        "t1_s2",
+        "t1_s3",
+        "t1_s4",
+        "t1_dist",
+        "t1_del_send",
+        "t1_rev_send"
+      ]
+    },
+    {
+      "title": "T2 SD",
+      "controls": [
+        "t2_model",
+        "t2_s1",
+        "t2_s2",
+        "t2_s3",
+        "t2_s4",
+        "t2_dist",
+        "t2_del_send",
+        "t2_rev_send"
+      ]
+    },
+    {
+      "title": "T6 CP / T7 CH",
+      "controls": [
+        "t6_model",
+        "t6_s1",
+        "t6_s2",
+        "t6_rev_send",
+        "t7_model",
+        "t7_s1",
+        "t7_s2",
+        "t7_del_send"
+      ]
+    },
+    {
+      "title": "DELAY",
+      "controls": [
+        "ed_mdel_time",
+        "ed_mdel_mod",
+        "ed_mdel_mfrq",
+        "ed_mdel_fb",
+        "ed_mdel_fltf",
+        "ed_mdel_fltw",
+        "ed_mdel_mono",
+        "ed_mdel_lev"
+      ]
+    },
+    {
+      "title": "REVERB",
+      "controls": [
+        "ed_mrev_dvol",
+        "ed_mrev_pred",
+        "ed_mrev_dec",
+        "ed_mrev_damp",
+        "ed_mrev_hpf",
+        "ed_mrev_lpf",
+        "ed_mrev_gate",
+        "ed_mrev_lev"
+      ]
+    },
+    {
+      "title": "MASTER EQ",
+      "controls": [
+        "ed_meq_lf",
+        "ed_meq_lg",
+        "ed_meq_hf",
+        "ed_meq_hg",
+        "ed_meq_pf",
+        "ed_meq_pg",
+        "ed_meq_pq",
+        "ed_meq_gn"
+      ]
+    },
+    {
+      "title": "DYNAMIX",
+      "controls": [
+        "ed_mdyn_atk",
+        "ed_mdyn_rel",
+        "ed_mdyn_trsh",
+        "ed_mdyn_rat",
+        "ed_mdyn_knee",
+        "ed_mdyn_hpf",
+        "ed_mdyn_out",
+        "ed_mdyn_mix"
+      ]
+    },
+    {
+      "title": "MASTER MIX",
+      "controls": [
+        "t15_lev",
+        "t16_lev",
+        "ed_mdel_lev",
+        "ed_mrev_lev",
+        "ed_meq_gn",
+        "ed_mdyn_out",
+        "ed_mdyn_mix",
+        "gain"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Drum voice from the LXR-02 firmware sound engine; parameters use the hardware's 0-127 scales.",
+    "No graphical UI. Pages group the voice's firmware menu pages onto the eight encoders.",
+    "Every note plays the sound at its set pitch; turn KEY TRACK on to play it chromatically."
+  ]
+}

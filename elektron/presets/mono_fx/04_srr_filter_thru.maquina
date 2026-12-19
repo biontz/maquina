@@ -1,0 +1,17 @@
+# Maquina preset
+voice = mono_fx
+name = Lo-Fi Filter & Delay
+category = Thru
+tags = lo-fi, dirty, modulated
+em_model = FX-THRU
+em_s1 = 127
+em_s8 = 127
+em_amp_dist = 92
+em_amp_vol = 118
+em_flt_base = 16
+em_flt_wdth = 84
+em_flt_lpq = 40
+em_fx_srr = 24
+em_fx_dt = 42
+em_fx_ds = 52
+em_fx_dfb = 58

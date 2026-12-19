@@ -1,0 +1,18 @@
+# Maquina Nebel factory preset
+voice = nebel
+name = Classic Clouds Wash
+category = Granular
+tags = long, soft, modulated
+mode = Granular
+quality = 16b Stereo
+position = 52
+size = 84
+pitch = 0
+density = 88
+texture = 72
+dry_wet = 72
+stereo = 92
+feedback = 48
+reverb = 62
+reverse = Off
+sync = Off

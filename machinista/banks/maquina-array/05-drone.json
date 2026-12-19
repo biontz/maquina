@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:array",
+ "name": "Drone",
+ "patches": [
+  {
+   "name": "Sub Abyss",
+   "controls": {
+    "time": 86,
+    "density": 18,
+    "size": 108,
+    "shape": 88,
+    "pitch": -12,
+    "rand_time": -24,
+    "rand_size": -16,
+    "rand_shape": 12,
+    "rand_pitch": -4,
+    "feedback": 70,
+    "dry_wet": 88,
+    "reverb": 94,
+    "quality": 2,
+    "freeze": 0,
+    "stereo": 84,
+    "source": 0,
+    "wt_bank": 0,
+    "seed_mode": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

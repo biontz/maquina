@@ -1,0 +1,6475 @@
+{
+  "schema": 1,
+  "id": "maquina-mono",
+  "uri": "urn:maquina:mono",
+  "title": "Maquina Mono",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 9,
+      "symbol": "mm_voicing",
+      "name": "MODE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "MULTI"
+        ],
+        [
+          1,
+          "POLY-6"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 10,
+      "symbol": "t1_model",
+      "name": "T1 MODEL",
+      "default": 1,
+      "min": 0,
+      "max": 19,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "SWAVE-SAW"
+        ],
+        [
+          2,
+          "SWAVE-PUL"
+        ],
+        [
+          3,
+          "SWAVE-ENS"
+        ],
+        [
+          4,
+          "SID-6581"
+        ],
+        [
+          5,
+          "FM+-STAT"
+        ],
+        [
+          6,
+          "FM+-PAR"
+        ],
+        [
+          7,
+          "FM+-DYN"
+        ],
+        [
+          8,
+          "VO-6"
+        ],
+        [
+          9,
+          "DPRO-WAVE"
+        ],
+        [
+          10,
+          "DPRO-BBOX"
+        ],
+        [
+          11,
+          "DPRO-DDRW"
+        ],
+        [
+          12,
+          "DPRO-DENS"
+        ],
+        [
+          13,
+          "FX-THRU"
+        ],
+        [
+          14,
+          "FX-REV"
+        ],
+        [
+          15,
+          "FX-CHOR"
+        ],
+        [
+          16,
+          "FX-DYN"
+        ],
+        [
+          17,
+          "FX-RING"
+        ],
+        [
+          18,
+          "FX-PHAS"
+        ],
+        [
+          19,
+          "FX-FLNG"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 11,
+      "symbol": "t1_lev",
+      "name": "T1 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "t1_mute",
+      "name": "T1 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "t1_out",
+      "name": "T1 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "CD"
+        ],
+        [
+          2,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 14,
+      "symbol": "t1_in",
+      "name": "T1 IN",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "NONE"
+        ],
+        [
+          1,
+          "AB"
+        ],
+        [
+          2,
+          "CD"
+        ],
+        [
+          3,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 15,
+      "symbol": "t1_s1",
+      "name": "T1 P1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "t1_s2",
+      "name": "T1 P2",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "t1_s3",
+      "name": "T1 P3",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "t1_s4",
+      "name": "T1 P4",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "t1_s5",
+      "name": "T1 P5",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 20,
+      "symbol": "t1_s6",
+      "name": "T1 P6",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "t1_s7",
+      "name": "T1 P7",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "t1_s8",
+      "name": "T1 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 23,
+      "symbol": "t1_amp_atk",
+      "name": "T1 ATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 24,
+      "symbol": "t1_amp_hold",
+      "name": "T1 HOLD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 25,
+      "symbol": "t1_amp_dec",
+      "name": "T1 DEC",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 26,
+      "symbol": "t1_amp_rel",
+      "name": "T1 REL",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 27,
+      "symbol": "t1_amp_dist",
+      "name": "T1 DIST",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 28,
+      "symbol": "t1_amp_vol",
+      "name": "T1 VOL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 29,
+      "symbol": "t1_amp_pan",
+      "name": "T1 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 30,
+      "symbol": "t1_amp_port",
+      "name": "T1 PORT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 31,
+      "symbol": "t1_flt_base",
+      "name": "T1 BASE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 32,
+      "symbol": "t1_flt_wdth",
+      "name": "T1 WDTH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 33,
+      "symbol": "t1_flt_hpq",
+      "name": "T1 HPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 34,
+      "symbol": "t1_flt_lpq",
+      "name": "T1 LPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 35,
+      "symbol": "t1_flt_atk",
+      "name": "T1 FATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 36,
+      "symbol": "t1_flt_dec",
+      "name": "T1 FDEC",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 37,
+      "symbol": "t1_flt_bofs",
+      "name": "T1 BOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 38,
+      "symbol": "t1_flt_wofs",
+      "name": "T1 WOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 39,
+      "symbol": "t1_fx_eqf",
+      "name": "T1 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 40,
+      "symbol": "t1_fx_eqg",
+      "name": "T1 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 41,
+      "symbol": "t1_fx_srr",
+      "name": "T1 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 42,
+      "symbol": "t1_fx_dt",
+      "name": "T1 DLYT",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 43,
+      "symbol": "t1_fx_ds",
+      "name": "T1 DLYS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 44,
+      "symbol": "t1_fx_dfb",
+      "name": "T1 DLYF",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 45,
+      "symbol": "t1_fx_db",
+      "name": "T1 DLYB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 46,
+      "symbol": "t1_fx_dw",
+      "name": "T1 DLYW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 47,
+      "symbol": "t1_lfo1_pg",
+      "name": "T1 L1P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 48,
+      "symbol": "t1_lfo1_dst",
+      "name": "T1 L1D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 49,
+      "symbol": "t1_lfo1_trg",
+      "name": "T1 L1T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 50,
+      "symbol": "t1_lfo1_wav",
+      "name": "T1 L1W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 51,
+      "symbol": "t1_lfo1_mlt",
+      "name": "T1 L1M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 52,
+      "symbol": "t1_lfo1_spd",
+      "name": "T1 L1S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 53,
+      "symbol": "t1_lfo1_int",
+      "name": "T1 L1I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 54,
+      "symbol": "t1_lfo1_dpt",
+      "name": "T1 L1A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 55,
+      "symbol": "t1_lfo2_pg",
+      "name": "T1 L2P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 56,
+      "symbol": "t1_lfo2_dst",
+      "name": "T1 L2D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 57,
+      "symbol": "t1_lfo2_trg",
+      "name": "T1 L2T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 58,
+      "symbol": "t1_lfo2_wav",
+      "name": "T1 L2W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 59,
+      "symbol": "t1_lfo2_mlt",
+      "name": "T1 L2M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 60,
+      "symbol": "t1_lfo2_spd",
+      "name": "T1 L2S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 61,
+      "symbol": "t1_lfo2_int",
+      "name": "T1 L2I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 62,
+      "symbol": "t1_lfo2_dpt",
+      "name": "T1 L2A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 63,
+      "symbol": "t1_lfo3_pg",
+      "name": "T1 L3P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 64,
+      "symbol": "t1_lfo3_dst",
+      "name": "T1 L3D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 65,
+      "symbol": "t1_lfo3_trg",
+      "name": "T1 L3T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 66,
+      "symbol": "t1_lfo3_wav",
+      "name": "T1 L3W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 67,
+      "symbol": "t1_lfo3_mlt",
+      "name": "T1 L3M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 68,
+      "symbol": "t1_lfo3_spd",
+      "name": "T1 L3S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 69,
+      "symbol": "t1_lfo3_int",
+      "name": "T1 L3I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 70,
+      "symbol": "t1_lfo3_dpt",
+      "name": "T1 L3A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 71,
+      "symbol": "t2_model",
+      "name": "T2 MODEL",
+      "default": 4,
+      "min": 0,
+      "max": 19,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "SWAVE-SAW"
+        ],
+        [
+          2,
+          "SWAVE-PUL"
+        ],
+        [
+          3,
+          "SWAVE-ENS"
+        ],
+        [
+          4,
+          "SID-6581"
+        ],
+        [
+          5,
+          "FM+-STAT"
+        ],
+        [
+          6,
+          "FM+-PAR"
+        ],
+        [
+          7,
+          "FM+-DYN"
+        ],
+        [
+          8,
+          "VO-6"
+        ],
+        [
+          9,
+          "DPRO-WAVE"
+        ],
+        [
+          10,
+          "DPRO-BBOX"
+        ],
+        [
+          11,
+          "DPRO-DDRW"
+        ],
+        [
+          12,
+          "DPRO-DENS"
+        ],
+        [
+          13,
+          "FX-THRU"
+        ],
+        [
+          14,
+          "FX-REV"
+        ],
+        [
+          15,
+          "FX-CHOR"
+        ],
+        [
+          16,
+          "FX-DYN"
+        ],
+        [
+          17,
+          "FX-RING"
+        ],
+        [
+          18,
+          "FX-PHAS"
+        ],
+        [
+          19,
+          "FX-FLNG"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 72,
+      "symbol": "t2_lev",
+      "name": "T2 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 73,
+      "symbol": "t2_mute",
+      "name": "T2 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 74,
+      "symbol": "t2_out",
+      "name": "T2 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "CD"
+        ],
+        [
+          2,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 75,
+      "symbol": "t2_in",
+      "name": "T2 IN",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "NONE"
+        ],
+        [
+          1,
+          "AB"
+        ],
+        [
+          2,
+          "CD"
+        ],
+        [
+          3,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 76,
+      "symbol": "t2_s1",
+      "name": "T2 P1",
+      "default": 2,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 77,
+      "symbol": "t2_s2",
+      "name": "T2 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 78,
+      "symbol": "t2_s3",
+      "name": "T2 P3",
+      "default": 24,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 79,
+      "symbol": "t2_s4",
+      "name": "T2 P4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 80,
+      "symbol": "t2_s5",
+      "name": "T2 P5",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 81,
+      "symbol": "t2_s6",
+      "name": "T2 P6",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 82,
+      "symbol": "t2_s7",
+      "name": "T2 P7",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 83,
+      "symbol": "t2_s8",
+      "name": "T2 P8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 84,
+      "symbol": "t2_amp_atk",
+      "name": "T2 ATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 85,
+      "symbol": "t2_amp_hold",
+      "name": "T2 HOLD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 86,
+      "symbol": "t2_amp_dec",
+      "name": "T2 DEC",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 87,
+      "symbol": "t2_amp_rel",
+      "name": "T2 REL",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 88,
+      "symbol": "t2_amp_dist",
+      "name": "T2 DIST",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 89,
+      "symbol": "t2_amp_vol",
+      "name": "T2 VOL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 90,
+      "symbol": "t2_amp_pan",
+      "name": "T2 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 91,
+      "symbol": "t2_amp_port",
+      "name": "T2 PORT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 92,
+      "symbol": "t2_flt_base",
+      "name": "T2 BASE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 93,
+      "symbol": "t2_flt_wdth",
+      "name": "T2 WDTH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 94,
+      "symbol": "t2_flt_hpq",
+      "name": "T2 HPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 95,
+      "symbol": "t2_flt_lpq",
+      "name": "T2 LPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 96,
+      "symbol": "t2_flt_atk",
+      "name": "T2 FATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 97,
+      "symbol": "t2_flt_dec",
+      "name": "T2 FDEC",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 98,
+      "symbol": "t2_flt_bofs",
+      "name": "T2 BOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 99,
+      "symbol": "t2_flt_wofs",
+      "name": "T2 WOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 100,
+      "symbol": "t2_fx_eqf",
+      "name": "T2 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 101,
+      "symbol": "t2_fx_eqg",
+      "name": "T2 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 102,
+      "symbol": "t2_fx_srr",
+      "name": "T2 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 103,
+      "symbol": "t2_fx_dt",
+      "name": "T2 DLYT",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 104,
+      "symbol": "t2_fx_ds",
+      "name": "T2 DLYS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 105,
+      "symbol": "t2_fx_dfb",
+      "name": "T2 DLYF",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 106,
+      "symbol": "t2_fx_db",
+      "name": "T2 DLYB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 107,
+      "symbol": "t2_fx_dw",
+      "name": "T2 DLYW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 108,
+      "symbol": "t2_lfo1_pg",
+      "name": "T2 L1P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 109,
+      "symbol": "t2_lfo1_dst",
+      "name": "T2 L1D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 110,
+      "symbol": "t2_lfo1_trg",
+      "name": "T2 L1T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 111,
+      "symbol": "t2_lfo1_wav",
+      "name": "T2 L1W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 112,
+      "symbol": "t2_lfo1_mlt",
+      "name": "T2 L1M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 113,
+      "symbol": "t2_lfo1_spd",
+      "name": "T2 L1S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 114,
+      "symbol": "t2_lfo1_int",
+      "name": "T2 L1I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 115,
+      "symbol": "t2_lfo1_dpt",
+      "name": "T2 L1A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 116,
+      "symbol": "t2_lfo2_pg",
+      "name": "T2 L2P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 117,
+      "symbol": "t2_lfo2_dst",
+      "name": "T2 L2D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 118,
+      "symbol": "t2_lfo2_trg",
+      "name": "T2 L2T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 119,
+      "symbol": "t2_lfo2_wav",
+      "name": "T2 L2W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 120,
+      "symbol": "t2_lfo2_mlt",
+      "name": "T2 L2M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 121,
+      "symbol": "t2_lfo2_spd",
+      "name": "T2 L2S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 122,
+      "symbol": "t2_lfo2_int",
+      "name": "T2 L2I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 123,
+      "symbol": "t2_lfo2_dpt",
+      "name": "T2 L2A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 124,
+      "symbol": "t2_lfo3_pg",
+      "name": "T2 L3P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 125,
+      "symbol": "t2_lfo3_dst",
+      "name": "T2 L3D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 126,
+      "symbol": "t2_lfo3_trg",
+      "name": "T2 L3T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 127,
+      "symbol": "t2_lfo3_wav",
+      "name": "T2 L3W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 128,
+      "symbol": "t2_lfo3_mlt",
+      "name": "T2 L3M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 129,
+      "symbol": "t2_lfo3_spd",
+      "name": "T2 L3S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 130,
+      "symbol": "t2_lfo3_int",
+      "name": "T2 L3I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 131,
+      "symbol": "t2_lfo3_dpt",
+      "name": "T2 L3A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 132,
+      "symbol": "t3_model",
+      "name": "T3 MODEL",
+      "default": 5,
+      "min": 0,
+      "max": 19,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "SWAVE-SAW"
+        ],
+        [
+          2,
+          "SWAVE-PUL"
+        ],
+        [
+          3,
+          "SWAVE-ENS"
+        ],
+        [
+          4,
+          "SID-6581"
+        ],
+        [
+          5,
+          "FM+-STAT"
+        ],
+        [
+          6,
+          "FM+-PAR"
+        ],
+        [
+          7,
+          "FM+-DYN"
+        ],
+        [
+          8,
+          "VO-6"
+        ],
+        [
+          9,
+          "DPRO-WAVE"
+        ],
+        [
+          10,
+          "DPRO-BBOX"
+        ],
+        [
+          11,
+          "DPRO-DDRW"
+        ],
+        [
+          12,
+          "DPRO-DENS"
+        ],
+        [
+          13,
+          "FX-THRU"
+        ],
+        [
+          14,
+          "FX-REV"
+        ],
+        [
+          15,
+          "FX-CHOR"
+        ],
+        [
+          16,
+          "FX-DYN"
+        ],
+        [
+          17,
+          "FX-RING"
+        ],
+        [
+          18,
+          "FX-PHAS"
+        ],
+        [
+          19,
+          "FX-FLNG"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 133,
+      "symbol": "t3_lev",
+      "name": "T3 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 134,
+      "symbol": "t3_mute",
+      "name": "T3 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 135,
+      "symbol": "t3_out",
+      "name": "T3 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "CD"
+        ],
+        [
+          2,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 136,
+      "symbol": "t3_in",
+      "name": "T3 IN",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "NONE"
+        ],
+        [
+          1,
+          "AB"
+        ],
+        [
+          2,
+          "CD"
+        ],
+        [
+          3,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 137,
+      "symbol": "t3_s1",
+      "name": "T3 P1",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 138,
+      "symbol": "t3_s2",
+      "name": "T3 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 139,
+      "symbol": "t3_s3",
+      "name": "T3 P3",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 140,
+      "symbol": "t3_s4",
+      "name": "T3 P4",
+      "default": 24,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 141,
+      "symbol": "t3_s5",
+      "name": "T3 P5",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 142,
+      "symbol": "t3_s6",
+      "name": "T3 P6",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 143,
+      "symbol": "t3_s7",
+      "name": "T3 P7",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 144,
+      "symbol": "t3_s8",
+      "name": "T3 P8",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 145,
+      "symbol": "t3_amp_atk",
+      "name": "T3 ATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 146,
+      "symbol": "t3_amp_hold",
+      "name": "T3 HOLD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 147,
+      "symbol": "t3_amp_dec",
+      "name": "T3 DEC",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 148,
+      "symbol": "t3_amp_rel",
+      "name": "T3 REL",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 149,
+      "symbol": "t3_amp_dist",
+      "name": "T3 DIST",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 150,
+      "symbol": "t3_amp_vol",
+      "name": "T3 VOL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 151,
+      "symbol": "t3_amp_pan",
+      "name": "T3 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 152,
+      "symbol": "t3_amp_port",
+      "name": "T3 PORT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 153,
+      "symbol": "t3_flt_base",
+      "name": "T3 BASE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 154,
+      "symbol": "t3_flt_wdth",
+      "name": "T3 WDTH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 155,
+      "symbol": "t3_flt_hpq",
+      "name": "T3 HPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 156,
+      "symbol": "t3_flt_lpq",
+      "name": "T3 LPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 157,
+      "symbol": "t3_flt_atk",
+      "name": "T3 FATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 158,
+      "symbol": "t3_flt_dec",
+      "name": "T3 FDEC",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 159,
+      "symbol": "t3_flt_bofs",
+      "name": "T3 BOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 160,
+      "symbol": "t3_flt_wofs",
+      "name": "T3 WOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 161,
+      "symbol": "t3_fx_eqf",
+      "name": "T3 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 162,
+      "symbol": "t3_fx_eqg",
+      "name": "T3 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 163,
+      "symbol": "t3_fx_srr",
+      "name": "T3 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 164,
+      "symbol": "t3_fx_dt",
+      "name": "T3 DLYT",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 165,
+      "symbol": "t3_fx_ds",
+      "name": "T3 DLYS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 166,
+      "symbol": "t3_fx_dfb",
+      "name": "T3 DLYF",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 167,
+      "symbol": "t3_fx_db",
+      "name": "T3 DLYB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 168,
+      "symbol": "t3_fx_dw",
+      "name": "T3 DLYW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 169,
+      "symbol": "t3_lfo1_pg",
+      "name": "T3 L1P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 170,
+      "symbol": "t3_lfo1_dst",
+      "name": "T3 L1D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 171,
+      "symbol": "t3_lfo1_trg",
+      "name": "T3 L1T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 172,
+      "symbol": "t3_lfo1_wav",
+      "name": "T3 L1W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 173,
+      "symbol": "t3_lfo1_mlt",
+      "name": "T3 L1M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 174,
+      "symbol": "t3_lfo1_spd",
+      "name": "T3 L1S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 175,
+      "symbol": "t3_lfo1_int",
+      "name": "T3 L1I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 176,
+      "symbol": "t3_lfo1_dpt",
+      "name": "T3 L1A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 177,
+      "symbol": "t3_lfo2_pg",
+      "name": "T3 L2P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 178,
+      "symbol": "t3_lfo2_dst",
+      "name": "T3 L2D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 179,
+      "symbol": "t3_lfo2_trg",
+      "name": "T3 L2T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 180,
+      "symbol": "t3_lfo2_wav",
+      "name": "T3 L2W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 181,
+      "symbol": "t3_lfo2_mlt",
+      "name": "T3 L2M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 182,
+      "symbol": "t3_lfo2_spd",
+      "name": "T3 L2S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 183,
+      "symbol": "t3_lfo2_int",
+      "name": "T3 L2I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 184,
+      "symbol": "t3_lfo2_dpt",
+      "name": "T3 L2A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 185,
+      "symbol": "t3_lfo3_pg",
+      "name": "T3 L3P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 186,
+      "symbol": "t3_lfo3_dst",
+      "name": "T3 L3D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 187,
+      "symbol": "t3_lfo3_trg",
+      "name": "T3 L3T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 188,
+      "symbol": "t3_lfo3_wav",
+      "name": "T3 L3W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 189,
+      "symbol": "t3_lfo3_mlt",
+      "name": "T3 L3M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 190,
+      "symbol": "t3_lfo3_spd",
+      "name": "T3 L3S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 191,
+      "symbol": "t3_lfo3_int",
+      "name": "T3 L3I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 192,
+      "symbol": "t3_lfo3_dpt",
+      "name": "T3 L3A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 193,
+      "symbol": "t4_model",
+      "name": "T4 MODEL",
+      "default": 8,
+      "min": 0,
+      "max": 19,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "SWAVE-SAW"
+        ],
+        [
+          2,
+          "SWAVE-PUL"
+        ],
+        [
+          3,
+          "SWAVE-ENS"
+        ],
+        [
+          4,
+          "SID-6581"
+        ],
+        [
+          5,
+          "FM+-STAT"
+        ],
+        [
+          6,
+          "FM+-PAR"
+        ],
+        [
+          7,
+          "FM+-DYN"
+        ],
+        [
+          8,
+          "VO-6"
+        ],
+        [
+          9,
+          "DPRO-WAVE"
+        ],
+        [
+          10,
+          "DPRO-BBOX"
+        ],
+        [
+          11,
+          "DPRO-DDRW"
+        ],
+        [
+          12,
+          "DPRO-DENS"
+        ],
+        [
+          13,
+          "FX-THRU"
+        ],
+        [
+          14,
+          "FX-REV"
+        ],
+        [
+          15,
+          "FX-CHOR"
+        ],
+        [
+          16,
+          "FX-DYN"
+        ],
+        [
+          17,
+          "FX-RING"
+        ],
+        [
+          18,
+          "FX-PHAS"
+        ],
+        [
+          19,
+          "FX-FLNG"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 194,
+      "symbol": "t4_lev",
+      "name": "T4 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 195,
+      "symbol": "t4_mute",
+      "name": "T4 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 196,
+      "symbol": "t4_out",
+      "name": "T4 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "CD"
+        ],
+        [
+          2,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 197,
+      "symbol": "t4_in",
+      "name": "T4 IN",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "NONE"
+        ],
+        [
+          1,
+          "AB"
+        ],
+        [
+          2,
+          "CD"
+        ],
+        [
+          3,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 198,
+      "symbol": "t4_s1",
+      "name": "T4 P1",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 199,
+      "symbol": "t4_s2",
+      "name": "T4 P2",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 200,
+      "symbol": "t4_s3",
+      "name": "T4 P3",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 201,
+      "symbol": "t4_s4",
+      "name": "T4 P4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 202,
+      "symbol": "t4_s5",
+      "name": "T4 P5",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 203,
+      "symbol": "t4_s6",
+      "name": "T4 P6",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 204,
+      "symbol": "t4_s7",
+      "name": "T4 P7",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 205,
+      "symbol": "t4_s8",
+      "name": "T4 P8",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 206,
+      "symbol": "t4_amp_atk",
+      "name": "T4 ATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 207,
+      "symbol": "t4_amp_hold",
+      "name": "T4 HOLD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 208,
+      "symbol": "t4_amp_dec",
+      "name": "T4 DEC",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 209,
+      "symbol": "t4_amp_rel",
+      "name": "T4 REL",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 210,
+      "symbol": "t4_amp_dist",
+      "name": "T4 DIST",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 211,
+      "symbol": "t4_amp_vol",
+      "name": "T4 VOL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 212,
+      "symbol": "t4_amp_pan",
+      "name": "T4 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 213,
+      "symbol": "t4_amp_port",
+      "name": "T4 PORT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 214,
+      "symbol": "t4_flt_base",
+      "name": "T4 BASE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 215,
+      "symbol": "t4_flt_wdth",
+      "name": "T4 WDTH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 216,
+      "symbol": "t4_flt_hpq",
+      "name": "T4 HPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 217,
+      "symbol": "t4_flt_lpq",
+      "name": "T4 LPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 218,
+      "symbol": "t4_flt_atk",
+      "name": "T4 FATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 219,
+      "symbol": "t4_flt_dec",
+      "name": "T4 FDEC",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 220,
+      "symbol": "t4_flt_bofs",
+      "name": "T4 BOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 221,
+      "symbol": "t4_flt_wofs",
+      "name": "T4 WOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 222,
+      "symbol": "t4_fx_eqf",
+      "name": "T4 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 223,
+      "symbol": "t4_fx_eqg",
+      "name": "T4 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 224,
+      "symbol": "t4_fx_srr",
+      "name": "T4 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 225,
+      "symbol": "t4_fx_dt",
+      "name": "T4 DLYT",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 226,
+      "symbol": "t4_fx_ds",
+      "name": "T4 DLYS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 227,
+      "symbol": "t4_fx_dfb",
+      "name": "T4 DLYF",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 228,
+      "symbol": "t4_fx_db",
+      "name": "T4 DLYB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 229,
+      "symbol": "t4_fx_dw",
+      "name": "T4 DLYW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 230,
+      "symbol": "t4_lfo1_pg",
+      "name": "T4 L1P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 231,
+      "symbol": "t4_lfo1_dst",
+      "name": "T4 L1D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 232,
+      "symbol": "t4_lfo1_trg",
+      "name": "T4 L1T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 233,
+      "symbol": "t4_lfo1_wav",
+      "name": "T4 L1W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 234,
+      "symbol": "t4_lfo1_mlt",
+      "name": "T4 L1M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 235,
+      "symbol": "t4_lfo1_spd",
+      "name": "T4 L1S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 236,
+      "symbol": "t4_lfo1_int",
+      "name": "T4 L1I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 237,
+      "symbol": "t4_lfo1_dpt",
+      "name": "T4 L1A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 238,
+      "symbol": "t4_lfo2_pg",
+      "name": "T4 L2P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 239,
+      "symbol": "t4_lfo2_dst",
+      "name": "T4 L2D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 240,
+      "symbol": "t4_lfo2_trg",
+      "name": "T4 L2T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 241,
+      "symbol": "t4_lfo2_wav",
+      "name": "T4 L2W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 242,
+      "symbol": "t4_lfo2_mlt",
+      "name": "T4 L2M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 243,
+      "symbol": "t4_lfo2_spd",
+      "name": "T4 L2S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 244,
+      "symbol": "t4_lfo2_int",
+      "name": "T4 L2I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 245,
+      "symbol": "t4_lfo2_dpt",
+      "name": "T4 L2A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 246,
+      "symbol": "t4_lfo3_pg",
+      "name": "T4 L3P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 247,
+      "symbol": "t4_lfo3_dst",
+      "name": "T4 L3D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 248,
+      "symbol": "t4_lfo3_trg",
+      "name": "T4 L3T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 249,
+      "symbol": "t4_lfo3_wav",
+      "name": "T4 L3W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 250,
+      "symbol": "t4_lfo3_mlt",
+      "name": "T4 L3M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 251,
+      "symbol": "t4_lfo3_spd",
+      "name": "T4 L3S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 252,
+      "symbol": "t4_lfo3_int",
+      "name": "T4 L3I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 253,
+      "symbol": "t4_lfo3_dpt",
+      "name": "T4 L3A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 254,
+      "symbol": "t5_model",
+      "name": "T5 MODEL",
+      "default": 9,
+      "min": 0,
+      "max": 19,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "SWAVE-SAW"
+        ],
+        [
+          2,
+          "SWAVE-PUL"
+        ],
+        [
+          3,
+          "SWAVE-ENS"
+        ],
+        [
+          4,
+          "SID-6581"
+        ],
+        [
+          5,
+          "FM+-STAT"
+        ],
+        [
+          6,
+          "FM+-PAR"
+        ],
+        [
+          7,
+          "FM+-DYN"
+        ],
+        [
+          8,
+          "VO-6"
+        ],
+        [
+          9,
+          "DPRO-WAVE"
+        ],
+        [
+          10,
+          "DPRO-BBOX"
+        ],
+        [
+          11,
+          "DPRO-DDRW"
+        ],
+        [
+          12,
+          "DPRO-DENS"
+        ],
+        [
+          13,
+          "FX-THRU"
+        ],
+        [
+          14,
+          "FX-REV"
+        ],
+        [
+          15,
+          "FX-CHOR"
+        ],
+        [
+          16,
+          "FX-DYN"
+        ],
+        [
+          17,
+          "FX-RING"
+        ],
+        [
+          18,
+          "FX-PHAS"
+        ],
+        [
+          19,
+          "FX-FLNG"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 255,
+      "symbol": "t5_lev",
+      "name": "T5 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 256,
+      "symbol": "t5_mute",
+      "name": "T5 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 257,
+      "symbol": "t5_out",
+      "name": "T5 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "CD"
+        ],
+        [
+          2,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 258,
+      "symbol": "t5_in",
+      "name": "T5 IN",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "NONE"
+        ],
+        [
+          1,
+          "AB"
+        ],
+        [
+          2,
+          "CD"
+        ],
+        [
+          3,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 259,
+      "symbol": "t5_s1",
+      "name": "T5 P1",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 260,
+      "symbol": "t5_s2",
+      "name": "T5 P2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 261,
+      "symbol": "t5_s3",
+      "name": "T5 P3",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 262,
+      "symbol": "t5_s4",
+      "name": "T5 P4",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 263,
+      "symbol": "t5_s5",
+      "name": "T5 P5",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 264,
+      "symbol": "t5_s6",
+      "name": "T5 P6",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 265,
+      "symbol": "t5_s7",
+      "name": "T5 P7",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 266,
+      "symbol": "t5_s8",
+      "name": "T5 P8",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 267,
+      "symbol": "t5_amp_atk",
+      "name": "T5 ATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 268,
+      "symbol": "t5_amp_hold",
+      "name": "T5 HOLD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 269,
+      "symbol": "t5_amp_dec",
+      "name": "T5 DEC",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 270,
+      "symbol": "t5_amp_rel",
+      "name": "T5 REL",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 271,
+      "symbol": "t5_amp_dist",
+      "name": "T5 DIST",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 272,
+      "symbol": "t5_amp_vol",
+      "name": "T5 VOL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 273,
+      "symbol": "t5_amp_pan",
+      "name": "T5 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 274,
+      "symbol": "t5_amp_port",
+      "name": "T5 PORT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 275,
+      "symbol": "t5_flt_base",
+      "name": "T5 BASE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 276,
+      "symbol": "t5_flt_wdth",
+      "name": "T5 WDTH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 277,
+      "symbol": "t5_flt_hpq",
+      "name": "T5 HPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 278,
+      "symbol": "t5_flt_lpq",
+      "name": "T5 LPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 279,
+      "symbol": "t5_flt_atk",
+      "name": "T5 FATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 280,
+      "symbol": "t5_flt_dec",
+      "name": "T5 FDEC",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 281,
+      "symbol": "t5_flt_bofs",
+      "name": "T5 BOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 282,
+      "symbol": "t5_flt_wofs",
+      "name": "T5 WOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 283,
+      "symbol": "t5_fx_eqf",
+      "name": "T5 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 284,
+      "symbol": "t5_fx_eqg",
+      "name": "T5 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 285,
+      "symbol": "t5_fx_srr",
+      "name": "T5 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 286,
+      "symbol": "t5_fx_dt",
+      "name": "T5 DLYT",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 287,
+      "symbol": "t5_fx_ds",
+      "name": "T5 DLYS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 288,
+      "symbol": "t5_fx_dfb",
+      "name": "T5 DLYF",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 289,
+      "symbol": "t5_fx_db",
+      "name": "T5 DLYB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 290,
+      "symbol": "t5_fx_dw",
+      "name": "T5 DLYW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 291,
+      "symbol": "t5_lfo1_pg",
+      "name": "T5 L1P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 292,
+      "symbol": "t5_lfo1_dst",
+      "name": "T5 L1D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 293,
+      "symbol": "t5_lfo1_trg",
+      "name": "T5 L1T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 294,
+      "symbol": "t5_lfo1_wav",
+      "name": "T5 L1W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 295,
+      "symbol": "t5_lfo1_mlt",
+      "name": "T5 L1M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 296,
+      "symbol": "t5_lfo1_spd",
+      "name": "T5 L1S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 297,
+      "symbol": "t5_lfo1_int",
+      "name": "T5 L1I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 298,
+      "symbol": "t5_lfo1_dpt",
+      "name": "T5 L1A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 299,
+      "symbol": "t5_lfo2_pg",
+      "name": "T5 L2P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 300,
+      "symbol": "t5_lfo2_dst",
+      "name": "T5 L2D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 301,
+      "symbol": "t5_lfo2_trg",
+      "name": "T5 L2T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 302,
+      "symbol": "t5_lfo2_wav",
+      "name": "T5 L2W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 303,
+      "symbol": "t5_lfo2_mlt",
+      "name": "T5 L2M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 304,
+      "symbol": "t5_lfo2_spd",
+      "name": "T5 L2S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 305,
+      "symbol": "t5_lfo2_int",
+      "name": "T5 L2I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 306,
+      "symbol": "t5_lfo2_dpt",
+      "name": "T5 L2A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 307,
+      "symbol": "t5_lfo3_pg",
+      "name": "T5 L3P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 308,
+      "symbol": "t5_lfo3_dst",
+      "name": "T5 L3D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 309,
+      "symbol": "t5_lfo3_trg",
+      "name": "T5 L3T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 310,
+      "symbol": "t5_lfo3_wav",
+      "name": "T5 L3W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 311,
+      "symbol": "t5_lfo3_mlt",
+      "name": "T5 L3M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 312,
+      "symbol": "t5_lfo3_spd",
+      "name": "T5 L3S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 313,
+      "symbol": "t5_lfo3_int",
+      "name": "T5 L3I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 314,
+      "symbol": "t5_lfo3_dpt",
+      "name": "T5 L3A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 315,
+      "symbol": "t6_model",
+      "name": "T6 MODEL",
+      "default": 14,
+      "min": 0,
+      "max": 19,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "OFF"
+        ],
+        [
+          1,
+          "SWAVE-SAW"
+        ],
+        [
+          2,
+          "SWAVE-PUL"
+        ],
+        [
+          3,
+          "SWAVE-ENS"
+        ],
+        [
+          4,
+          "SID-6581"
+        ],
+        [
+          5,
+          "FM+-STAT"
+        ],
+        [
+          6,
+          "FM+-PAR"
+        ],
+        [
+          7,
+          "FM+-DYN"
+        ],
+        [
+          8,
+          "VO-6"
+        ],
+        [
+          9,
+          "DPRO-WAVE"
+        ],
+        [
+          10,
+          "DPRO-BBOX"
+        ],
+        [
+          11,
+          "DPRO-DDRW"
+        ],
+        [
+          12,
+          "DPRO-DENS"
+        ],
+        [
+          13,
+          "FX-THRU"
+        ],
+        [
+          14,
+          "FX-REV"
+        ],
+        [
+          15,
+          "FX-CHOR"
+        ],
+        [
+          16,
+          "FX-DYN"
+        ],
+        [
+          17,
+          "FX-RING"
+        ],
+        [
+          18,
+          "FX-PHAS"
+        ],
+        [
+          19,
+          "FX-FLNG"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 316,
+      "symbol": "t6_lev",
+      "name": "T6 LEVEL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 317,
+      "symbol": "t6_mute",
+      "name": "T6 MUTE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 318,
+      "symbol": "t6_out",
+      "name": "T6 OUT",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AB"
+        ],
+        [
+          1,
+          "CD"
+        ],
+        [
+          2,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 319,
+      "symbol": "t6_in",
+      "name": "T6 IN",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "NONE"
+        ],
+        [
+          1,
+          "AB"
+        ],
+        [
+          2,
+          "CD"
+        ],
+        [
+          3,
+          "EF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 320,
+      "symbol": "t6_s1",
+      "name": "T6 P1",
+      "default": 72,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 321,
+      "symbol": "t6_s2",
+      "name": "T6 P2",
+      "default": 76,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 322,
+      "symbol": "t6_s3",
+      "name": "T6 P3",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 323,
+      "symbol": "t6_s4",
+      "name": "T6 P4",
+      "default": 16,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 324,
+      "symbol": "t6_s5",
+      "name": "T6 P5",
+      "default": 104,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 325,
+      "symbol": "t6_s6",
+      "name": "T6 P6",
+      "default": 24,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 326,
+      "symbol": "t6_s7",
+      "name": "T6 P7",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 327,
+      "symbol": "t6_s8",
+      "name": "T6 P8",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 328,
+      "symbol": "t6_amp_atk",
+      "name": "T6 ATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 329,
+      "symbol": "t6_amp_hold",
+      "name": "T6 HOLD",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 330,
+      "symbol": "t6_amp_dec",
+      "name": "T6 DEC",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 331,
+      "symbol": "t6_amp_rel",
+      "name": "T6 REL",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 332,
+      "symbol": "t6_amp_dist",
+      "name": "T6 DIST",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 333,
+      "symbol": "t6_amp_vol",
+      "name": "T6 VOL",
+      "default": 115,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 334,
+      "symbol": "t6_amp_pan",
+      "name": "T6 PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 335,
+      "symbol": "t6_amp_port",
+      "name": "T6 PORT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 336,
+      "symbol": "t6_flt_base",
+      "name": "T6 BASE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 337,
+      "symbol": "t6_flt_wdth",
+      "name": "T6 WDTH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 338,
+      "symbol": "t6_flt_hpq",
+      "name": "T6 HPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 339,
+      "symbol": "t6_flt_lpq",
+      "name": "T6 LPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 340,
+      "symbol": "t6_flt_atk",
+      "name": "T6 FATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 341,
+      "symbol": "t6_flt_dec",
+      "name": "T6 FDEC",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 342,
+      "symbol": "t6_flt_bofs",
+      "name": "T6 BOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 343,
+      "symbol": "t6_flt_wofs",
+      "name": "T6 WOFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 344,
+      "symbol": "t6_fx_eqf",
+      "name": "T6 EQF",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 345,
+      "symbol": "t6_fx_eqg",
+      "name": "T6 EQG",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 346,
+      "symbol": "t6_fx_srr",
+      "name": "T6 SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 347,
+      "symbol": "t6_fx_dt",
+      "name": "T6 DLYT",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 348,
+      "symbol": "t6_fx_ds",
+      "name": "T6 DLYS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 349,
+      "symbol": "t6_fx_dfb",
+      "name": "T6 DLYF",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 350,
+      "symbol": "t6_fx_db",
+      "name": "T6 DLYB",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 351,
+      "symbol": "t6_fx_dw",
+      "name": "T6 DLYW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 352,
+      "symbol": "t6_lfo1_pg",
+      "name": "T6 L1P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 353,
+      "symbol": "t6_lfo1_dst",
+      "name": "T6 L1D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 354,
+      "symbol": "t6_lfo1_trg",
+      "name": "T6 L1T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 355,
+      "symbol": "t6_lfo1_wav",
+      "name": "T6 L1W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 356,
+      "symbol": "t6_lfo1_mlt",
+      "name": "T6 L1M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 357,
+      "symbol": "t6_lfo1_spd",
+      "name": "T6 L1S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 358,
+      "symbol": "t6_lfo1_int",
+      "name": "T6 L1I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 359,
+      "symbol": "t6_lfo1_dpt",
+      "name": "T6 L1A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 360,
+      "symbol": "t6_lfo2_pg",
+      "name": "T6 L2P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 361,
+      "symbol": "t6_lfo2_dst",
+      "name": "T6 L2D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 362,
+      "symbol": "t6_lfo2_trg",
+      "name": "T6 L2T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 363,
+      "symbol": "t6_lfo2_wav",
+      "name": "T6 L2W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 364,
+      "symbol": "t6_lfo2_mlt",
+      "name": "T6 L2M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 365,
+      "symbol": "t6_lfo2_spd",
+      "name": "T6 L2S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 366,
+      "symbol": "t6_lfo2_int",
+      "name": "T6 L2I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 367,
+      "symbol": "t6_lfo2_dpt",
+      "name": "T6 L2A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 368,
+      "symbol": "t6_lfo3_pg",
+      "name": "T6 L3P",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 369,
+      "symbol": "t6_lfo3_dst",
+      "name": "T6 L3D",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 370,
+      "symbol": "t6_lfo3_trg",
+      "name": "T6 L3T",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 371,
+      "symbol": "t6_lfo3_wav",
+      "name": "T6 L3W",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "EXP"
+        ],
+        [
+          6,
+          "INVEXP"
+        ],
+        [
+          7,
+          "RAMP"
+        ],
+        [
+          8,
+          "INVRMP"
+        ],
+        [
+          9,
+          "SIN"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 372,
+      "symbol": "t6_lfo3_mlt",
+      "name": "T6 L3M",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 373,
+      "symbol": "t6_lfo3_spd",
+      "name": "T6 L3S",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 374,
+      "symbol": "t6_lfo3_int",
+      "name": "T6 L3I",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 375,
+      "symbol": "t6_lfo3_dpt",
+      "name": "T6 L3A",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 376,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "MIXER",
+      "controls": [
+        "@bank",
+        "@patch",
+        "mm_voicing",
+        "t1_lev",
+        "t2_lev",
+        "t3_lev",
+        "t4_lev",
+        "t5_lev"
+      ]
+    },
+    {
+      "title": "T1 SYNTH",
+      "controls": [
+        "t1_model",
+        "t1_s1",
+        "t1_s2",
+        "t1_s3",
+        "t1_s4",
+        "t1_s5",
+        "t1_s6",
+        "t1_s7"
+      ]
+    },
+    {
+      "title": "T1 AMP / FLT",
+      "controls": [
+        "t1_amp_atk",
+        "t1_amp_dec",
+        "t1_amp_rel",
+        "t1_amp_dist",
+        "t1_flt_base",
+        "t1_flt_wdth",
+        "t1_flt_lpq",
+        "t1_fx_ds"
+      ]
+    },
+    {
+      "title": "T2 SYNTH / FLT",
+      "controls": [
+        "t2_model",
+        "t2_s1",
+        "t2_s2",
+        "t2_s3",
+        "t2_s4",
+        "t2_flt_base",
+        "t2_flt_wdth",
+        "t2_fx_ds"
+      ]
+    },
+    {
+      "title": "T3 / T4",
+      "controls": [
+        "t3_model",
+        "t3_s1",
+        "t3_s2",
+        "t3_flt_wdth",
+        "t4_model",
+        "t4_s1",
+        "t4_s2",
+        "t4_flt_wdth"
+      ]
+    },
+    {
+      "title": "T5 / T6 FX",
+      "controls": [
+        "t5_model",
+        "t5_s1",
+        "t5_flt_wdth",
+        "t6_model",
+        "t6_s1",
+        "t6_s2",
+        "t6_s7",
+        "gain"
+      ]
+    },
+    {
+      "title": "MUTES",
+      "controls": [
+        "t1_mute",
+        "t2_mute",
+        "t3_mute",
+        "t4_mute",
+        "t5_mute",
+        "t6_mute",
+        "t6_lev",
+        "gain"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Drum voice from the LXR-02 firmware sound engine; parameters use the hardware's 0-127 scales.",
+    "No graphical UI. Pages group the voice's firmware menu pages onto the eight encoders.",
+    "Every note plays the sound at its set pitch; turn KEY TRACK on to play it chromatically."
+  ]
+}

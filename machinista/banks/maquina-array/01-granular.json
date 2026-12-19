@@ -1,0 +1,88 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:array",
+ "name": "Granular",
+ "patches": [
+  {
+   "name": "Sunny Cloud",
+   "controls": {
+    "time": 52,
+    "density": 28,
+    "size": 86,
+    "shape": 78,
+    "pitch": 0,
+    "rand_time": 20,
+    "rand_size": -18,
+    "rand_shape": 10,
+    "rand_pitch": -6,
+    "feedback": 36,
+    "dry_wet": 72,
+    "reverb": 48,
+    "quality": 1,
+    "freeze": 0,
+    "stereo": 82,
+    "source": 0,
+    "wt_bank": 0,
+    "seed_mode": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Clouds Nostalgia",
+   "controls": {
+    "time": 74,
+    "density": 22,
+    "size": 96,
+    "shape": 84,
+    "pitch": 0,
+    "rand_time": -28,
+    "rand_size": 16,
+    "rand_shape": 14,
+    "rand_pitch": -4,
+    "feedback": 54,
+    "dry_wet": 84,
+    "reverb": 66,
+    "quality": 0,
+    "freeze": 0,
+    "stereo": 92,
+    "source": 0,
+    "wt_bank": 0,
+    "seed_mode": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Reverse Waterfall",
+   "controls": {
+    "time": 56,
+    "density": 32,
+    "size": 18,
+    "shape": 96,
+    "pitch": 0,
+    "rand_time": 30,
+    "rand_size": 24,
+    "rand_shape": 16,
+    "rand_pitch": 0,
+    "feedback": 44,
+    "dry_wet": 80,
+    "reverb": 56,
+    "quality": 0,
+    "freeze": 0,
+    "stereo": 108,
+    "source": 0,
+    "wt_bank": 0,
+    "seed_mode": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

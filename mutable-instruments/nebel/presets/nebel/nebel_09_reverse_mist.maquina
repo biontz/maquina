@@ -1,0 +1,18 @@
+# Maquina Nebel factory preset
+voice = nebel
+name = Reverse Octave Mist
+category = Granular
+tags = long, bright, pitched, modulated
+mode = Granular
+quality = 16b Stereo
+position = 40
+size = 76
+pitch = 12
+density = 96
+texture = 82
+dry_wet = 78
+stereo = 104
+feedback = 44
+reverb = 74
+reverse = On
+sync = Off

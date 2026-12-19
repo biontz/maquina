@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Reverse Waterfall
+category = Granular
+tags = long, modulated, bright
+time = 56
+density = 32
+size = 18
+shape = 96
+pitch = 0
+rand_time = 30
+rand_size = 24
+rand_shape = 16
+rand_pitch = 0
+feedback = 44
+dry_wet = 80
+reverb = 56
+quality = Cold
+stereo = 108
+source = Audio
+wt_bank = Harmonics
+seed_mode = Latched
+sync = Off

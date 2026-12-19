@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:spice",
+ "name": "Lead",
+ "patches": [
+  {
+   "name": "Hypnotic Blend Lead",
+   "controls": {
+    "tune": 0,
+    "cutoff": 72,
+    "resonance": 86,
+    "env_mod": 68,
+    "decay": 74,
+    "accent": 76,
+    "waveform": 64,
+    "filter_mode": 1,
+    "slide_time": 46,
+    "accent_decay": 70,
+    "amp_sustain": 48,
+    "feedback_hpf": 80,
+    "square_drive": 82,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Screaming 303 Lead",
+   "controls": {
+    "tune": 0,
+    "cutoff": 88,
+    "resonance": 116,
+    "env_mod": 92,
+    "decay": 66,
+    "accent": 108,
+    "waveform": 110,
+    "filter_mode": 0,
+    "slide_time": 38,
+    "accent_decay": 62,
+    "amp_sustain": 60,
+    "feedback_hpf": 90,
+    "square_drive": 112,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  }
+ ]
+}

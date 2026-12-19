@@ -1,0 +1,18 @@
+name = Poly-6 Formant Choir
+category = Pad
+tags = long, soft, modulated
+
+mm_voicing = 1
+t1_model = 8
+t1_s1 = 0
+t1_s4 = 28
+t1_s5 = 76
+t1_s6 = 88
+t1_s7 = 112
+t1_s8 = 64
+t1_amp_atk = 44
+t1_amp_hold = 80
+t1_amp_dec = 96
+t1_amp_rel = 88
+t1_fx_ds = 56
+t1_fx_dfb = 58

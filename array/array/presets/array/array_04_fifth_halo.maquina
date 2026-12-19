@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Fifth Halo
+category = Shimmer
+tags = long, soft, pitched, modulated
+time = 60
+density = 30
+size = 88
+shape = 80
+pitch = 7
+rand_time = -22
+rand_size = 18
+rand_shape = 12
+rand_pitch = -8
+feedback = 46
+dry_wet = 70
+reverb = 74
+quality = Sunny
+stereo = 96
+source = Audio
+wt_bank = Harmonics
+seed_mode = Latched
+sync = Off

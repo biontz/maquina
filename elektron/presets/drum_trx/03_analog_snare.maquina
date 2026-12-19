@@ -1,0 +1,16 @@
+# Maquina preset
+voice = drum_trx
+name = Analog Snare
+category = Snare
+tags = punchy, noisy, bright
+ed_model = TRX-SD
+ed_s1 = 64
+ed_s2 = 54
+ed_s3 = 42
+ed_s4 = 44
+ed_s5 = 96
+ed_s6 = 74
+ed_s7 = 64
+ed_s8 = 14
+ed_rev_send = 24
+ed_vol = 116

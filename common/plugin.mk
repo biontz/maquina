@@ -34,7 +34,7 @@ FILES_DSP += Engine.cpp
 endif
 # Maquina Klang / Klong: the host with the Mutable headers in its own
 # translation unit; the Mutable code itself is libklang.a / libklong.a
-ifneq ($(MAQUINA_KLANG)$(MAQUINA_KLONG)$(MAQUINA_ACIDA)$(MAQUINA_BL101)$(MAQUINA_LA50)$(MAQUINA_STRINGS)$(MAQUINA_AETHER),)
+ifneq ($(MAQUINA_KLANG)$(MAQUINA_KLONG)$(MAQUINA_NEBEL)$(MAQUINA_ACIDA)$(MAQUINA_BL101)$(MAQUINA_LA50)$(MAQUINA_STRINGS)$(MAQUINA_AETHER)$(MAQUINA_SPICE)$(MAQUINA_ARRAY)$(MAQUINA_ELEKTRON),)
 FILES_DSP += Engine.cpp
 endif
 
@@ -73,6 +73,11 @@ BUILD_CXX_FLAGS += -DMAQUINA_KLONG=1 $(EURORACK_INCLUDES)
 LINK_FLAGS += $(ENGINE_BUILD)/libklong.a
 $(lv2_dsp) $(clap) $(vst3) $(jack): $(ENGINE_BUILD)/libklong.a
 endif
+ifeq ($(MAQUINA_NEBEL),1)
+BUILD_CXX_FLAGS += -DMAQUINA_NEBEL=1 -Wno-narrowing $(EURORACK_INCLUDES)
+LINK_FLAGS += $(ENGINE_BUILD)/libnebel.a
+$(lv2_dsp) $(clap) $(vst3) $(jack): $(ENGINE_BUILD)/libnebel.a
+endif
 # MAQUINA_ACIDA=1: OpenRB-338's 303 / effects (AcidaHost); the DSP is libacida.a,
 # built bit-exact without -ffast-math (openrb/Makefile)
 ifeq ($(MAQUINA_ACIDA),1)
@@ -105,6 +110,25 @@ ifeq ($(MAQUINA_AETHER),1)
 BUILD_CXX_FLAGS += -DMAQUINA_AETHER=1
 LINK_FLAGS += $(ENGINE_BUILD)/libaether.a
 $(lv2_dsp) $(clap) $(vst3) $(jack): $(ENGINE_BUILD)/libaether.a
+endif
+# MAQUINA_SPICE=1: Maquina Spice (SpiceHost); the Open303 engine is libspice.a (open303/Makefile)
+ifeq ($(MAQUINA_SPICE),1)
+BUILD_CXX_FLAGS += -DMAQUINA_SPICE=1 $(OPEN303_INCLUDES)
+LINK_FLAGS += $(ENGINE_BUILD)/libspice.a
+$(lv2_dsp) $(clap) $(vst3) $(jack): $(ENGINE_BUILD)/libspice.a
+endif
+# MAQUINA_ARRAY=1: Maquina Array (ArrayHost); the engine is libarray.a (array/Makefile),
+# Plaits' wavetables come from libklang.a
+ifeq ($(MAQUINA_ARRAY),1)
+BUILD_CXX_FLAGS += -DMAQUINA_ARRAY=1
+LINK_FLAGS += $(ENGINE_BUILD)/libarray.a $(ENGINE_BUILD)/libklang.a
+$(lv2_dsp) $(clap) $(vst3) $(jack): $(ENGINE_BUILD)/libarray.a $(ENGINE_BUILD)/libklang.a
+endif
+# MAQUINA_ELEKTRON=1: Maquina Elektron series (ElektronHost); headless mdLib is libelektron.a
+ifeq ($(MAQUINA_ELEKTRON),1)
+BUILD_CXX_FLAGS += -DMAQUINA_ELEKTRON=1 $(ELEKTRON_INCLUDES)
+LINK_FLAGS += -flto=auto $(ENGINE_BUILD)/libelektron.a -lpthread -ldl
+$(lv2_dsp) $(clap) $(vst3) $(jack): $(ENGINE_BUILD)/libelektron.a
 endif
 BUILD_CXX_FLAGS += -std=gnu++17 -DMAQUINA_VOICE_INDEX=$(MAQUINA_VOICE_INDEX) $(MAQUINA_INCLUDES)
 LINK_FLAGS += $(ENGINE_BUILD)/libmaquinaengine.a -lm

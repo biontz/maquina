@@ -1,0 +1,17 @@
+# Maquina Spice factory preset
+voice = spice
+name = Devilfish Overdriven Square
+category = Devilfish
+tags = punchy, dirty, boomy
+waveform = 127
+filter_mode = LP 18dB
+cutoff = 46
+resonance = 94
+env_mod = 78
+decay = 42
+accent = 114
+slide_time = 24
+accent_decay = 30
+amp_sustain = 40
+feedback_hpf = 30
+square_drive = 127

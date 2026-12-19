@@ -1,0 +1,14 @@
+# Maquina preset
+voice = drum_trx
+name = Analog Tom
+category = Tom
+tags = pitched, punchy, clean
+ed_model = TRX-XT
+ed_s1 = 52
+ed_s2 = 68
+ed_s3 = 46
+ed_s4 = 48
+ed_s5 = 20
+ed_s6 = 12
+ed_s7 = 32
+ed_vol = 116

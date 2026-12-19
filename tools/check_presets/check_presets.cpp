@@ -28,6 +28,9 @@ static std::string presetDir(const std::string& voice)
     else if (voice == "la50") module = "lasynth/la50";
     else if (voice == "strings") module = "stringmachine/strings";
     else if (voice == "aether" || voice == "aether_fx") module = "soundscape/aether";
+    else if (voice == "spice") module = "open303/spice";
+    else if (voice == "array") module = "array/array";
+    else if (voice == "nebel") module = "mutable-instruments/nebel";
     return module + "/presets/" + voice;
 }
 

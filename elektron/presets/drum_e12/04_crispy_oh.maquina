@@ -1,0 +1,15 @@
+# Maquina preset
+voice = drum_e12
+name = 12-Bit Open Hat
+category = Hat
+tags = lo-fi, bright, long
+ed_model = E12-OH
+ed_s1 = 66
+ed_s2 = 92
+ed_s3 = 28
+ed_s4 = 10
+ed_s5 = 0
+ed_s6 = 0
+ed_s7 = 32
+ed_s8 = 64
+ed_vol = 112

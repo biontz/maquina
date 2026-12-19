@@ -19,6 +19,7 @@ all: plugins gen
 presets:
 	python3 tools/gen_presets.py
 	python3 tools/gen_remote_pages.py
+	python3 sequencers/ritmo/tools/ritmo_presets.py header
 
 engine:
 	$(MAKE) -C drum02/engine
@@ -28,6 +29,29 @@ engine:
 	$(MAKE) -C lasynth
 	$(MAKE) -C stringmachine
 	$(MAKE) -C soundscape
+	$(MAKE) -C open303
+	$(MAKE) -C array
+	$(MAKE) -C ensoniq
+ifneq ($(CROSS_COMPILING),true)
+	$(MAKE) -C elektron
+endif
+
+elektron-plugins: dpf-patches
+	$(MAKE) -C elektron
+	@for p in $(ELEKTRON_PLUGIN_DIRS); do $(MAKE) -C $$p || exit 1; done
+
+ensoniq-plugins: dpf-patches dpf/utils/lv2_ttl_generator
+	$(MAKE) -C ensoniq
+	@for p in $(ENSONIQ_PLUGIN_DIRS); do $(MAKE) -C $$p || exit 1; done
+	@(cd bin/MaquinaASR.lv2 && $(CURDIR)/dpf/utils/lv2_ttl_generator ./MaquinaASR.so)
+	@python3 ensoniq/tools/patch_lv2_ttl.py bin/MaquinaASR.lv2/MaquinaASR.ttl
+
+ensoniq-transwaves:
+	python3 ensoniq/tools/gen_transwaves.py $(HOME)/.local/share/maquina/asr10
+
+elektron-single-plugins: dpf-patches
+	$(MAKE) -C elektron
+	@for p in $(ELEKTRON_SINGLE_PLUGIN_DIRS); do $(MAKE) -C $$p || exit 1; done
 
 # local fixes to the DPF submodule (patches/dpf/*.patch), applied once;
 # a patch that is already applied is skipped
@@ -43,6 +67,8 @@ plugins: engine dpf-patches
 ifneq ($(CROSS_COMPILING),true)
 gen: plugins dpf/utils/lv2_ttl_generator
 	@$(CURDIR)/dpf/utils/generate-ttl.sh
+	@python3 ensoniq/tools/patch_lv2_ttl.py bin/MaquinaASR.lv2/MaquinaASR.ttl
+	@python3 sequencers/ritmo/tools/ritmo_presets.py lv2 bin/MaquinaRitmo.lv2
 	@python3 tools/lv2_preset_banks.py bin/*.lv2
 else
 gen:
@@ -78,6 +104,15 @@ STRINGS_BENCH_FLAGS := -O2 -std=gnu++17 -I$(STRINGS_DIR)/engine tools/strings_be
 AETHER_TEST_FLAGS := -O2 -std=gnu++17 $(MAQUINA_INCLUDES) tools/aether_test/aether_test.cpp \
 	$(AETHER_DIR)/plugins/aether/Engine.cpp
 AETHER_BENCH_FLAGS := -O2 -std=gnu++17 -I$(AETHER_DIR)/engine tools/aether_bench/aether_bench.cpp
+# Maquina Spice: Open303 diode-ladder host & DSP verification
+SPICE_TEST_FLAGS := -O2 -std=gnu++17 $(MAQUINA_INCLUDES) $(OPEN303_INCLUDES) tools/spice_test/spice_test.cpp \
+	$(SPICE_DIR)/plugins/spice/Engine.cpp
+# Maquina Array: Beads-inspired granular / delay / reverb / wavetable DSP & host tests
+ARRAY_TEST_FLAGS := -O2 -std=gnu++17 $(MAQUINA_INCLUDES) tools/array_test/array_test.cpp \
+	$(ARRAY_DIR)/plugins/array/Engine.cpp
+# Maquina Nebel: Clouds Superparasites 8-mode firmware host & isolation tests
+NEBEL_TEST_FLAGS := -O2 -std=gnu++17 -DTEST -Wno-narrowing -w $(EURORACK_INCLUDES) $(MAQUINA_INCLUDES) \
+	tools/nebel_test/nebel_test.cpp $(NEBEL_DIR)/plugins/nebel/Engine.cpp
 tools: ENGINE_DIR := build/engine
 test-aarch64: ENGINE_DIR := build/engine-aarch64
 
@@ -85,6 +120,10 @@ tools: engine
 	$(MAKE) -C tools/render_ref
 	$(CC) -O2 -std=gnu11 $(shell pkg-config --cflags lilv-0) tools/lv2_render/lv2_render.c \
 		$(shell pkg-config --libs lilv-0) -lm -o build/tools/lv2_render
+	$(CXX) -O2 -std=gnu++17 -I$(RITMO_DIR)/engine tools/ritmo_test/ritmo_print.cpp -o build/tools/ritmo_print
+	$(CXX) -O3 -ffast-math -std=gnu++17 -I$(RITMO_DIR)/engine tools/ritmo_test/ritmo_export.cpp -o build/tools/ritmo_export
+	$(CXX) -O2 -std=gnu++17 $(shell pkg-config --cflags lilv-0) tools/ritmo_test/ritmo_host.cpp \
+		$(shell pkg-config --libs lilv-0) -lm -o build/tools/ritmo_host
 	$(CXX) -O2 -std=gnu++17 $(MAQUINA_INCLUDES) tools/resampler_test/resampler_test.cpp -o build/tools/resampler_test
 	$(CXX) -O1 -std=gnu++17 $(MAQUINA_INCLUDES) \
 		tools/check_defaults/check_defaults.cpp drum02/engine/EngineHost.cpp build/engine/libmaquinaengine.a \
@@ -102,6 +141,9 @@ tools: engine
 		$(LA50_DIR)/plugins/la50/Engine.cpp build/engine/liblasynth.a \
 		$(STRINGS_DIR)/plugins/strings/Engine.cpp build/engine/libstrings.a build/engine/libklang.a \
 		$(AETHER_DIR)/plugins/aether/Engine.cpp build/engine/libaether.a \
+		$(OPEN303_INCLUDES) $(SPICE_DIR)/plugins/spice/Engine.cpp build/engine/libspice.a \
+		$(ARRAY_DIR)/plugins/array/Engine.cpp build/engine/libarray.a build/engine/libklang.a \
+		$(NEBEL_DIR)/plugins/nebel/Engine.cpp build/engine/libnebel.a \
 		-lm -o build/tools/preset_measure
 	$(CC) -O1 -std=gnu11 -Idpf/distrho/src tools/clap_latency_check/clap_latency_check.c \
 		-ldl -o build/tools/clap_latency_check
@@ -117,6 +159,9 @@ tools: engine
 	$(CXX) $(STRINGS_BENCH_FLAGS) build/engine/libstrings.a build/engine/libklang.a -o build/tools/strings_bench
 	$(CXX) $(AETHER_TEST_FLAGS) build/engine/libaether.a -o build/tools/aether_test
 	$(CXX) $(AETHER_BENCH_FLAGS) build/engine/libaether.a -o build/tools/aether_bench
+	$(CXX) $(SPICE_TEST_FLAGS) build/engine/libspice.a -o build/tools/spice_test
+	$(CXX) $(ARRAY_TEST_FLAGS) build/engine/libarray.a build/engine/libklang.a -o build/tools/array_test
+	$(CXX) $(NEBEL_TEST_FLAGS) build/engine/libnebel.a -o build/tools/nebel_test
 
 # engine fidelity + isolation, state completeness, resampler quality, GUI
 # defaults, randomizer rules, LV2 validation, every plugin rendered through a real
@@ -144,11 +189,39 @@ test: all tools
 	$(MAKE) --no-print-directory la50-check
 	build/tools/strings_test
 	build/tools/aether_test
+	build/tools/spice_test
+	build/tools/array_test
+	build/tools/nebel_test
+	$(MAKE) --no-print-directory ritmo-check
 	@if command -v cargo >/dev/null; then $(MAKE) --no-print-directory acida-check; \
 	else echo "acida-check: SKIPPED (needs cargo for the Rust reference)"; fi
 	@if command -v avr-gcc >/dev/null && [ -e /usr/include/simavr/sim_avr.h ]; then \
 		$(MAKE) --no-print-directory dredrum-check; \
 	else echo "dredrum-check: SKIPPED (needs avr-gcc + simavr)"; fi
+
+# Maquina Ritmo: the same pattern from its internal clock, MIDI clock and host
+# transport, every note on the (half-)step grid; a busy patch for 6 s; ritmo_export
+# (captured clips) gives the notes the plugin plays
+ritmo-check:
+	@mkdir -p build/test-out build/lv2path-ritmo
+	@ln -sfn $(CURDIR)/bin/MaquinaRitmo.lv2 build/lv2path-ritmo/
+	@export LV2_PATH=$(CURDIR)/build/lv2path-ritmo; \
+	for m in internal midiclock host; do build/tools/ritmo_host $$m 2 > build/test-out/ritmo-$$m.txt || exit 1; done; \
+	cmp -s build/test-out/ritmo-internal.txt build/test-out/ritmo-host.txt || { echo "ritmo: internal != host"; exit 1; }; \
+	grep " 9" build/test-out/ritmo-midiclock.txt > build/test-out/ritmo-midiclock-on.txt; \
+	grep " 9" build/test-out/ritmo-internal.txt | head -n $$(wc -l < build/test-out/ritmo-midiclock-on.txt) | \
+		cmp -s - build/test-out/ritmo-midiclock-on.txt || { echo "ritmo: internal != MIDI clock"; exit 1; }; \
+	build/tools/ritmo_host host 6 length=7 energy=80 t1_synco=40 t5_density=20 mode=1 chaos=40 auto_fill=1 >/dev/null; \
+	i=$$(grep -c " 9" build/test-out/ritmo-internal.txt); \
+	for c in "FROZEN=1 host" "NOSTART=1 midiclock"; do \
+		n=$$(env AUTO=1 $${c% *} build/tools/ritmo_host $${c#* } 2 run=1 2>/dev/null | grep -c " 9"); \
+		[ $$((n * 10)) -ge $$((i * 9)) ] && [ $$((n * 10)) -le $$((i * 11 + 20)) ] || { echo "ritmo: Auto + Run with $$c: $$n notes, internal $$i"; exit 1; }; \
+	done; \
+	n=$$(STOPAT=1 build/tools/ritmo_host host 3 2>/dev/null | awk '$$3 == "99" && $$1 > 1010 {c++} END {print c+0}'); \
+	[ $$n -eq 0 ] || { echo "ritmo: Host mode plays on after the host froze ($$n notes)"; exit 1; }
+	@export LV2_PATH=$(CURDIR)/build/lv2path-ritmo; python3 tools/ritmo_test/check_export.py build/tools
+	@python3 sequencers/ritmo/tools/ritmo_presets.py check build/tools/ritmo_export | tail -n 1
+	@echo "ritmo-check: ok"
 
 # Maquina Acida / Acida FX: the reference output of OpenRB-338's own Rust engine
 # for every scenario (tools/acida_ref; needs cargo, fetches the pinned libm crate)
@@ -251,12 +324,25 @@ aarch64: $(SYSROOT_A64)/usr/lib/aarch64-linux-gnu/libc.so dpf-patches
 	$(MAKE) -C lasynth $(A64_ENV) ENGINE_BUILD=$(CURDIR)/build/engine-aarch64
 	$(MAKE) -C stringmachine $(A64_ENV) ENGINE_BUILD=$(CURDIR)/build/engine-aarch64
 	$(MAKE) -C soundscape $(A64_ENV) ENGINE_BUILD=$(CURDIR)/build/engine-aarch64
+	$(MAKE) -C open303 $(A64_ENV) ENGINE_BUILD=$(CURDIR)/build/engine-aarch64
+	$(MAKE) -C array $(A64_ENV) ENGINE_BUILD=$(CURDIR)/build/engine-aarch64
+	$(MAKE) -C ensoniq $(A64_ENV) ENGINE_BUILD=$(CURDIR)/build/engine-aarch64
 	@for p in $(PLUGIN_DIRS); do $(MAKE) -C $$p $(A64_ENV) TARGETS="lv2_dsp clap vst3" || exit 1; done
 	clang $(A64_FLAGS) dpf/utils/lv2-ttl-generator/lv2_ttl_generator.c -ldl -o build/aarch64/lv2_ttl_generator
 	@for b in bin-aarch64/*.lv2; do \
 		(cd $$b && $(QEMU_A64) $(CURDIR)/build/aarch64/lv2_ttl_generator ./$$(ls *.so | head -n1)) || exit 1; \
 	done
+	@python3 ensoniq/tools/patch_lv2_ttl.py bin-aarch64/MaquinaASR.lv2/MaquinaASR_dsp.ttl
+	python3 sequencers/ritmo/tools/ritmo_presets.py lv2 bin-aarch64/MaquinaRitmo.lv2
 	python3 tools/lv2_preset_banks.py bin-aarch64/*.lv2
+
+ensoniq-aarch64: $(SYSROOT_A64)/usr/lib/aarch64-linux-gnu/libc.so dpf-patches
+	$(MAKE) -C ensoniq $(A64_ENV) ENGINE_BUILD=$(CURDIR)/build/engine-aarch64
+	$(MAKE) -C ensoniq/plugins/asr $(A64_ENV)
+	@mkdir -p build/aarch64
+	clang $(A64_FLAGS) dpf/utils/lv2-ttl-generator/lv2_ttl_generator.c -ldl -o build/aarch64/lv2_ttl_generator
+	@(cd bin-aarch64/MaquinaASR.lv2 && $(QEMU_A64) $(CURDIR)/build/aarch64/lv2_ttl_generator ./MaquinaASR_dsp.so)
+	@python3 ensoniq/tools/patch_lv2_ttl.py bin-aarch64/MaquinaASR.lv2/MaquinaASR_dsp.ttl
 
 test-aarch64: aarch64
 	$(MAKE) -C tools/render_ref CC="clang $(A64_FLAGS)" ENGINE_BUILD=$(CURDIR)/build/engine-aarch64 \
@@ -286,6 +372,13 @@ test-aarch64: aarch64
 	$(QEMU_A64) build/tools-aarch64/strings_test
 	clang++ $(A64_FLAGS) $(AETHER_TEST_FLAGS) build/engine-aarch64/libaether.a -o build/tools-aarch64/aether_test
 	$(QEMU_A64) build/tools-aarch64/aether_test
+	clang++ $(A64_FLAGS) $(SPICE_TEST_FLAGS) build/engine-aarch64/libspice.a -o build/tools-aarch64/spice_test
+	$(QEMU_A64) build/tools-aarch64/spice_test
+	clang++ $(A64_FLAGS) $(ARRAY_TEST_FLAGS) build/engine-aarch64/libarray.a build/engine-aarch64/libklang.a \
+		-o build/tools-aarch64/array_test
+	$(QEMU_A64) build/tools-aarch64/array_test
+	clang++ $(A64_FLAGS) $(NEBEL_TEST_FLAGS) build/engine-aarch64/libnebel.a -o build/tools-aarch64/nebel_test
+	$(QEMU_A64) build/tools-aarch64/nebel_test
 
 # Maquina Strings: the engine's CPU load per scenario on this computer, with a Pi 4 estimate
 # (tools/strings_bench: load x 5, see there)
@@ -332,6 +425,8 @@ macos-x86_64 macos-arm64: macos-%: dpf-patches
 	$(MAKE) -C lasynth $(call macos_env,$*) ENGINE_BUILD=$(CURDIR)/build/engine-macos-$*
 	$(MAKE) -C stringmachine $(call macos_env,$*) ENGINE_BUILD=$(CURDIR)/build/engine-macos-$*
 	$(MAKE) -C soundscape $(call macos_env,$*) ENGINE_BUILD=$(CURDIR)/build/engine-macos-$*
+	$(MAKE) -C open303 $(call macos_env,$*) ENGINE_BUILD=$(CURDIR)/build/engine-macos-$*
+	$(MAKE) -C array $(call macos_env,$*) ENGINE_BUILD=$(CURDIR)/build/engine-macos-$*
 	@for p in $(MACOS_PLUGINS); do $(MAKE) -C $$p $(call macos_env,$*) TARGETS="clap vst3" || exit 1; done
 
 macos: $(MACOS_ARCHS:%=macos-%)
@@ -377,7 +472,7 @@ macos-dmg:
 # one small disk image per instrument, its FX version included (the GitHub release's
 # single downloads): dist/Maquina-<Name>-<version>-macOS.dmg, each with the installer,
 # the notes and an install test. Groups whose bundles are not in bin-macos/ are skipped.
-MACOS_DMG_GROUPS := Kick Tom Snare Cymbal HiHat Dredrum Plethora Oneiroi Klang Klong Acida BL101 LA50 Strings Aether
+MACOS_DMG_GROUPS := Kick Tom Snare Cymbal HiHat Dredrum Plethora Oneiroi Klang Klong Acida BL101 LA50 Strings Aether Spice Array Nebel
 macos-dmg-each:
 	@mkdir -p dist build
 	@for g in $(MACOS_DMG_GROUPS); do \
@@ -400,8 +495,11 @@ clean:
 	$(MAKE) -C lasynth clean
 	$(MAKE) -C stringmachine clean
 	$(MAKE) -C soundscape clean
+	$(MAKE) -C open303 clean
+	$(MAKE) -C array clean
+	$(MAKE) -C ensoniq clean
 	$(MAKE) clean -C dpf/utils/lv2-ttl-generator
 	rm -rf bin build bin-macos bin-macos-* dist
 
-.PHONY: presets all engine dpf-patches plugins gen tools test install clean aarch64 test-aarch64 dredrum-flash dredrum-check \
+.PHONY: ritmo-check presets all engine dpf-patches plugins gen tools test install clean aarch64 test-aarch64 dredrum-flash dredrum-check \
 	oneiroi-check acida-ref acida-check bl101-ref bl101-check la50-check strings-bench macos macos-test macos-dist macos-dmg macos-dmg-each

@@ -1,0 +1,95 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:nebel",
+ "name": "Oliverb",
+ "patches": [
+  {
+   "name": "Oliverb Cathedral",
+   "controls": {
+    "mode": 4,
+    "quality": 0,
+    "position": 24,
+    "size": 98,
+    "pitch": 0,
+    "density": 96,
+    "texture": 56,
+    "dry_wet": 76,
+    "stereo": 104,
+    "feedback": 42,
+    "reverb": 52,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Oliverb Octave Shimmer",
+   "controls": {
+    "mode": 4,
+    "quality": 0,
+    "position": 18,
+    "size": 92,
+    "pitch": 12,
+    "density": 92,
+    "texture": 70,
+    "dry_wet": 74,
+    "stereo": 110,
+    "feedback": 48,
+    "reverb": 62,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Oliverb Dark Cavern",
+   "controls": {
+    "mode": 4,
+    "quality": 0,
+    "position": 52,
+    "size": 114,
+    "pitch": -12,
+    "density": 104,
+    "texture": 32,
+    "dry_wet": 82,
+    "stereo": 94,
+    "feedback": 28,
+    "reverb": 68,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Oliverb Wooden Room",
+   "controls": {
+    "mode": 4,
+    "quality": 0,
+    "position": 8,
+    "size": 38,
+    "pitch": 0,
+    "density": 56,
+    "texture": 62,
+    "dry_wet": 48,
+    "stereo": 82,
+    "feedback": 30,
+    "reverb": 22,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

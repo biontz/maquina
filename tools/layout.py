@@ -4,12 +4,15 @@
   befaco/plethora/        Befaco Noise Plethora
   befaco/oneiroi/         Befaco Oneiroi: oneiroi + oneiroi_fx
   euro-modules/dredrum/   Dredrum
-  mutable-instruments/    Mutable Instruments: klang/ (Plaits), klong/ (Rings: klong + klong_fx)
+  mutable-instruments/    Mutable Instruments: klang/ (Plaits), klong/ (Rings: klong + klong_fx),
+                          nebel/ (Clouds Superparasites: nebel)
   openrb/acida/           OpenRB-338 (ReBirth RB-338 reimplementation): acida + acida_fx
   s1vave/bl101/           S1Vave (SH-101-style firmware): bl101 + bl101_fx
   lasynth/la50/           LA synthesis playing D-50 patches (dsynkant + Munt): la50
   stringmachine/strings/  string machine (after jpcima's string-machine) + Plaits wavetables: strings
   soundscape/aether/      stereo texture/drone synth + spatial/shimmer processor: aether + aether_fx
+  open303/spice/          Open303 diode-ladder TB-303 bass synth (Robin Schmidt): spice
+  array/array/            Beads-inspired stereo granular / delay / reverb / wavetable processor: array
 
 each with engine/, third_party/, plugins/<plugin>/ and presets/<voice>/.
 """
@@ -24,11 +27,15 @@ ONEIROI = os.path.join(ROOT, "befaco", "oneiroi")
 DREDRUM = os.path.join(ROOT, "euro-modules", "dredrum")
 KLANG = os.path.join(ROOT, "mutable-instruments", "klang")
 KLONG = os.path.join(ROOT, "mutable-instruments", "klong")
+NEBEL = os.path.join(ROOT, "mutable-instruments", "nebel")
 ACIDA = os.path.join(ROOT, "openrb", "acida")
 BL101 = os.path.join(ROOT, "s1vave", "bl101")
 LA50 = os.path.join(ROOT, "lasynth", "la50")
 STRINGS = os.path.join(ROOT, "stringmachine", "strings")
 AETHER = os.path.join(ROOT, "soundscape", "aether")
+SPICE = os.path.join(ROOT, "open303", "spice")
+ARRAY = os.path.join(ROOT, "array", "array")
+ELEKTRON = os.path.join(ROOT, "elektron")
 
 LXR_FW = os.path.join(DRUM02, "third_party", "lxr-firmware")
 
@@ -40,11 +47,19 @@ MODULE_OF = {
     "oneiroi": ONEIROI, "oneiroi_fx": ONEIROI,
     "klang": KLANG,
     "klong": KLONG, "klong_fx": KLONG,
+    "nebel": NEBEL,
     "acida": ACIDA, "acida_fx": ACIDA,
     "bl101": BL101, "bl101_fx": BL101,
     "la50": LA50,
     "strings": STRINGS,
     "aether": AETHER, "aether_fx": AETHER,
+    "spice": SPICE,
+    "array": ARRAY,
+    "drum_trx": ELEKTRON, "drum_efm": ELEKTRON, "drum_e12": ELEKTRON,
+    "drum_pi": ELEKTRON, "drum_fx": ELEKTRON,
+    "mono_sw": ELEKTRON, "mono_sid": ELEKTRON, "mono_fm": ELEKTRON,
+    "mono_vo": ELEKTRON, "mono_digi": ELEKTRON, "mono_fx": ELEKTRON,
+    "drum": ELEKTRON, "mono": ELEKTRON,
 }
 
 

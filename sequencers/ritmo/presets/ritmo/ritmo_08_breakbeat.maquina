@@ -1,0 +1,17 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Breakbeat
+category = Breaks
+tags = break, ghost snares
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 15
+branch = 6
+t2_density = 12.5
+t2_synco = 30
+t3_density = 100
+t3_vdepth = 45
+t4_density = 6
+swing = 55

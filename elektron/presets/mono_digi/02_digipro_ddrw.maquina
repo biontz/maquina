@@ -1,0 +1,20 @@
+# Maquina preset
+voice = mono_digi
+name = DoubleDraw Crunch
+category = Bass
+tags = dirty, lo-fi, punchy
+em_model = DPRO-DDRW
+em_voicing = Mono
+em_s1 = 4
+em_s2 = 16
+em_s3 = 64
+em_s4 = 0
+em_s5 = 24
+em_s6 = 68
+em_s7 = 32
+em_s8 = 116
+em_amp_atk = 0
+em_amp_hold = 16
+em_amp_dec = 54
+em_amp_rel = 24
+em_amp_dist = 84

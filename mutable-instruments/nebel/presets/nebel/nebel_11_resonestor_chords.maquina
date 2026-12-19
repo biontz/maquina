@@ -1,0 +1,18 @@
+# Maquina Nebel factory preset
+voice = nebel
+name = Resonestor Chords
+category = Resonestor
+tags = pitched, metallic, long
+mode = Resonestor
+quality = 16b Stereo
+position = 42
+size = 68
+pitch = 0
+density = 92
+texture = 52
+dry_wet = 36
+stereo = 98
+feedback = 24
+reverb = 64
+reverse = Off
+sync = Off

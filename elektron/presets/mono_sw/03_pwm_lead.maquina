@@ -1,0 +1,24 @@
+# Maquina preset
+voice = mono_sw
+name = Pulse Width Lead
+category = Lead
+tags = bright, modulated, punchy
+em_model = SWAVE-PUL
+em_voicing = Mono
+em_s1 = 64
+em_s2 = 64
+em_s3 = 52
+em_s4 = 44
+em_s5 = 20
+em_s6 = 0
+em_s7 = 0
+em_s8 = 114
+em_amp_atk = 0
+em_amp_hold = 24
+em_amp_dec = 72
+em_amp_rel = 36
+em_amp_port = 18
+em_flt_base = 20
+em_flt_wdth = 88
+em_flt_lpq = 30
+em_fx_ds = 36

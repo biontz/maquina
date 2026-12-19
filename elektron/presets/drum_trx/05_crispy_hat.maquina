@@ -1,0 +1,12 @@
+# Maquina preset
+voice = drum_trx
+name = Crispy Closed Hat
+category = Hat
+tags = short, metallic, bright
+ed_model = TRX-CH
+ed_s1 = 28
+ed_s2 = 34
+ed_s3 = 64
+ed_s4 = 108
+ed_s5 = 72
+ed_vol = 112

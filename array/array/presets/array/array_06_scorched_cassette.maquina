@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Scorched Cassette
+category = Tape
+tags = dark, dirty, lo-fi, modulated
+time = 68
+density = -18
+size = 94
+shape = 74
+pitch = 0
+rand_time = -16
+rand_size = -12
+rand_shape = 12
+rand_pitch = -5
+feedback = 62
+dry_wet = 76
+reverb = 42
+quality = Scorched
+stereo = 68
+source = Audio
+wt_bank = Harmonics
+seed_mode = Latched
+sync = Off

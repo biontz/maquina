@@ -1,0 +1,19 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Trap Hats
+category = Hip Hop
+tags = half time, hat rolls
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 12.5
+branch = 1
+t2_density = 6
+t3_density = 100
+t3_roll = 35
+roll_hits = 4
+roll_ramp = 60
+t3_vshape = 3
+t3_vdepth = 50
+t3_vlength = 8

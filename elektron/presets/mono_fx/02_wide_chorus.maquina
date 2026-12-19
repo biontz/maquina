@@ -1,0 +1,18 @@
+# Maquina preset
+voice = mono_fx
+name = Wide Stereo Chorus
+category = Chorus
+tags = modulated, soft, clean
+em_model = FX-CHOR
+em_s1 = 72
+em_s2 = 34
+em_s3 = 36
+em_s4 = 112
+em_s5 = 12
+em_s6 = 116
+em_s7 = 68
+em_s8 = 127
+em_amp_hold = 127
+em_amp_dec = 127
+em_amp_rel = 127
+em_amp_vol = 118

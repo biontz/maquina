@@ -1,0 +1,25 @@
+name = Hybrid All-Star Kit
+category = Kit
+tags = punchy, metallic, bright
+
+t1_model = 4
+t1_s1 = 40
+t1_s2 = 72
+t2_model = 17
+t2_s1 = 62
+t2_rev_send = 28
+t3_model = 26
+t4_model = 42
+t5_model = 28
+t5_rev_send = 32
+t6_model = 43
+t6_del_send = 40
+t7_model = 10
+t8_model = 32
+t9_model = 21
+t10_model = 46
+ed_mdel_time = 48
+ed_mdel_fb = 44
+ed_mdel_lev = 96
+ed_mrev_dec = 64
+ed_mrev_lev = 96

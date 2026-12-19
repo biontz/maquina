@@ -29,6 +29,9 @@
 #include "La50Host.hpp"
 #include "StringsHost.hpp"
 #include "AetherHost.hpp"
+#include "SpiceHost.hpp"
+#include "ArrayHost.hpp"
+#include "NebelHost.hpp"
 #include "ExtraParams.hpp"
 #include "VoiceTables.generated.hpp"
 
@@ -168,6 +171,18 @@ int main(int argc, char** argv)
     }
     if (isAether(d.voice)) {
         AetherHost host(d, 7);
+        return measure(host, d, settings, wav);
+    }
+    if (isSpice(d.voice)) {
+        SpiceHost host(d, 7);
+        return measure(host, d, settings, wav);
+    }
+    if (isArray(d.voice)) {
+        ArrayHost host(d, 7);
+        return measure(host, d, settings, wav);
+    }
+    if (isNebel(d.voice)) {
+        NebelHost host(d, 7);
         return measure(host, d, settings, wav);
     }
     EngineHost host(d, 7);

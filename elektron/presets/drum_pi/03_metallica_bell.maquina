@@ -1,0 +1,13 @@
+# Maquina preset
+voice = drum_pi
+name = Metallica Bell
+category = Metallica
+tags = metallic, long, pitched
+ed_model = PI-ML
+ed_s1 = 70
+ed_s2 = 88
+ed_s3 = 76
+ed_s4 = 58
+ed_del_send = 36
+ed_rev_send = 40
+ed_vol = 114

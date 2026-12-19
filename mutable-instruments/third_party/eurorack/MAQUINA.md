@@ -8,7 +8,9 @@ Maquina Klang (Plaits) and Maquina Klong / Klong FX (Rings):
   - `rings/dsp/`, `rings/resources.{cc,h}`
   - `README.md` (licensing section)
 - github.com/pichenettes/stmlib @ d18def816c51d1da0c108236928b2bbd25c17481
-  - `stmlib.h`, `dsp/*.h` + `units.cc` + `atan.cc`, `utils/*.h` + `random.cc`, `LICENSE`
+  - `stmlib.h`, `dsp/*.h` + `units.cc` + `atan.cc`, `fft/shy_fft.h`, `utils/*.h` + `random.cc`, `LICENSE`
+- github.com/patrickdowling/superparasites @ 2e9ed7c (Clouds + Matthias Puech's Parasites + Julius Kammerl's Beat-Repeat/Spectral Clouds, MIT)
+  - `supercell/dsp/`, `supercell/resources.{cc,h}` (8 modes: Granular, WSOLA Stretch, Looping Delay, Spectral, Oliverb, Resonestor, Beat-Repeat, Spectral Clouds)
 
 Licence: the STM32 projects' code (Plaits, Rings, stmlib) is MIT (see
 `stmlib/LICENSE` and the header of every file). Copyright Émilie Gillet.

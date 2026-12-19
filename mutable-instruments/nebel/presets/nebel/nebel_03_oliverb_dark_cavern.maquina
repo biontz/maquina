@@ -1,0 +1,18 @@
+# Maquina Nebel factory preset
+voice = nebel
+name = Oliverb Dark Cavern
+category = Oliverb
+tags = long, dark, boomy, modulated
+mode = Oliverb
+quality = 16b Stereo
+position = 52
+size = 114
+pitch = -12
+density = 104
+texture = 32
+dry_wet = 82
+stereo = 94
+feedback = 28
+reverb = 68
+reverse = Off
+sync = Off

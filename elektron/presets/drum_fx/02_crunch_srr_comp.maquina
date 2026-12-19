@@ -1,0 +1,21 @@
+# Maquina preset
+voice = drum_fx
+name = 12-Bit Crunch Bus
+category = Dynamix
+tags = lo-fi, dirty, punchy
+ed_model = INP-G
+ed_s1 = 127
+ed_s2 = 0
+ed_s3 = 0
+ed_s4 = 127
+ed_s5 = 127
+ed_srr = 28
+ed_dist = 36
+ed_del_send = 16
+ed_rev_send = 20
+ed_mdyn_atk = 18
+ed_mdyn_rel = 44
+ed_mdyn_trsh = 68
+ed_mdyn_rat = 64
+ed_mdyn_out = 84
+ed_mdyn_mix = 110

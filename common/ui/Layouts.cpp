@@ -24,7 +24,11 @@ Credit creditOf(uint8_t v)
         return { "based on Befaco Oneiroi firmware \xc2\xb7 unofficial", "after Oneiroi \xc2\xb7 unofficial" };
     if (v == maquina::kKlangVoice) return { "after MI Plaits \xc2\xb7 unofficial", "after Plaits \xc2\xb7 unofficial" };
     if (maquina::isKlong(v)) return { "after MI Rings \xc2\xb7 unofficial", "after Rings \xc2\xb7 unofficial" };
+    if (maquina::isArray(v)) return { "after MI Beads \xc2\xb7 unofficial", "after Beads \xc2\xb7 unofficial" };
+    if (maquina::isNebel(v)) return { "Clouds Superparasites \xc2\xb7 MIT \xc2\xb7 unofficial", "Superparasites \xc2\xb7 unofficial" };
+    if (maquina::isElektron(v)) return { "gearmulator-md-mm \xc2\xb7 GPL-3.0 \xc2\xb7 unofficial", "gearmulator \xc2\xb7 unofficial" };
     if (maquina::isAcida(v)) return { "based on OpenRB-338 \xc2\xb7 unofficial", "OpenRB-338 \xc2\xb7 unofficial" };
+    if (maquina::isSpice(v)) return { "based on Open303 \xc2\xb7 Robin Schmidt", "Open303 \xc2\xb7 unofficial" };
     if (maquina::isBl101(v))
         return { "based on S1Vave by Andrew GG \xc2\xb7 unofficial", "after S1Vave \xc2\xb7 unofficial" };
     if (maquina::isStrings(v))
@@ -227,6 +231,69 @@ void makeAcida(Layout& L)
     makeDrawer(L, py + ph);
 }
 
+// Maquina Spice: 2-row Acida silver TB-303 panel (Row 1: classic 303 + Wave/Filter;
+// Row 2: Devilfish mods strip separated by the brushed-metal seam)
+void makeSpice(Layout& L)
+{
+    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset;
+    const float row1H = 212, row2H = 148, ph = row1H + row2H;
+    L.panel = { px, py, pw, ph };
+    L.decos.push_back({ Deco::Seam, { px, py + row1H, pw, 1 } });
+
+    // Row 1 columns: [waveform/filter 124] | tone knobs (flex) | [acc vel, gain 130] | [logo 150+12]
+    const float x0 = px + 16, gap = 12, vr = 1.5f;
+    const float waveX = x0, waveW = 124;
+    const float vr1 = waveX + waveW + gap;
+    const float toneX = vr1 + vr + gap;
+    const float logoW = 162, accW = 130;
+    const float logoX = px + pw - 16 - logoW;
+    const float vr3 = logoX - gap - vr;
+    const float accX = vr3 - gap - accW;
+    const float vr2 = accX - gap - vr;
+    const float toneW = vr2 - gap - toneX;
+    for (float vx : { vr1, vr2, vr3 }) L.decos.push_back({ Deco::VRule, { vx, py + 22, vr, row1H - 44 } });
+    L.decos.push_back({ Deco::Logo, { logoX + 12, py, logoW - 12, row1H } });
+
+    const float labelY = py + 55.5f, ky = py + 112, valueY = py + 169;
+    static const struct { const char* sym; const char* label; float size; } kTone[] = {
+        { "tune", "Tuning", 58 }, { "cutoff", "Cut off\nfreq", 82 }, { "resonance", "Resonance", 58 },
+        { "env_mod", "Env mod", 58 }, { "decay", "Decay", 58 }, { "accent", "Accent", 58 },
+    };
+    const float colW = 84, step = (toneW - colW) / 5;
+    for (int k = 0; k < 6; ++k)
+        addKnob(L, kTone[k].sym, kTone[k].label, toneX + colW / 2 + k * step, labelY, ky, valueY, kTone[k].size, colW);
+    addKnob(L, "accent_vel", "Acc vel", accX + 29, labelY, ky, valueY, 44, 58);
+    addKnob(L, "gain", "Gain", accX + 29 + 72, labelY, ky, valueY, 44, 58);
+
+    // Left column: continuous WAVEFORM blend knob (top) + FILTER mode LED window (bottom)
+    const float wcx = waveX + waveW / 2;
+    addKnob(L, "waveform", "Wave", wcx, py + 28, py + 66, py + 104, 46, 92);
+    if (const int p = findParam("filter_mode"); p >= 0) {
+        const float ey = py + 128;
+        Ctl c { uint32_t(p), CtlType::Select, "Filter", wcx - 55, ey, 110, 46 };
+        c.ax = wcx; c.ay = ey + 20 + 13; c.size = 1; c.bw = 110; c.bh = 26; c.labelY = ey + 13;
+        L.ctls.push_back(c);
+    }
+
+    // Row 2: DEVILFISH MODS strip
+    const float ry = py + row1H;
+    L.decos.push_back({ Deco::Heading, { px + 24, ry + 14, 0, 0 }, "DEVILFISH MODS" });
+    static const struct { const char* sym; const char* label; } kMod[] = {
+        { "slide_time", "Slide" },
+        { "accent_decay", "Acc decay" },
+        { "amp_sustain", "Sustain" },
+        { "feedback_hpf", "FB HPF" },
+        { "square_drive", "Sq drive" },
+    };
+    const float mLabelY = ry + 48, mKy = ry + 86, mValY = ry + 124;
+    const float mX0 = px + 88, mX1 = px + pw - 88;
+    const float mStep = (mX1 - mX0) / 4.f;
+    for (int k = 0; k < 5; ++k)
+        addKnob(L, kMod[k].sym, kMod[k].label, mX0 + float(k) * mStep, mLabelY, mKy, mValY, 50, 96);
+
+    makeDrawer(L, py + ph);
+}
+
 // ---------------------------------------------------------------------------
 // Mutable light grey: Klang (DESIGN-GUIDE §3.5; mockups/klang.html)
 
@@ -358,6 +425,205 @@ void makeKlong(Layout& L)
     if (fx) addWindow(L, "note_source", "Notes", rc, oy + 150 + 14, 120, 28, oy + 178 + 8 + 7.8f);
     const float gy = oy + (fx ? 268 : 212);
     ledRing(addKnob(L, "gain", "Gain", ox + 640, gy + 40 + 7.8f, gy, gy + 40 + 24.4f, 52, 140), kLedGreen);
+    makeDrawer(L, py + ph);
+}
+
+// Array: Mutable light grey at 1100 px (Beads-inspired granular / delay / reverb / wavetable)
+void makeArray(Layout& L)
+{
+    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset, ph = 500;
+    L.panel = { px, py, pw, ph };
+    const float x0 = px + 28, x1 = px + pw - 28, cy = py + 38;
+    L.decos.push_back({ Deco::Logo, { x0, cy - 17, 170, 34 } });
+
+    auto seg = [&](const char* sym, const char* lbl, float sx, float sy, float bw, float bh,
+                   int cols, const char* const* labels, float labelX = 0.f, float labelY = 0.f) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        Ctl c { uint32_t(p), CtlType::Select, lbl, sx, sy, bw, bh };
+        c.ax = sx + bw / 2; c.ay = sy + bh / 2; c.size = 1; c.bw = bw; c.bh = bh;
+        c.look = Ctl::Seg; c.cols = uint8_t(cols); c.segLabels = labels;
+        c.labelX = labelX; c.labelY = labelY;
+        L.ctls.push_back(c);
+    };
+    auto ledBtn = [&](const char* sym, const char* lbl, float bx, float by, float bw, Rgb rgb) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        Ctl c { uint32_t(p), CtlType::Toggle, lbl, bx, by - 17, bw, 34 };
+        c.ay = by; c.ledX = bx + 10; c.stepX = bx + 35; c.labelX = bx + 55;
+        c.look = Ctl::LedButton; c.led = true; c.ledRgb = rgb;
+        L.ctls.push_back(c);
+    };
+
+    // Top bar: [■ Array] | QUALITY [COLD|SUNNY|SCORCH|BRIGHT] | SEED [LATCH|GATE|TRIG] | FREEZE | SYNC
+    L.decos.push_back({ Deco::Divider, { 196, cy - 14, 1.5f, 28 } });
+    static const char* const kQualLbls[4] = { "Cold", "Sunny", "Scorch", "Bright" };
+    seg("quality", "Quality", 274, cy - 15, 286, 30, 4, kQualLbls, 210, cy);
+
+    L.decos.push_back({ Deco::Divider, { 574, cy - 14, 1.5f, 28 } });
+    static const char* const kSeedLbls[3] = { "Latch", "Gate", "Trig" };
+    seg("seed_mode", "Seed", 632, cy - 15, 192, 30, 3, kSeedLbls, 588, cy);
+
+    L.decos.push_back({ Deco::Divider, { 838, cy - 14, 1.5f, 28 } });
+    ledBtn("freeze", "Freeze", 850, cy, 108, kLedCyan);
+    ledBtn("sync", "Sync", 968, cy, 94, kLedGreen);
+
+    L.decos.push_back({ Deco::Divider, { x0, py + 72, x1 - x0, 1.5f } });
+
+    // Left Zone (5 columns): GRANULAR · DELAY ENGINE
+    {
+        Deco d { Deco::RuleText, { x0, py + 94, 642, 0 }, "Granular \xc2\xb7 Delay Engine" };
+        d.led = true; d.rgb = kLedCyan;
+        L.decos.push_back(d);
+    }
+    const float ky = py + 158, ly = py + 216, vy = py + 231;
+    const float dy0 = py + 244, dy1 = py + 266;
+    const float sy = py + 296, sly = py + 328, svy = py + 343;
+    static const struct {
+        const char* sym; const char* label; Rgb ring;
+        const char* sub; const char* subLabel; Rgb subRing;
+    } kGranCols[5] = {
+        { "time",    "Time",    kLedCyan,  "rand_time",  "Rnd Time",  kLedCyan  },
+        { "density", "Density", kLedAmber, "stereo",     "Stereo",    kLedGreen },
+        { "size",    "Size",    kLedCyan,  "rand_size",  "Rnd Size",  kLedCyan  },
+        { "shape",   "Shape",   kLedCyan,  "rand_shape", "Rnd Shape", kLedCyan  },
+        { "pitch",   "Pitch",   kLedAmber, "rand_pitch", "Rnd Pitch", kLedAmber },
+    };
+    const float colW = 122, colGap = 8;
+    for (int k = 0; k < 5; ++k) {
+        const float cx = x0 + float(k) * (colW + colGap) + colW / 2;
+        ledRing(addKnob(L, kGranCols[k].sym, kGranCols[k].label, cx, ly, ky, vy, 82, colW), kGranCols[k].ring);
+        L.decos.push_back({ Deco::Dotted, { cx, dy0, 0, dy1 - dy0 } });
+        ledRing(addKnob(L, kGranCols[k].sub, kGranCols[k].subLabel, cx, sly, sy, svy, 40, colW), kGranCols[k].subRing);
+    }
+
+    // Vertical dotted separator
+    L.decos.push_back({ Deco::Dotted, { 696, py + 92, 0, 266 } });
+
+    // Right Zone (3 columns): FEEDBACK · SPACE · MIX
+    {
+        Deco d { Deco::RuleText, { 712, py + 94, x1 - 712, 0 }, "Feedback \xc2\xb7 Space \xc2\xb7 Mix" };
+        d.led = true; d.rgb = kLedGreen;
+        L.decos.push_back(d);
+    }
+    const float rColW = 110, rGap = 10;
+    auto rColX = [&](int k) { return 712.f + float(k) * (rColW + rGap) + rColW / 2; };
+    ledRing(addKnob(L, "feedback", "Feedback", rColX(0), ly, ky, vy, 70, rColW), kLedGreen);
+    ledRing(addKnob(L, "dry_wet",  "Dry / Wet", rColX(1), ly, ky, vy, 70, rColW), kLedGreen);
+    ledRing(addKnob(L, "reverb",   "Reverb",    rColX(2), ly, ky, vy, 70, rColW), kLedGreen);
+
+    L.decos.push_back({ Deco::Dotted, { rColX(0), dy0, 0, dy1 - dy0 } });
+    L.decos.push_back({ Deco::Dotted, { rColX(1), dy0, 0, dy1 - dy0 } });
+    ledRing(addKnob(L, "in_gain", "In Gain",  rColX(0), sly, sy, svy, 40, rColW), kLedGreen);
+    ledRing(addKnob(L, "gain",    "Out Gain", rColX(1), sly, sy, svy, 40, rColW), kLedGreen);
+    ledBtn("midi_pitch", "V/Oct", rColX(2) - 52, sy, 104, kLedAmber);
+
+    // Bottom Strip: SOURCE · PLAITS WAVETABLE SYNTH
+    {
+        Deco d { Deco::RuleText, { x0, py + 382, x1 - x0, 0 }, "Source \xc2\xb7 Plaits Wavetable Synth" };
+        d.led = true; d.rgb = kLedAmber;
+        L.decos.push_back(d);
+    }
+    const float wy = py + 412;
+    static const char* const kSrcLbls[3] = { "Audio", "Wavetable", "Both" };
+    seg("source", "Input Source", x0, wy, 282, 34, 3, kSrcLbls, 0.f, wy + 52);
+
+    L.decos.push_back({ Deco::Divider, { 338, wy + 2, 1.5f, 30 } });
+    static const char* const kBankLbls[8] = { "Harm", "Form", "Digi", "Organ", "Vowel", "Waves", "Sweep", "Chaos" };
+    seg("wt_bank", "Plaits Wavetable Bank", 358, wy, x1 - 358, 34, 8, kBankLbls, 0.f, wy + 52);
+
+    makeDrawer(L, py + ph);
+}
+
+// Nebel: Mutable light grey at 1100 px (Clouds Superparasites 8-mode processor:
+// Granular, Stretch, Parasites Looping Delay, Spectral, Oliverb, Resonestor, Beat-Repeat, Spectral Clouds)
+void makeNebel(Layout& L)
+{
+    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = kWidth - 2 * kChromeInset, ph = 448;
+    L.panel = { px, py, pw, ph };
+    const float x0 = px + 28, x1 = px + pw - 28, cy = py + 38;
+    L.decos.push_back({ Deco::Logo, { x0, cy - 17, 152, 34 } });
+
+    auto seg = [&](const char* sym, const char* lbl, float sx, float sy, float bw, float bh,
+                   int cols, const char* const* labels, float labelX = 0.f, float labelY = 0.f) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        Ctl c { uint32_t(p), CtlType::Select, lbl, sx, sy, bw, bh };
+        c.ax = sx + bw / 2; c.ay = sy + bh / 2; c.size = 1; c.bw = bw; c.bh = bh;
+        c.look = Ctl::Seg; c.cols = uint8_t(cols); c.segLabels = labels;
+        c.labelX = labelX; c.labelY = labelY;
+        L.ctls.push_back(c);
+    };
+    auto ledBtn = [&](const char* sym, const char* lbl, float bx, float by, float bw, Rgb rgb) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        Ctl c { uint32_t(p), CtlType::Toggle, lbl, bx, by - 17, bw, 34 };
+        c.ay = by; c.ledX = bx + 10; c.stepX = bx + 35; c.labelX = bx + 55;
+        c.look = Ctl::LedButton; c.led = true; c.ledRgb = rgb;
+        L.ctls.push_back(c);
+    };
+
+    // Top bar: [■ Nebel] | QUALITY [16B ST|16B M|8B ST|8B M] | FREEZE | REV | SYNC | V/OCT
+    L.decos.push_back({ Deco::Divider, { 188, cy - 14, 1.5f, 28 } });
+    static const char* const kQualLbls[4] = { "16b St", "16b M", "8b St", "8b M" };
+    seg("quality", "Quality", 264, cy - 15, 256, 30, 4, kQualLbls, 200, cy);
+
+    L.decos.push_back({ Deco::Divider, { 534, cy - 14, 1.5f, 28 } });
+    ledBtn("freeze",     "Freeze",  546, cy, 110, kLedCyan);
+    ledBtn("reverse",    "Reverse", 666, cy, 120, kLedAmber);
+    ledBtn("sync",       "Sync",    796, cy, 94,  kLedGreen);
+    ledBtn("midi_pitch", "V/Oct",   900, cy, 108, kLedAmber);
+
+    L.decos.push_back({ Deco::Divider, { x0, py + 72, x1 - x0, 1.5f } });
+
+    // Full-width 8-mode Superparasites bar (labels below re-map dynamically per mode)
+    static const char* const kModeLbls[8] = {
+        "Granular", "Stretch", "Loop Delay", "Spectral",
+        "Oliverb", "Resonestor", "Beat Repeat", "Spec Cloud"
+    };
+    seg("mode", nullptr, x0, py + 86, x1 - x0, 36, 8, kModeLbls);
+
+    // Left Zone (5 primary knobs + In/Out Gain)
+    {
+        Deco d { Deco::RuleText, { x0, py + 148, 582, 0 }, "Texture \xc2\xb7 Processor" };
+        d.led = true; d.rgb = kLedCyan;
+        L.decos.push_back(d);
+    }
+    const float ky = py + 220, ly = py + 280, vy = py + 296;
+    static const struct { const char* sym; const char* label; Rgb ring; } kMain[5] = {
+        { "position", "Position", kLedCyan  },
+        { "size",     "Size",     kLedCyan  },
+        { "pitch",    "Pitch",    kLedAmber },
+        { "density",  "Density",  kLedCyan  },
+        { "texture",  "Texture",  kLedCyan  },
+    };
+    const float colW = 110, colGap = 8;
+    for (int k = 0; k < 5; ++k) {
+        const float cx = x0 + float(k) * (colW + colGap) + colW / 2;
+        ledRing(addKnob(L, kMain[k].sym, kMain[k].label, cx, ly, ky, vy, 82, colW), kMain[k].ring);
+    }
+    // Input & Output Gain below main row
+    const float uy = py + 366, uly = py + 402, uvy = py + 418;
+    ledRing(addKnob(L, "in_gain", "In Gain",  210, uly, uy, uvy, 44, 110), kLedGreen);
+    ledRing(addKnob(L, "gain",    "Out Gain", 448, uly, uy, uvy, 44, 110), kLedGreen);
+
+    // Vertical dotted separator
+    L.decos.push_back({ Deco::Dotted, { 636, py + 146, 0, 280 } });
+
+    // Right Zone (2x2 Blend / Oliverb Mod knobs)
+    {
+        Deco d { Deco::RuleText, { 652, py + 148, x1 - 652, 0 }, "Blend \xc2\xb7 Space \xc2\xb7 Mod" };
+        d.led = true; d.rgb = kLedGreen;
+        L.decos.push_back(d);
+    }
+    const float bx0 = 754, bx1 = 960;
+    const float bky1 = py + 214, bly1 = py + 266, bvy1 = py + 282;
+    const float bky2 = py + 350, bly2 = py + 402, bvy2 = py + 418;
+    ledRing(addKnob(L, "dry_wet",  "Dry / Wet", bx0, bly1, bky1, bvy1, 70, 140), kLedGreen);
+    ledRing(addKnob(L, "stereo",   "Stereo",    bx1, bly1, bky1, bvy1, 70, 140), kLedGreen);
+    ledRing(addKnob(L, "feedback", "Feedback",  bx0, bly2, bky2, bvy2, 70, 140), kLedAmber);
+    ledRing(addKnob(L, "reverb",   "Reverb",    bx1, bly2, bky2, bvy2, 70, 140), kLedCyan);
+
     makeDrawer(L, py + ph);
 }
 
@@ -1858,14 +2124,379 @@ void makeAether(Layout& L)
     makeDrawer(L, py + ph);
 }
 
+// Brushed black anodized aluminum + LXR red + Dredrum knobs & OLED (Elektron series)
+void makeElektron(Layout& L)
+{
+    const uint8_t voice = voiceDef().voice;
+    const bool isDrum = maquina::isElektronDrum(voice);
+    const bool isDrumFx = (voice == maquina::kDrumFxVoice);
+    const bool isDrumAll = (voice == maquina::kDrumAllVoice);
+    const bool isMonoAll = (voice == maquina::kMonoAllVoice);
+    const bool isMono = maquina::isElektronMono(voice);
+    const float px = kChromeInset, py = kChromeHeaderH + kChromeInset, pw = theme().width - 2 * kChromeInset;
+    const float x0 = px + 22.f, x1 = px + pw - 22.f, innerW = x1 - x0;
+
+    // Top strip: Logo (left) | Dredrum OLED (center) | Model selector + Mode/Bus + Gain (right)
+    const float topY = py + 12.f, topH = 98.f;
+    L.decos.push_back({ Deco::Logo, { x0, topY, 232.f, topH } });
+    L.oled = { x0 + 240.f, topY + 2.f, 386.f, topH - 4.f };
+
+    auto addKnob = [&](const char* sym, const char* label, float cx, float cy, float sz, uint8_t tg = 0, uint8_t trk = 0) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        const float r = sz * 0.5f;
+        Ctl c { uint32_t(p), CtlType::Knob, label ? label : paramAt(voiceDef(), uint32_t(p)).name,
+                cx - r - 4.f, cy - r - 18.f, sz + 8.f, sz + 34.f };
+        c.ax = cx; c.ay = cy; c.size = sz;
+        c.labelY = cy - r - 9.f;
+        c.valueY = cy + r + 10.f;
+        c.look = Ctl::ErKnob;
+        c.tabGroup = tg;
+        c.trackGroup = trk;
+        L.ctls.push_back(c);
+    };
+    auto addOledSel = [&](const char* sym, const char* label, float cx, float cy, float bw, float bh, uint8_t tg = 0, uint8_t trk = 0) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        Ctl c { uint32_t(p), CtlType::Select, label, cx - bw * 0.5f - 22.f, cy - bh * 0.5f, bw + 44.f, bh };
+        c.ax = cx; c.ay = cy; c.bw = bw; c.bh = bh;
+        c.labelY = cy - bh * 0.5f - 10.f;
+        c.look = Ctl::LxrSel;
+        c.tabGroup = tg;
+        c.trackGroup = trk;
+        L.ctls.push_back(c);
+    };
+    auto addOledWin = [&](const char* sym, const char* label, float cx, float cy, float bw, float bh, uint8_t tg = 0, uint8_t trk = 0) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        Ctl c { uint32_t(p), CtlType::Select, label, cx - bw * 0.5f, cy - bh * 0.5f, bw, bh };
+        c.ax = cx; c.ay = cy; c.bw = bw; c.bh = bh;
+        c.labelY = cy - bh * 0.5f - 10.f;
+        c.look = Ctl::Window;
+        c.tabGroup = tg;
+        c.trackGroup = trk;
+        L.ctls.push_back(c);
+    };
+    auto addRedBtn = [&](const char* sym, const char* label, float cx, float cy, uint8_t tg = 0, uint8_t trk = 0) {
+        const int p = findParam(sym);
+        if (p < 0) return;
+        const bool isEnum = (paramAt(voiceDef(), uint32_t(p)).kind == ParamKind::Enum);
+        Ctl c { uint32_t(p), isEnum ? CtlType::Switch : CtlType::Toggle, label,
+                cx - 24.f, cy - 24.f, 48.f, 48.f };
+        c.ax = cx; c.ay = cy; c.size = 24.f;
+        c.labelY = cy - 22.f;
+        c.valueY = cy + 20.f;
+        c.look = Ctl::ErButton;
+        c.tabGroup = tg;
+        c.trackGroup = trk;
+        L.ctls.push_back(c);
+    };
+
+    const float rx0 = L.oled.x + L.oled.w + 14.f;
+    const float rx1 = x1;
+    const float gainCx = rx1 - 34.f;
+    addKnob("gain", "GAIN", gainCx, topY + 50.f, 50.f);
+
+    if (isDrumAll) {
+        // Per-track Machine, Out Bus, Mute in top-right (filtered by active track 1..16)
+        for (int t = 0; t < 16; ++t) {
+            char mSym[20], oSym[20], uSym[20];
+            std::snprintf(mSym, sizeof mSym, "t%d_model", t + 1);
+            std::snprintf(oSym, sizeof oSym, "t%d_out", t + 1);
+            std::snprintf(uSym, sizeof uSym, "t%d_mute", t + 1);
+            const uint8_t trk = uint8_t(t + 1);
+            addOledSel(mSym, "MACHINE", rx0 + 82.f, topY + 52.f, 114.f, 26.f, 0, trk);
+            addOledWin(oSym, "OUT",     rx0 + 196.f, topY + 52.f, 54.f, 26.f, 0, trk);
+            addRedBtn(uSym,  "MUTE",    rx0 + 256.f, topY + 52.f, 0, trk);
+        }
+    } else if (isMonoAll) {
+        // Global MULTI / POLY-6 toggle + per-track Machine, Out, In, Mute
+        addRedBtn("mm_voicing", "POLY 6", rx0 + 292.f, topY + 52.f);
+        for (int t = 0; t < 6; ++t) {
+            char mSym[20], oSym[20], iSym[20];
+            std::snprintf(mSym, sizeof mSym, "t%d_model", t + 1);
+            std::snprintf(oSym, sizeof oSym, "t%d_out", t + 1);
+            std::snprintf(iSym, sizeof iSym, "t%d_in", t + 1);
+            const uint8_t trk = uint8_t(t + 1);
+            addOledSel(mSym, "MACHINE", rx0 + 80.f, topY + 52.f, 110.f, 26.f, 0, trk);
+            addOledWin(oSym, "OUT",     rx0 + 186.f, topY + 52.f, 46.f, 26.f, 0, trk);
+            addOledWin(iSym, "IN",      rx0 + 238.f, topY + 52.f, 48.f, 26.f, 0, trk);
+        }
+    } else {
+        const char* modelSym = isDrum ? "ed_model" : "em_model";
+        const bool hasModel = findParam(modelSym) >= 0;
+        const char* modeBtnSym = isDrum ? (isDrumFx ? nullptr : "ed_key_track") : (voice == maquina::kMonoFxVoice ? nullptr : "em_voicing");
+        if (hasModel && modeBtnSym) {
+            addOledSel(modelSym, "MACHINE", rx0 + 82.f, topY + 52.f, 114.f, 26.f);
+            addRedBtn(modeBtnSym, isDrum ? "KEY TRK" : "POLY 6", rx0 + 210.f, topY + 52.f);
+        } else if (hasModel) {
+            addOledSel(modelSym, isDrumFx ? "INPUT MODE" : "FX MACHINE", rx0 + 120.f, topY + 52.f, 150.f, 26.f);
+        } else if (modeBtnSym) {
+            addRedBtn(modeBtnSym, "POLY 6", rx0 + 115.f, topY + 52.f);
+        }
+    }
+
+    auto addRow8 = [&](float y, float h, const char* title, const char* const syms[8],
+                       uint8_t tg = 0, const bool* isWin = nullptr, uint8_t trk = 0,
+                       const char* const* customLabels = nullptr) {
+        if (title) L.decos.push_back({ Deco::LxrBox, { x0, y, innerW, h }, title });
+        const float colW = (innerW - 24.f) / 8.f;
+        const float cy = y + h * 0.54f;
+        for (int i = 0; i < 8; ++i) {
+            if (!syms[i]) continue;
+            const float cx = x0 + 12.f + (float(i) + 0.5f) * colW;
+            const char* lbl = customLabels ? customLabels[i] : nullptr;
+            if (isWin && isWin[i]) {
+                const int p = findParam(syms[i]);
+                addOledWin(syms[i], lbl ? lbl : (p >= 0 ? paramAt(voiceDef(), uint32_t(p)).name : ""),
+                           cx, cy, colW - 14.f, 26.f, tg, trk);
+            } else {
+                addKnob(syms[i], lbl, cx, cy, 50.f, tg, trk);
+            }
+        }
+    };
+
+    float curY = topY + topH + 14.f;
+
+    if (isDrumAll) {
+        // Reserve 44 px for the 16-track selector + TRIG pad strip (drawn by drawElektronTrackStrip)
+        curY += 50.f;
+
+        // Row 1: SYNTHESIS (8 dynamic P1..P8 knobs per track)
+        const float r1Y = curY, r1H = 102.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, r1Y, innerW, r1H }, "SYNTHESIS" });
+        curY += r1H + 12.f;
+
+        // Row 2: TRACK FX (8 knobs per track)
+        const float r2Y = curY, r2H = 102.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, r2Y, innerW, r2H }, "TRACK FX" });
+        curY += r2H + 12.f;
+
+        // Row 3: ROUTING (left 46%) + LFO (right 54%)
+        const float gap = 14.f;
+        const float wRtg = innerW * 0.46f, wLfo = innerW - wRtg - gap;
+        const float r3Y = curY, r3H = 104.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, r3Y, wRtg, r3H }, "ROUTING" });
+        const float lx = x0 + wRtg + gap;
+        L.decos.push_back({ Deco::LxrBox, { lx, r3Y, wLfo, r3H }, "LFO" });
+        curY += r3H + 12.f;
+
+        static const char* const kFxLbl[8] = { "AM DPTH", "AM RATE", "EQ FRQ", "EQ GAIN", "FLT B", "FLT W", "FLT Q", "SRR" };
+        static const char* const kRtgLbl[6] = { "LEVEL", "DIST", "VOL", "PAN", "DEL SND", "REV SND" };
+        static const char* const kLfoKL[4] = { "SPEED", "DEPTH", "SHAPE", "DEST" };
+        static const char* const kLfoWL[3] = { "WAV 1", "WAV 2", "MODE" };
+
+        for (int t = 0; t < 16; ++t) {
+            const uint8_t trk = uint8_t(t + 1);
+            char s[8][20], fx[8][20], rt[6][20], lk[4][20], lw[3][20];
+            const char* sp[8]; const char* fxp[8];
+            for (int i = 0; i < 8; ++i) {
+                std::snprintf(s[i], sizeof s[i], "t%d_s%d", t + 1, i + 1);
+                sp[i] = s[i];
+            }
+            addRow8(r1Y, r1H, nullptr, sp, 0, nullptr, trk);
+
+            static const char* const kFxSuf[8] = { "am_d", "am_r", "eq_f", "eq_g", "flt_b", "flt_w", "flt_q", "srr" };
+            for (int i = 0; i < 8; ++i) {
+                std::snprintf(fx[i], sizeof fx[i], "t%d_%s", t + 1, kFxSuf[i]);
+                fxp[i] = fx[i];
+            }
+            addRow8(r2Y, r2H, nullptr, fxp, 0, nullptr, trk, kFxLbl);
+
+            static const char* const kRtgSuf[6] = { "lev", "dist", "vol", "pan", "del_send", "rev_send" };
+            for (int i = 0; i < 6; ++i) {
+                std::snprintf(rt[i], sizeof rt[i], "t%d_%s", t + 1, kRtgSuf[i]);
+                addKnob(rt[i], kRtgLbl[i], x0 + 10.f + (float(i) + 0.5f) * (wRtg - 20.f) / 6.f, r3Y + r3H * 0.54f, 44.f, 0, trk);
+            }
+
+            const float lcw = (wLfo - 20.f) / 7.f;
+            static const char* const kLkSuf[4] = { "lfo_spd", "lfo_dpth", "lfo_shp", "lfo_dest" };
+            for (int i = 0; i < 4; ++i) {
+                std::snprintf(lk[i], sizeof lk[i], "t%d_%s", t + 1, kLkSuf[i]);
+                addKnob(lk[i], kLfoKL[i], lx + 10.f + (float(i) + 0.5f) * lcw, r3Y + r3H * 0.54f, 44.f, 0, trk);
+            }
+            static const char* const kLwSuf[3] = { "lfo_w1", "lfo_w2", "lfo_mode" };
+            for (int i = 0; i < 3; ++i) {
+                std::snprintf(lw[i], sizeof lw[i], "t%d_%s", t + 1, kLwSuf[i]);
+                addOledWin(lw[i], kLfoWL[i], lx + 10.f + (float(4 + i) + 0.5f) * lcw, r3Y + r3H * 0.58f, lcw - 8.f, 24.f, 0, trk);
+            }
+        }
+
+        // Row 4: Always-visible Tabbed MASTER FX (DELAY | REVERB | MASTER EQ | DYNAMIX)
+        const float r4H = 122.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, curY, innerW, r4H }, "MASTER FX" });
+        const float tabBodyY = curY + 26.f;
+        const float tabBodyH = r4H - 28.f;
+        static const char* const kDel[8] = { "ed_mdel_time", "ed_mdel_mod", "ed_mdel_mfrq", "ed_mdel_fb", "ed_mdel_fltf", "ed_mdel_fltw", "ed_mdel_mono", "ed_mdel_lev" };
+        static const char* const kRev[8] = { "ed_mrev_dvol", "ed_mrev_pred", "ed_mrev_dec", "ed_mrev_damp", "ed_mrev_hpf", "ed_mrev_lpf", "ed_mrev_gate", "ed_mrev_lev" };
+        static const char* const kMeq[8] = { "ed_meq_lf", "ed_meq_lg", "ed_meq_hf", "ed_meq_hg", "ed_meq_pf", "ed_meq_pg", "ed_meq_pq", "ed_meq_gn" };
+        static const char* const kDyn[8] = { "ed_mdyn_atk", "ed_mdyn_rel", "ed_mdyn_trsh", "ed_mdyn_rat", "ed_mdyn_knee", "ed_mdyn_hpf", "ed_mdyn_out", "ed_mdyn_mix" };
+        addRow8(tabBodyY, tabBodyH, nullptr, kDel, 1);
+        addRow8(tabBodyY, tabBodyH, nullptr, kRev, 2);
+        addRow8(tabBodyY, tabBodyH, nullptr, kMeq, 3);
+        addRow8(tabBodyY, tabBodyH, nullptr, kDyn, 4);
+        curY += r4H + 12.f;
+    } else if (isMonoAll) {
+        // Reserve 44 px for the 6-track selector strip (drawn by drawElektronTrackStrip)
+        curY += 50.f;
+
+        const float r1Y = curY, r1H = 100.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, r1Y, innerW, r1H }, "SYNTHESIS / FX MACHINE" });
+        curY += r1H + 11.f;
+
+        const float r2Y = curY, r2H = 100.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, r2Y, innerW, r2H }, "AMPLIFIER" });
+        curY += r2H + 11.f;
+
+        const float r3Y = curY, r3H = 100.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, r3Y, innerW, r3H }, "FILTER" });
+        curY += r3H + 11.f;
+
+        const float r4Y = curY, r4H = 122.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, r4Y, innerW, r4H }, "EFFECTS & MODULATION" });
+        const float tabBodyY = r4Y + 26.f;
+        const float tabBodyH = r4H - 28.f;
+        curY += r4H + 12.f;
+
+        static const char* const kAmpLbl[8] = { "ATK", "HOLD", "DEC", "REL", "DIST", "VOL", "PAN", "PORT" };
+        static const char* const kFltLbl[8] = { "BASE", "WDTH", "HPQ", "LPQ", "ATK", "DEC", "BOFS", "WOFS" };
+        static const char* const kFxLbl[8]  = { "EQF", "EQG", "SRR", "DLY T", "DLY S", "DLY F", "DLY B", "DLY W" };
+        static const char* const kLfoLbl[8] = { "PAGE", "DEST", "TRIG", "WAVE", "MULT", "SPEED", "INTL", "DEPTH" };
+        static const bool lfoWins[8] = { true, false, true, true, false, false, false, false };
+
+        for (int t = 0; t < 6; ++t) {
+            const uint8_t trk = uint8_t(t + 1);
+            auto make8 = [&](const char* const suf[8], char out[8][24], const char* ptrs[8]) {
+                for (int i = 0; i < 8; ++i) {
+                    std::snprintf(out[i], 24, "t%d_%s", t + 1, suf[i]);
+                    ptrs[i] = out[i];
+                }
+            };
+            char bS[8][24], bA[8][24], bF[8][24], bE[8][24], bL1[8][24], bL2[8][24], bL3[8][24];
+            const char *pS[8], *pA[8], *pF[8], *pE[8], *pL1[8], *pL2[8], *pL3[8];
+            static const char* const kSS[8]  = { "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8" };
+            static const char* const kAS[8]  = { "amp_atk", "amp_hold", "amp_dec", "amp_rel", "amp_dist", "amp_vol", "amp_pan", "amp_port" };
+            static const char* const kFS[8]  = { "flt_base", "flt_wdth", "flt_hpq", "flt_lpq", "flt_atk", "flt_dec", "flt_bofs", "flt_wofs" };
+            static const char* const kES[8]  = { "fx_eqf", "fx_eqg", "fx_srr", "fx_dt", "fx_ds", "fx_dfb", "fx_db", "fx_dw" };
+            static const char* const kL1S[8] = { "lfo1_pg", "lfo1_dst", "lfo1_trg", "lfo1_wav", "lfo1_mlt", "lfo1_spd", "lfo1_int", "lfo1_dpt" };
+            static const char* const kL2S[8] = { "lfo2_pg", "lfo2_dst", "lfo2_trg", "lfo2_wav", "lfo2_mlt", "lfo2_spd", "lfo2_int", "lfo2_dpt" };
+            static const char* const kL3S[8] = { "lfo3_pg", "lfo3_dst", "lfo3_trg", "lfo3_wav", "lfo3_mlt", "lfo3_spd", "lfo3_int", "lfo3_dpt" };
+            make8(kSS, bS, pS); make8(kAS, bA, pA); make8(kFS, bF, pF); make8(kES, bE, pE);
+            make8(kL1S, bL1, pL1); make8(kL2S, bL2, pL2); make8(kL3S, bL3, pL3);
+
+            addRow8(r1Y, r1H, nullptr, pS, 0, nullptr, trk);
+            addRow8(r2Y, r2H, nullptr, pA, 0, nullptr, trk, kAmpLbl);
+            addRow8(r3Y, r3H, nullptr, pF, 0, nullptr, trk, kFltLbl);
+            addRow8(tabBodyY, tabBodyH, nullptr, pE,  1, nullptr, trk, kFxLbl);
+            addRow8(tabBodyY, tabBodyH, nullptr, pL1, 2, lfoWins, trk, kLfoLbl);
+            addRow8(tabBodyY, tabBodyH, nullptr, pL2, 3, lfoWins, trk, kLfoLbl);
+            addRow8(tabBodyY, tabBodyH, nullptr, pL3, 4, lfoWins, trk, kLfoLbl);
+        }
+    } else if (isDrum && !isDrumFx) {
+        // Row 1: SYNTHESIS (8 dynamic P1..P8 knobs)
+        static const char* const kSyn[8] = { "ed_s1", "ed_s2", "ed_s3", "ed_s4", "ed_s5", "ed_s6", "ed_s7", "ed_s8" };
+        addRow8(curY, 108.f, "SYNTHESIS", kSyn);
+        curY += 108.f + 14.f;
+
+        // Row 2: TRACK FX (8 knobs)
+        static const char* const kFx[8] = { "ed_am_d", "ed_am_r", "ed_eq_f", "ed_eq_g", "ed_flt_b", "ed_flt_w", "ed_flt_q", "ed_srr" };
+        addRow8(curY, 108.f, "TRACK FX", kFx);
+        curY += 108.f + 14.f;
+
+        // Row 3: ROUTING (left 43%) + LFO (right 57%)
+        const float gap = 14.f;
+        const float wRtg = innerW * 0.43f, wLfo = innerW - wRtg - gap;
+        const float r3H = 112.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, curY, wRtg, r3H }, "ROUTING" });
+        static const char* const kRtg[5] = { "ed_dist", "ed_vol", "ed_pan", "ed_del_send", "ed_rev_send" };
+        for (int i = 0; i < 5; ++i)
+            addKnob(kRtg[i], nullptr, x0 + 10.f + (float(i) + 0.5f) * (wRtg - 20.f) / 5.f, curY + r3H * 0.54f, 48.f);
+
+        const float lx = x0 + wRtg + gap;
+        L.decos.push_back({ Deco::LxrBox, { lx, curY, wLfo, r3H }, "LFO" });
+        const float lw = (wLfo - 20.f) / 7.f;
+        static const char* const kLfoK[4] = { "ed_lfo_spd", "ed_lfo_dpth", "ed_lfo_shp", "ed_lfo_dest" };
+        for (int i = 0; i < 4; ++i)
+            addKnob(kLfoK[i], nullptr, lx + 10.f + (float(i) + 0.5f) * lw, curY + r3H * 0.54f, 46.f);
+        static const char* const kLfoW[3] = { "ed_lfo_w1", "ed_lfo_w2", "ed_lfo_mode" };
+        static const char* const kLfoWL[3] = { "WAV 1", "WAV 2", "MODE" };
+        for (int i = 0; i < 3; ++i)
+            addOledWin(kLfoW[i], kLfoWL[i], lx + 10.f + (float(4 + i) + 0.5f) * lw, curY + r3H * 0.58f, lw - 8.f, 24.f);
+        curY += r3H + 14.f;
+    } else if (isDrumFx) {
+        static const char* const kIn[8] = { "ed_s1", "ed_s2", "ed_s3", "ed_s4", "ed_s5", "ed_s6", "ed_s7", "ed_s8" };
+        addRow8(curY, 106.f, "INPUT MACHINE", kIn);
+        curY += 106.f + 14.f;
+
+        const float r2H = 106.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, curY, innerW, r2H }, "TRACK FX & SENDS" });
+        static const char* const kTfx[11] = {
+            "ed_am_d", "ed_am_r", "ed_eq_f", "ed_eq_g", "ed_flt_b", "ed_flt_w",
+            "ed_flt_q", "ed_srr", "ed_dist", "ed_del_send", "ed_rev_send"
+        };
+        const float cw11 = (innerW - 18.f) / 11.f;
+        for (int i = 0; i < 11; ++i)
+            addKnob(kTfx[i], nullptr, x0 + 9.f + (float(i) + 0.5f) * cw11, curY + r2H * 0.54f, 46.f);
+        curY += r2H + 14.f;
+
+        const float r3H = 128.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, curY, innerW, r3H }, "MASTER FX" });
+        const float tabBodyY = curY + 26.f;
+        const float tabBodyH = r3H - 28.f;
+        static const char* const kDel[8] = { "ed_mdel_time", "ed_mdel_mod", "ed_mdel_mfrq", "ed_mdel_fb", "ed_mdel_fltf", "ed_mdel_fltw", "ed_mdel_mono", "ed_mdel_lev" };
+        static const char* const kRev[8] = { "ed_mrev_dvol", "ed_mrev_pred", "ed_mrev_dec", "ed_mrev_damp", "ed_mrev_hpf", "ed_mrev_lpf", "ed_mrev_gate", "ed_mrev_lev" };
+        static const char* const kMeq[8] = { "ed_meq_lf", "ed_meq_lg", "ed_meq_hf", "ed_meq_hg", "ed_meq_pf", "ed_meq_pg", "ed_meq_pq", "ed_meq_gn" };
+        static const char* const kDyn[8] = { "ed_mdyn_atk", "ed_mdyn_rel", "ed_mdyn_trsh", "ed_mdyn_rat", "ed_mdyn_knee", "ed_mdyn_hpf", "ed_mdyn_out", "ed_mdyn_mix" };
+        addRow8(tabBodyY, tabBodyH, nullptr, kDel, 1);
+        addRow8(tabBodyY, tabBodyH, nullptr, kRev, 2);
+        addRow8(tabBodyY, tabBodyH, nullptr, kMeq, 3);
+        addRow8(tabBodyY, tabBodyH, nullptr, kDyn, 4);
+        curY += r3H + 14.f;
+    } else if (isMono) {
+        static const char* const kSyn[8] = { "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_s6", "em_s7", "em_s8" };
+        addRow8(curY, 104.f, voice == maquina::kMonoFxVoice ? "FX MACHINE" : "SYNTHESIS", kSyn);
+        curY += 104.f + 12.f;
+
+        static const char* const kAmp[8] = { "em_amp_atk", "em_amp_hold", "em_amp_dec", "em_amp_rel", "em_amp_dist", "em_amp_vol", "em_amp_pan", "em_amp_port" };
+        addRow8(curY, 104.f, "AMPLIFIER", kAmp);
+        curY += 104.f + 12.f;
+
+        static const char* const kFlt[8] = { "em_flt_base", "em_flt_wdth", "em_flt_hpq", "em_flt_lpq", "em_flt_atk", "em_flt_dec", "em_flt_bofs", "em_flt_wofs" };
+        addRow8(curY, 104.f, "FILTER", kFlt);
+        curY += 104.f + 12.f;
+
+        const float r4H = 126.f;
+        L.decos.push_back({ Deco::LxrBox, { x0, curY, innerW, r4H }, "EFFECTS & MODULATION" });
+        const float tabBodyY = curY + 26.f;
+        const float tabBodyH = r4H - 28.f;
+        static const char* const kFx[8] = { "em_fx_eqf", "em_fx_eqg", "em_fx_srr", "em_fx_dt", "em_fx_ds", "em_fx_dfb", "em_fx_db", "em_fx_dw" };
+        static const char* const kL1[8] = { "em_lfo1_pg", "em_lfo1_dst", "em_lfo1_trg", "em_lfo1_wav", "em_lfo1_mlt", "em_lfo1_spd", "em_lfo1_int", "em_lfo1_dpt" };
+        static const char* const kL2[8] = { "em_lfo2_pg", "em_lfo2_dst", "em_lfo2_trg", "em_lfo2_wav", "em_lfo2_mlt", "em_lfo2_spd", "em_lfo2_int", "em_lfo2_dpt" };
+        static const char* const kL3[8] = { "em_lfo3_pg", "em_lfo3_dst", "em_lfo3_trg", "em_lfo3_wav", "em_lfo3_mlt", "em_lfo3_spd", "em_lfo3_int", "em_lfo3_dpt" };
+        static const bool lfoWins[8] = { true, false, true, true, false, false, false, false };
+        addRow8(tabBodyY, tabBodyH, nullptr, kFx, 1);
+        addRow8(tabBodyY, tabBodyH, nullptr, kL1, 2, lfoWins);
+        addRow8(tabBodyY, tabBodyH, nullptr, kL2, 3, lfoWins);
+        addRow8(tabBodyY, tabBodyH, nullptr, kL3, 4, lfoWins);
+        curY += r4H + 14.f;
+    }
+
+    const float ph = (curY - py) + 6.f;
+    L.panel = { px, py, pw, ph };
+    makeDrawer(L, py + ph);
+}
+
 void makeNewLayout(Layout& L)
 {
     switch (voiceDef().voice) {
     case maquina::kAcidaVoice: makeAcida(L); break;
     case maquina::kAcidaFxVoice: makeAcidaFx(L); break;
+    case maquina::kSpiceVoice: makeSpice(L); break;
     case maquina::kKlangVoice: makeKlang(L); break;
     case maquina::kKlongVoice:
     case maquina::kKlongFxVoice: makeKlong(L); break;
+    case maquina::kArrayVoice: makeArray(L); break;
+    case maquina::kNebelVoice: makeNebel(L); break;
     case maquina::kBl101Voice:
     case maquina::kBl101FxVoice: makeGraphene(L); break;
     case maquina::kLa50Voice: makeLa50New(L); break;
@@ -1878,6 +2509,7 @@ void makeNewLayout(Layout& L)
     case maquina::kAetherFxVoice: makeAether(L); break;
     default:
         if (maquina::isLxrVoice(voiceDef().voice)) makeLxr(L);
+        else if (maquina::isElektron(voiceDef().voice)) makeElektron(L);
         break;
     }
 }

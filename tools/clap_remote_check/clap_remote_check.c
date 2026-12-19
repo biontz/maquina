@@ -20,10 +20,14 @@
 typedef struct { const char* name; const char* symbols[8]; } ClapRemotePage;
 typedef struct { const ClapRemotePage* pages; uint32_t count; } ClapRemotePages;
 #include "../../common/RemotePages.generated.hpp"
+#include "../../sequencers/ritmo/engine/RitmoPages.hpp" /* Maquina Ritmo: hand-written, not a voice */
 
 static const char* const kVoices[] = { "kick", "tom", "snare", "cymbal", "hihat", "dredrum", "plethora", "oneiroi",
                                        "oneiroi_fx", "klang", "klong", "klong_fx", "acida", "acida_fx", "bl101",
-                                       "bl101_fx", "la50", "strings", "aether", "aether_fx" }; // k_voices order
+                                       "bl101_fx", "la50", "strings", "aether", "aether_fx", "spice", "array", "nebel",
+                                       "drum_trx", "drum_efm", "drum_e12", "drum_pi", "drum_fx",
+                                       "mono_sw", "mono_sid", "mono_fm", "mono_vo", "mono_digi", "mono_fx",
+                                       "drum", "mono" }; // k_voices order
 
 static const void* host_get_extension(const clap_host_t* h, const char* id) { (void)h; (void)id; return NULL; }
 static void host_noop(const clap_host_t* h) { (void)h; }
@@ -64,6 +68,8 @@ static int check(const char* path)
         if (!strcmp(kVoices[v], "la50")) snprintf(id, sizeof id, "org.maquina.la-50");
         if (!strcmp(desc->id, id)) voice = v;
     }
+    const ClapRemotePages ritmo = { k_ritmo_remote_pages, sizeof k_ritmo_remote_pages / sizeof k_ritmo_remote_pages[0] };
+    if (!strcmp(desc->id, "org.maquina.ritmo")) voice = 1000;
     int bad = 0;
     const clap_plugin_params_t* params = (const clap_plugin_params_t*)plugin->get_extension(plugin, CLAP_EXT_PARAMS);
     const clap_plugin_remote_controls_t* rc =
@@ -74,7 +80,7 @@ static int check(const char* path)
         printf("  %s: unknown plugin id or remote-controls extension missing  FAIL\n", desc->id);
         bad = 1;
     } else {
-        const ClapRemotePages* want = &k_remote_pages[voice];
+        const ClapRemotePages* want = voice == 1000 ? &ritmo : &k_remote_pages[voice];
         const uint32_t count = rc->count(plugin), nparams = params->count(plugin);
         if (count != want->count) {
             printf("  %s: %u pages, expected %u\n", desc->name, count, want->count);

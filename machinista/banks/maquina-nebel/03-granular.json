@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:nebel",
+ "name": "Granular",
+ "patches": [
+  {
+   "name": "Classic Clouds Wash",
+   "controls": {
+    "mode": 0,
+    "quality": 0,
+    "position": 52,
+    "size": 84,
+    "pitch": 0,
+    "density": 88,
+    "texture": 72,
+    "dry_wet": 72,
+    "stereo": 92,
+    "feedback": 48,
+    "reverb": 62,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Reverse Octave Mist",
+   "controls": {
+    "mode": 0,
+    "quality": 0,
+    "position": 40,
+    "size": 76,
+    "pitch": 12,
+    "density": 96,
+    "texture": 82,
+    "dry_wet": 78,
+    "stereo": 104,
+    "feedback": 44,
+    "reverb": 74,
+    "freeze": 0,
+    "reverse": 1,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

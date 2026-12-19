@@ -1,0 +1,16 @@
+# Maquina preset
+voice = drum_e12
+name = Vintage 12-Bit Snare
+category = Snare
+tags = punchy, lo-fi, bright
+ed_model = E12-SD
+ed_s1 = 66
+ed_s2 = 78
+ed_s3 = 18
+ed_s4 = 20
+ed_s5 = 0
+ed_s6 = 0
+ed_s7 = 32
+ed_s8 = 64
+ed_rev_send = 26
+ed_vol = 116

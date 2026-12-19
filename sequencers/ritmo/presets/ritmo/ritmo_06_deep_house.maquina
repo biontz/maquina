@@ -1,0 +1,19 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Deep House
+category = House
+tags = four, shuffle, soft
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 25
+t3_density = 75
+t3_vdepth = 60
+t3_humanize = 25
+t4_density = 25
+t7_density = 12.5
+t8_density = 20
+t8_synco = 60
+swing = 60
+accent = 35

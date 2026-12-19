@@ -1,0 +1,21 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Industrial
+category = Techno
+tags = four, hard, toms, build up
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 25
+t2_density = 12.5
+t3_density = 100
+t3_vshape = 6
+t3_vdepth = 60
+t5_density = 12.5
+t5_synco = 0
+accent = 85
+energy = 40
+auto_fill = 2
+roll_build = 1
+t2_roll = 15

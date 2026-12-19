@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "id": "maquina-array",
+  "uri": "urn:maquina:array",
+  "title": "Maquina Array",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 7,
+      "symbol": "time",
+      "name": "TIME",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 8,
+      "symbol": "density",
+      "name": "DENSITY",
+      "default": 24,
+      "min": -64,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 9,
+      "symbol": "size",
+      "name": "SIZE",
+      "default": 82,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "shape",
+      "name": "SHAPE",
+      "default": 72,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "pitch",
+      "name": "PITCH",
+      "default": 0,
+      "min": -24,
+      "max": 24,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "rand_time",
+      "name": "RND TIME",
+      "default": 0,
+      "min": -64,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "rand_size",
+      "name": "RND SIZE",
+      "default": 0,
+      "min": -64,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "rand_shape",
+      "name": "RND SHAPE",
+      "default": 0,
+      "min": -64,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "rand_pitch",
+      "name": "RND PITCH",
+      "default": 0,
+      "min": -64,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "feedback",
+      "name": "FEEDBACK",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "dry_wet",
+      "name": "DRY/WET",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "reverb",
+      "name": "REVERB",
+      "default": 36,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "quality",
+      "name": "QUALITY",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "COLD"
+        ],
+        [
+          1,
+          "SUNNY"
+        ],
+        [
+          2,
+          "SCORCHED"
+        ],
+        [
+          3,
+          "BRIGHT"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 20,
+      "symbol": "freeze",
+      "name": "FREEZE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "stereo",
+      "name": "STEREO",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "source",
+      "name": "SOURCE",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "AUDIO"
+        ],
+        [
+          1,
+          "WAVETABLE"
+        ],
+        [
+          2,
+          "BOTH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 23,
+      "symbol": "wt_bank",
+      "name": "WT BANK",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "HARMONICS"
+        ],
+        [
+          1,
+          "FORMANTS"
+        ],
+        [
+          2,
+          "DIGITAL"
+        ],
+        [
+          3,
+          "ORGAN"
+        ],
+        [
+          4,
+          "VOWELS"
+        ],
+        [
+          5,
+          "WAVES"
+        ],
+        [
+          6,
+          "SWEEP"
+        ],
+        [
+          7,
+          "CHAOS"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 24,
+      "symbol": "seed_mode",
+      "name": "SEED",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "LATCHED"
+        ],
+        [
+          1,
+          "GATED"
+        ],
+        [
+          2,
+          "TRIGGER"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 25,
+      "symbol": "sync",
+      "name": "SYNC",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 26,
+      "symbol": "in_gain",
+      "name": "IN GAIN",
+      "default": 0,
+      "min": -12,
+      "max": 24,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 27,
+      "symbol": "midi_pitch",
+      "name": "MIDI V/O",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 28,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "GRAIN",
+      "controls": [
+        "@bank",
+        "@patch",
+        "time",
+        "density",
+        "size",
+        "shape",
+        "pitch",
+        "dry_wet"
+      ]
+    },
+    {
+      "title": "RANDOM / FX",
+      "controls": [
+        "rand_time",
+        "rand_size",
+        "rand_shape",
+        "rand_pitch",
+        "feedback",
+        "reverb",
+        "quality",
+        "freeze"
+      ]
+    },
+    {
+      "title": "SOURCE / MIX",
+      "controls": [
+        "source",
+        "wt_bank",
+        "seed_mode",
+        "sync",
+        "in_gain",
+        "stereo",
+        "midi_pitch",
+        "gain"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Beads-inspired stereo granular processor, pitch-shifting delay/beat-slicer (SIZE=127), reverb, and Plaits wavetable synth.",
+    "DENSITY < 0 spawns regular grains, > 0 randomized Poisson clouds; attenurandomizers < 0 peaky, > 0 uniform.",
+    "Set SOURCE to Wavetable (or Both) to granularize 8 internal Plaits wavetable banks with MIDI V/Oct tracking."
+  ]
+}

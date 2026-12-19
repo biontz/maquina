@@ -1,0 +1,16 @@
+# Maquina preset
+voice = drum_efm
+name = Metallic Snare
+category = Snare
+tags = metallic, punchy, noisy
+ed_model = EFM-SD
+ed_s1 = 62
+ed_s2 = 58
+ed_s3 = 82
+ed_s4 = 48
+ed_s5 = 68
+ed_s6 = 78
+ed_s7 = 46
+ed_s8 = 36
+ed_rev_send = 28
+ed_vol = 116

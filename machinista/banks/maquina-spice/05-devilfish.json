@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:spice",
+ "name": "Devilfish",
+ "patches": [
+  {
+   "name": "Devilfish Drone Slide",
+   "controls": {
+    "tune": 0,
+    "cutoff": 28,
+    "resonance": 108,
+    "env_mod": 88,
+    "decay": 104,
+    "accent": 96,
+    "waveform": 84,
+    "filter_mode": 0,
+    "slide_time": 92,
+    "accent_decay": 96,
+    "amp_sustain": 94,
+    "feedback_hpf": 44,
+    "square_drive": 118,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Devilfish Overdriven Square",
+   "controls": {
+    "tune": 0,
+    "cutoff": 46,
+    "resonance": 94,
+    "env_mod": 78,
+    "decay": 42,
+    "accent": 114,
+    "waveform": 127,
+    "filter_mode": 1,
+    "slide_time": 24,
+    "accent_decay": 30,
+    "amp_sustain": 40,
+    "feedback_hpf": 30,
+    "square_drive": 127,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  }
+ ]
+}

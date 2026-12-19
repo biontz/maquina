@@ -1,0 +1,1114 @@
+{
+  "schema": 1,
+  "id": "maquina-mono-sw",
+  "uri": "urn:maquina:mono-sw",
+  "title": "Maquina MonoSW",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 5,
+      "symbol": "em_model",
+      "name": "MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SWAVE-SAW"
+        ],
+        [
+          1,
+          "SWAVE-PUL"
+        ],
+        [
+          2,
+          "SWAVE-ENS"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 6,
+      "symbol": "em_voicing",
+      "name": "VOICING",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "MONO"
+        ],
+        [
+          1,
+          "POLY 6"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 7,
+      "symbol": "em_s1",
+      "name": "SYNTH 1",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 8,
+      "symbol": "em_s2",
+      "name": "SYNTH 2",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 9,
+      "symbol": "em_s3",
+      "name": "SYNTH 3",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "em_s4",
+      "name": "SYNTH 4",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "em_s5",
+      "name": "SYNTH 5",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "em_s6",
+      "name": "SYNTH 6",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "em_s7",
+      "name": "SYNTH 7",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "em_s8",
+      "name": "SYNTH 8",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "em_amp_atk",
+      "name": "AMP ATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "em_amp_hold",
+      "name": "AMP HOLD",
+      "default": 16,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "em_amp_dec",
+      "name": "AMP DEC",
+      "default": 56,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "em_amp_rel",
+      "name": "AMP REL",
+      "default": 36,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "em_amp_dist",
+      "name": "AMP DIST",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 20,
+      "symbol": "em_amp_vol",
+      "name": "AMP VOL",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "em_amp_pan",
+      "name": "AMP PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "em_amp_port",
+      "name": "PORTA",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 23,
+      "symbol": "em_flt_base",
+      "name": "FLT BASE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 24,
+      "symbol": "em_flt_wdth",
+      "name": "FLT WDTH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 25,
+      "symbol": "em_flt_hpq",
+      "name": "FLT HPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 26,
+      "symbol": "em_flt_lpq",
+      "name": "FLT LPQ",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 27,
+      "symbol": "em_flt_atk",
+      "name": "FLT ATK",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 28,
+      "symbol": "em_flt_dec",
+      "name": "FLT DEC",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 29,
+      "symbol": "em_flt_bofs",
+      "name": "BASE OFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 30,
+      "symbol": "em_flt_wofs",
+      "name": "WDTH OFS",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 31,
+      "symbol": "em_fx_eqf",
+      "name": "EQ FREQ",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 32,
+      "symbol": "em_fx_eqg",
+      "name": "EQ GAIN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 33,
+      "symbol": "em_fx_srr",
+      "name": "SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 34,
+      "symbol": "em_fx_dt",
+      "name": "DEL TIME",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 35,
+      "symbol": "em_fx_ds",
+      "name": "DEL SEND",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 36,
+      "symbol": "em_fx_dfb",
+      "name": "DEL FB",
+      "default": 40,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 37,
+      "symbol": "em_fx_db",
+      "name": "DEL BASE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 38,
+      "symbol": "em_fx_dw",
+      "name": "DEL WDTH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 39,
+      "symbol": "em_lfo1_pg",
+      "name": "L1 PAGE",
+      "default": 2,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ],
+        [
+          4,
+          "LFO1"
+        ],
+        [
+          5,
+          "LFO2"
+        ],
+        [
+          6,
+          "LFO3"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 40,
+      "symbol": "em_lfo1_dst",
+      "name": "L1 DEST",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 41,
+      "symbol": "em_lfo1_trg",
+      "name": "L1 TRIG",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 42,
+      "symbol": "em_lfo1_wav",
+      "name": "L1 WAVE",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "INVSQR"
+        ],
+        [
+          6,
+          "EXP"
+        ],
+        [
+          7,
+          "INVEXP"
+        ],
+        [
+          8,
+          "RAMP"
+        ],
+        [
+          9,
+          "INVRMP"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 43,
+      "symbol": "em_lfo1_mlt",
+      "name": "L1 MULT",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 44,
+      "symbol": "em_lfo1_spd",
+      "name": "L1 SPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 45,
+      "symbol": "em_lfo1_int",
+      "name": "L1 INTL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 46,
+      "symbol": "em_lfo1_dpt",
+      "name": "L1 AMT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 47,
+      "symbol": "em_lfo2_pg",
+      "name": "L2 PAGE",
+      "default": 2,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ],
+        [
+          4,
+          "LFO1"
+        ],
+        [
+          5,
+          "LFO2"
+        ],
+        [
+          6,
+          "LFO3"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 48,
+      "symbol": "em_lfo2_dst",
+      "name": "L2 DEST",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 49,
+      "symbol": "em_lfo2_trg",
+      "name": "L2 TRIG",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 50,
+      "symbol": "em_lfo2_wav",
+      "name": "L2 WAVE",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "INVSQR"
+        ],
+        [
+          6,
+          "EXP"
+        ],
+        [
+          7,
+          "INVEXP"
+        ],
+        [
+          8,
+          "RAMP"
+        ],
+        [
+          9,
+          "INVRMP"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 51,
+      "symbol": "em_lfo2_mlt",
+      "name": "L2 MULT",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 52,
+      "symbol": "em_lfo2_spd",
+      "name": "L2 SPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 53,
+      "symbol": "em_lfo2_int",
+      "name": "L2 INTL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 54,
+      "symbol": "em_lfo2_dpt",
+      "name": "L2 AMT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 55,
+      "symbol": "em_lfo3_pg",
+      "name": "L3 PAGE",
+      "default": 2,
+      "min": 0,
+      "max": 6,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "SYNTH"
+        ],
+        [
+          1,
+          "AMP"
+        ],
+        [
+          2,
+          "FILTER"
+        ],
+        [
+          3,
+          "FX"
+        ],
+        [
+          4,
+          "LFO1"
+        ],
+        [
+          5,
+          "LFO2"
+        ],
+        [
+          6,
+          "LFO3"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 56,
+      "symbol": "em_lfo3_dst",
+      "name": "L3 DEST",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 57,
+      "symbol": "em_lfo3_trg",
+      "name": "L3 TRIG",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ],
+        [
+          3,
+          "ONE"
+        ],
+        [
+          4,
+          "HALF"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 58,
+      "symbol": "em_lfo3_wav",
+      "name": "L3 WAVE",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "INVSAW"
+        ],
+        [
+          4,
+          "SQR"
+        ],
+        [
+          5,
+          "INVSQR"
+        ],
+        [
+          6,
+          "EXP"
+        ],
+        [
+          7,
+          "INVEXP"
+        ],
+        [
+          8,
+          "RAMP"
+        ],
+        [
+          9,
+          "INVRMP"
+        ],
+        [
+          10,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 59,
+      "symbol": "em_lfo3_mlt",
+      "name": "L3 MULT",
+      "default": 2,
+      "min": 0,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 60,
+      "symbol": "em_lfo3_spd",
+      "name": "L3 SPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 61,
+      "symbol": "em_lfo3_int",
+      "name": "L3 INTL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 62,
+      "symbol": "em_lfo3_dpt",
+      "name": "L3 AMT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 63,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "MAIN",
+      "controls": [
+        "@bank",
+        "@patch",
+        "em_model",
+        "em_voicing",
+        "em_s1",
+        "em_s2",
+        "em_s3",
+        "em_s4"
+      ]
+    },
+    {
+      "title": "SYNTH",
+      "controls": [
+        "em_s1",
+        "em_s2",
+        "em_s3",
+        "em_s4",
+        "em_s5",
+        "em_s6",
+        "em_s7",
+        "em_s8"
+      ]
+    },
+    {
+      "title": "AMP",
+      "controls": [
+        "em_amp_atk",
+        "em_amp_hold",
+        "em_amp_dec",
+        "em_amp_rel",
+        "em_amp_dist",
+        "em_amp_vol",
+        "em_amp_pan",
+        "em_amp_port"
+      ]
+    },
+    {
+      "title": "FILTER",
+      "controls": [
+        "em_flt_base",
+        "em_flt_wdth",
+        "em_flt_hpq",
+        "em_flt_lpq",
+        "em_flt_atk",
+        "em_flt_dec",
+        "em_flt_bofs",
+        "em_flt_wofs"
+      ]
+    },
+    {
+      "title": "EFFECTS",
+      "controls": [
+        "em_fx_eqf",
+        "em_fx_eqg",
+        "em_fx_srr",
+        "em_fx_dt",
+        "em_fx_ds",
+        "em_fx_dfb",
+        "em_fx_db",
+        "em_fx_dw"
+      ]
+    },
+    {
+      "title": "LFO 1",
+      "controls": [
+        "em_lfo1_pg",
+        "em_lfo1_dst",
+        "em_lfo1_trg",
+        "em_lfo1_wav",
+        "em_lfo1_mlt",
+        "em_lfo1_spd",
+        "em_lfo1_int",
+        "em_lfo1_dpt"
+      ]
+    },
+    {
+      "title": "LFO 2",
+      "controls": [
+        "em_lfo2_pg",
+        "em_lfo2_dst",
+        "em_lfo2_trg",
+        "em_lfo2_wav",
+        "em_lfo2_mlt",
+        "em_lfo2_spd",
+        "em_lfo2_int",
+        "em_lfo2_dpt"
+      ]
+    },
+    {
+      "title": "LFO 3",
+      "controls": [
+        "em_lfo3_pg",
+        "em_lfo3_dst",
+        "em_lfo3_trg",
+        "em_lfo3_wav",
+        "em_lfo3_mlt",
+        "em_lfo3_spd",
+        "em_lfo3_int",
+        "em_lfo3_dpt"
+      ]
+    },
+    {
+      "title": "MIX",
+      "controls": [
+        "em_model",
+        "em_voicing",
+        "em_amp_vol",
+        "em_amp_dist",
+        "em_flt_base",
+        "em_flt_wdth",
+        "em_fx_ds",
+        "gain"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "SuperWave synth (SAW/PUL/ENS) with Mono/Poly-6 voicing via gearmulator-md-mm; requires 8 MiB MM OS 1.32b ROM."
+  ]
+}

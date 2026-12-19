@@ -1,0 +1,20 @@
+# Maquina preset
+voice = mono_vo
+name = Robot Speak
+category = Robot
+tags = metallic, lo-fi, modulated
+em_voicing = Mono
+em_s1 = 24
+em_s2 = 40
+em_s3 = 84
+em_s4 = 44
+em_s5 = 82
+em_s6 = 56
+em_s7 = 118
+em_s8 = 76
+em_amp_atk = 0
+em_amp_hold = 28
+em_amp_dec = 64
+em_amp_rel = 28
+em_fx_srr = 20
+em_fx_ds = 28

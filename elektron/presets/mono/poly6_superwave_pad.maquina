@@ -1,0 +1,18 @@
+name = Poly-6 SuperWave Pad
+category = Poly
+tags = long, bright, modulated
+
+mm_voicing = 1
+t1_model = 1
+t1_s1 = 96
+t1_s2 = 58
+t1_s3 = 48
+t1_amp_atk = 36
+t1_amp_hold = 64
+t1_amp_dec = 96
+t1_amp_rel = 84
+t1_flt_base = 16
+t1_flt_wdth = 88
+t1_flt_lpq = 24
+t1_fx_ds = 48
+t1_fx_dfb = 52

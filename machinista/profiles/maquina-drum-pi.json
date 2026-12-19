@@ -1,0 +1,533 @@
+{
+  "schema": 1,
+  "id": "maquina-drum-pi",
+  "uri": "urn:maquina:drum-pi",
+  "title": "Maquina DrumPI",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 5,
+      "symbol": "ed_model",
+      "name": "MODEL",
+      "default": 0,
+      "min": 0,
+      "max": 8,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "PI-BD"
+        ],
+        [
+          1,
+          "PI-SD"
+        ],
+        [
+          2,
+          "PI-XT"
+        ],
+        [
+          3,
+          "PI-ML"
+        ],
+        [
+          4,
+          "PI-MA"
+        ],
+        [
+          5,
+          "PI-RS"
+        ],
+        [
+          6,
+          "PI-RC"
+        ],
+        [
+          7,
+          "PI-CC"
+        ],
+        [
+          8,
+          "PI-HH"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 6,
+      "symbol": "ed_s1",
+      "name": "SYNTH 1",
+      "default": 44,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 7,
+      "symbol": "ed_s2",
+      "name": "SYNTH 2",
+      "default": 68,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 8,
+      "symbol": "ed_s3",
+      "name": "SYNTH 3",
+      "default": 72,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 9,
+      "symbol": "ed_s4",
+      "name": "SYNTH 4",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "ed_s5",
+      "name": "SYNTH 5",
+      "default": 40,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "ed_s6",
+      "name": "SYNTH 6",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "ed_s7",
+      "name": "SYNTH 7",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "ed_s8",
+      "name": "SYNTH 8",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "ed_am_d",
+      "name": "AM DEPTH",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "ed_am_r",
+      "name": "AM RATE",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "ed_eq_f",
+      "name": "EQ FREQ",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "ed_eq_g",
+      "name": "EQ GAIN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "ed_flt_b",
+      "name": "FLT BASE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "ed_flt_w",
+      "name": "FLT WDTH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 20,
+      "symbol": "ed_flt_q",
+      "name": "FLT Q",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "ed_srr",
+      "name": "SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "ed_dist",
+      "name": "DISTORT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 23,
+      "symbol": "ed_vol",
+      "name": "VOLUME",
+      "default": 110,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 24,
+      "symbol": "ed_pan",
+      "name": "PAN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 25,
+      "symbol": "ed_del_send",
+      "name": "DEL SEND",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 26,
+      "symbol": "ed_rev_send",
+      "name": "REV SEND",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 27,
+      "symbol": "ed_lfo_spd",
+      "name": "LFO SPD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 28,
+      "symbol": "ed_lfo_dpth",
+      "name": "LFO AMT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 29,
+      "symbol": "ed_lfo_shp",
+      "name": "LFO MIX",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 30,
+      "symbol": "ed_lfo_dest",
+      "name": "LFO DEST",
+      "default": 0,
+      "min": 0,
+      "max": 23,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 31,
+      "symbol": "ed_lfo_w1",
+      "name": "LFO WAV1",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 32,
+      "symbol": "ed_lfo_w2",
+      "name": "LFO WAV2",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TRI"
+        ],
+        [
+          1,
+          "INVTRI"
+        ],
+        [
+          2,
+          "SAW"
+        ],
+        [
+          3,
+          "SQR"
+        ],
+        [
+          4,
+          "EXP"
+        ],
+        [
+          5,
+          "RND"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 33,
+      "symbol": "ed_lfo_mode",
+      "name": "LFO MODE",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "FREE"
+        ],
+        [
+          1,
+          "TRIG"
+        ],
+        [
+          2,
+          "HOLD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 34,
+      "symbol": "ed_key_track",
+      "name": "KEY TRK",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 35,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "SYNTH",
+      "controls": [
+        "@bank",
+        "@patch",
+        "ed_model",
+        "ed_s1",
+        "ed_s2",
+        "ed_s3",
+        "ed_s4",
+        "ed_s5"
+      ]
+    },
+    {
+      "title": "SYNTH / MIX",
+      "controls": [
+        "ed_s5",
+        "ed_s6",
+        "ed_s7",
+        "ed_s8",
+        "ed_dist",
+        "ed_vol",
+        "ed_pan",
+        "gain"
+      ]
+    },
+    {
+      "title": "TRACK FX",
+      "controls": [
+        "ed_am_d",
+        "ed_am_r",
+        "ed_eq_f",
+        "ed_eq_g",
+        "ed_flt_b",
+        "ed_flt_w",
+        "ed_flt_q",
+        "ed_srr"
+      ]
+    },
+    {
+      "title": "LFO / SEND",
+      "controls": [
+        "ed_del_send",
+        "ed_rev_send",
+        "ed_lfo_spd",
+        "ed_lfo_dpth",
+        "ed_lfo_shp",
+        "ed_lfo_dest",
+        "ed_lfo_w1",
+        "ed_lfo_w2"
+      ]
+    },
+    {
+      "title": "PLAY",
+      "controls": [
+        "ed_model",
+        "ed_lfo_mode",
+        "ed_key_track",
+        "ed_dist",
+        "ed_flt_b",
+        "ed_flt_w",
+        "ed_vol",
+        "gain"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Single-engine P-I physical modeling drums (9 models) via gearmulator-md-mm; requires user-supplied 8 MiB MD OS 1.63 ROM."
+  ]
+}

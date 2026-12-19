@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:array",
+ "name": "Tape",
+ "patches": [
+  {
+   "name": "Scorched Cassette",
+   "controls": {
+    "time": 68,
+    "density": -18,
+    "size": 94,
+    "shape": 74,
+    "pitch": 0,
+    "rand_time": -16,
+    "rand_size": -12,
+    "rand_shape": 12,
+    "rand_pitch": -5,
+    "feedback": 62,
+    "dry_wet": 76,
+    "reverb": 42,
+    "quality": 2,
+    "freeze": 0,
+    "stereo": 68,
+    "source": 0,
+    "wt_bank": 0,
+    "seed_mode": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

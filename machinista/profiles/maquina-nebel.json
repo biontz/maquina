@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "id": "maquina-nebel",
+  "uri": "urn:maquina:nebel",
+  "title": "Maquina Nebel",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 7,
+      "symbol": "mode",
+      "name": "MODE",
+      "default": 4,
+      "min": 0,
+      "max": 7,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "GRANULAR"
+        ],
+        [
+          1,
+          "STRETCH"
+        ],
+        [
+          2,
+          "LOOP DELAY"
+        ],
+        [
+          3,
+          "SPECTRAL"
+        ],
+        [
+          4,
+          "OLIVERB"
+        ],
+        [
+          5,
+          "RESONESTOR"
+        ],
+        [
+          6,
+          "BEAT REPEAT"
+        ],
+        [
+          7,
+          "SPEC CLOUD"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 8,
+      "symbol": "quality",
+      "name": "QUALITY",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "16B STEREO"
+        ],
+        [
+          1,
+          "16B MONO"
+        ],
+        [
+          2,
+          "8B STEREO"
+        ],
+        [
+          3,
+          "8B MONO"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 9,
+      "symbol": "position",
+      "name": "POSITION",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "size",
+      "name": "SIZE",
+      "default": 80,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "pitch",
+      "name": "PITCH",
+      "default": 0,
+      "min": -24,
+      "max": 24,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "density",
+      "name": "DENSITY",
+      "default": 76,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "texture",
+      "name": "TEXTURE",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "dry_wet",
+      "name": "DRY/WET",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "stereo",
+      "name": "STEREO",
+      "default": 80,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "feedback",
+      "name": "FEEDBACK",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "reverb",
+      "name": "REVERB",
+      "default": 36,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "freeze",
+      "name": "FREEZE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "reverse",
+      "name": "REVERSE",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 20,
+      "symbol": "sync",
+      "name": "SYNC",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "in_gain",
+      "name": "IN GAIN",
+      "default": 0,
+      "min": -12,
+      "max": 18,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "midi_pitch",
+      "name": "MIDI V/O",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "integer": true,
+      "toggle": true,
+      "log": false
+    },
+    {
+      "index": 23,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "TEXTURE",
+      "controls": [
+        "@bank",
+        "@patch",
+        "mode",
+        "position",
+        "size",
+        "pitch",
+        "density",
+        "texture"
+      ]
+    },
+    {
+      "title": "BLEND / FX",
+      "controls": [
+        "dry_wet",
+        "stereo",
+        "feedback",
+        "reverb",
+        "quality",
+        "freeze",
+        "sync",
+        "gain"
+      ]
+    },
+    {
+      "title": "PLAY / MODE",
+      "controls": [
+        "mode",
+        "quality",
+        "reverse",
+        "freeze",
+        "sync",
+        "in_gain",
+        "midi_pitch",
+        "gain"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Authentic open-source Clouds Superparasites firmware (8 modes): Granular, Stretch, Parasites Looping Delay, Spectral, Oliverb, Resonestor, Beat-Repeat, Spectral Clouds.",
+    "Oliverb (mode 4): Position=Pre-Delay, Size=Room, Pitch=Shimmer, Density=Decay, Texture=Damp/Tone, Stereo=Diffusion, Feedback=Mod Rate, Reverb=Mod Depth.",
+    "Loop Delay (mode 2): Position=Delay Time, Density=Diffusion, Texture=Filter, Stereo=Ping-Pong, Sync=On tempo-locks via host BPM."
+  ]
+}

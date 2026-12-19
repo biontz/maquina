@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:spice",
+ "name": "Bass",
+ "patches": [
+  {
+   "name": "Deep Sub Saw",
+   "controls": {
+    "tune": 0,
+    "cutoff": 18,
+    "resonance": 26,
+    "env_mod": 34,
+    "decay": 62,
+    "accent": 48,
+    "waveform": 0,
+    "filter_mode": 2,
+    "slide_time": 28,
+    "accent_decay": 64,
+    "amp_sustain": 0,
+    "feedback_hpf": 40,
+    "square_drive": 78,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Rubber Square Bass",
+   "controls": {
+    "tune": 0,
+    "cutoff": 24,
+    "resonance": 54,
+    "env_mod": 52,
+    "decay": 36,
+    "accent": 64,
+    "waveform": 127,
+    "filter_mode": 0,
+    "slide_time": 22,
+    "accent_decay": 50,
+    "amp_sustain": 0,
+    "feedback_hpf": 65,
+    "square_drive": 72,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  }
+ ]
+}

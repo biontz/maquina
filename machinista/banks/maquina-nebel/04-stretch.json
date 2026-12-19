@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:nebel",
+ "name": "Stretch",
+ "patches": [
+  {
+   "name": "WSOLA Harmonic Stretch",
+   "controls": {
+    "mode": 1,
+    "quality": 0,
+    "position": 48,
+    "size": 86,
+    "pitch": 7,
+    "density": 46,
+    "texture": 64,
+    "dry_wet": 68,
+    "stereo": 80,
+    "feedback": 42,
+    "reverb": 48,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

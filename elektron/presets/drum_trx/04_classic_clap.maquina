@@ -1,0 +1,16 @@
+# Maquina preset
+voice = drum_trx
+name = Classic Clap
+category = Clap
+tags = punchy, bright, dirty
+ed_model = TRX-CP
+ed_s1 = 72
+ed_s2 = 80
+ed_s3 = 70
+ed_s4 = 54
+ed_s5 = 58
+ed_s6 = 42
+ed_s7 = 56
+ed_s8 = 68
+ed_rev_send = 32
+ed_vol = 115

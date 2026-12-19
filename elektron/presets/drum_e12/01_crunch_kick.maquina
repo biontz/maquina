@@ -1,0 +1,17 @@
+# Maquina preset
+voice = drum_e12
+name = 12-Bit Crunch Kick
+category = Kick
+tags = punchy, lo-fi, dirty
+ed_model = E12-BD
+ed_s1 = 60
+ed_s2 = 84
+ed_s3 = 44
+ed_s4 = 42
+ed_s5 = 0
+ed_s6 = 0
+ed_s7 = 32
+ed_s8 = 60
+ed_srr = 14
+ed_dist = 16
+ed_vol = 118

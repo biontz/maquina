@@ -235,6 +235,92 @@ PAGES["aether_fx"] = [
     ("MOD SOURCE", ["lfo_on", "mod_norm", "lfo_rate", "lfo_wave", "lfo_depth", "env_sens", "soft_clip", "gain"]),
     ("MOD MATRIX", ["mod_field", "mod_time", "mod_form", "mod_cell", "mod_feed", "shimmer_on", "mix", "gain"]),
 ]
+# Maquina Spice: Open303 diode-ladder acid bass synth + Devilfish mods (3 pages)
+PAGES["spice"] = [
+    ("SYNTH", ["@bank", "@patch", "cutoff", "resonance", "env_mod", "decay", "accent", "waveform"]),
+    ("DEVILFISH", ["filter_mode", "slide_time", "accent_decay", "amp_sustain", "feedback_hpf", "square_drive",
+                   "tune", "gain"]),
+    ("PLAY / MIX", ["waveform", "filter_mode", "tune", "accent_vel", "gain", "cutoff", "resonance", "decay"]),
+]
+# Maquina Array: Beads-inspired granular / delay / reverb / Plaits wavetable processor (3 pages)
+PAGES["array"] = [
+    ("GRAIN", ["@bank", "@patch", "time", "density", "size", "shape", "pitch", "dry_wet"]),
+    ("RANDOM / FX", ["rand_time", "rand_size", "rand_shape", "rand_pitch", "feedback", "reverb", "quality", "freeze"]),
+    ("SOURCE / MIX", ["source", "wt_bank", "seed_mode", "sync", "in_gain", "stereo", "midi_pitch", "gain"]),
+]
+# Maquina Nebel: Clouds Superparasites 8-mode processor (Oliverb, Looping Delay, Beat-Repeat, etc.)
+PAGES["nebel"] = [
+    ("TEXTURE", ["@bank", "@patch", "mode", "position", "size", "pitch", "density", "texture"]),
+    ("BLEND / FX", ["dry_wet", "stereo", "feedback", "reverb", "quality", "freeze", "sync", "gain"]),
+    ("PLAY / MODE", ["mode", "quality", "reverse", "freeze", "sync", "in_gain", "midi_pitch", "gain"]),
+]
+# Maquina Elektron Drum series (TRX / EFM / E12 / PI)
+for _ed in ("drum_trx", "drum_efm", "drum_e12", "drum_pi"):
+    PAGES[_ed] = [
+        ("SYNTH", ["@bank", "@patch", "ed_model", "ed_s1", "ed_s2", "ed_s3", "ed_s4", "ed_s5"]),
+        ("SYNTH / MIX", ["ed_s5", "ed_s6", "ed_s7", "ed_s8", "ed_dist", "ed_vol", "ed_pan", "gain"]),
+        ("TRACK FX", ["ed_am_d", "ed_am_r", "ed_eq_f", "ed_eq_g", "ed_flt_b", "ed_flt_w", "ed_flt_q", "ed_srr"]),
+        ("LFO / SEND", ["ed_del_send", "ed_rev_send", "ed_lfo_spd", "ed_lfo_dpth", "ed_lfo_shp", "ed_lfo_dest", "ed_lfo_w1", "ed_lfo_w2"]),
+        ("PLAY", ["ed_model", "ed_lfo_mode", "ed_key_track", "ed_dist", "ed_flt_b", "ed_flt_w", "ed_vol", "gain"]),
+    ]
+PAGES["drum_fx"] = [
+    ("INPUT", ["@bank", "@patch", "ed_model", "ed_s1", "ed_s2", "ed_s3", "ed_s4", "ed_s5"]),
+    ("INPUT / SEND", ["ed_s5", "ed_s6", "ed_s7", "ed_s8", "ed_dist", "ed_del_send", "ed_rev_send", "gain"]),
+    ("TRACK FX", ["ed_am_d", "ed_am_r", "ed_eq_f", "ed_eq_g", "ed_flt_b", "ed_flt_w", "ed_flt_q", "ed_srr"]),
+    ("DELAY", ["ed_mdel_time", "ed_mdel_mod", "ed_mdel_mfrq", "ed_mdel_fb", "ed_mdel_fltf", "ed_mdel_fltw", "ed_mdel_mono", "ed_mdel_lev"]),
+    ("REVERB", ["ed_mrev_dvol", "ed_mrev_pred", "ed_mrev_dec", "ed_mrev_damp", "ed_mrev_hpf", "ed_mrev_lpf", "ed_mrev_gate", "ed_mrev_lev"]),
+    ("MASTER EQ", ["ed_meq_lf", "ed_meq_lg", "ed_meq_hf", "ed_meq_hg", "ed_meq_pf", "ed_meq_pg", "ed_meq_pq", "ed_meq_gn"]),
+    ("DYNAMIX", ["ed_mdyn_atk", "ed_mdyn_rel", "ed_mdyn_trsh", "ed_mdyn_rat", "ed_mdyn_knee", "ed_mdyn_hpf", "ed_mdyn_out", "ed_mdyn_mix"]),
+]
+_MM_COMMON = [
+    ("SYNTH", ["em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_s6", "em_s7", "em_s8"]),
+    ("AMP", ["em_amp_atk", "em_amp_hold", "em_amp_dec", "em_amp_rel", "em_amp_dist", "em_amp_vol", "em_amp_pan", "em_amp_port"]),
+    ("FILTER", ["em_flt_base", "em_flt_wdth", "em_flt_hpq", "em_flt_lpq", "em_flt_atk", "em_flt_dec", "em_flt_bofs", "em_flt_wofs"]),
+    ("EFFECTS", ["em_fx_eqf", "em_fx_eqg", "em_fx_srr", "em_fx_dt", "em_fx_ds", "em_fx_dfb", "em_fx_db", "em_fx_dw"]),
+    ("LFO 1", ["em_lfo1_pg", "em_lfo1_dst", "em_lfo1_trg", "em_lfo1_wav", "em_lfo1_mlt", "em_lfo1_spd", "em_lfo1_int", "em_lfo1_dpt"]),
+    ("LFO 2", ["em_lfo2_pg", "em_lfo2_dst", "em_lfo2_trg", "em_lfo2_wav", "em_lfo2_mlt", "em_lfo2_spd", "em_lfo2_int", "em_lfo2_dpt"]),
+    ("LFO 3", ["em_lfo3_pg", "em_lfo3_dst", "em_lfo3_trg", "em_lfo3_wav", "em_lfo3_mlt", "em_lfo3_spd", "em_lfo3_int", "em_lfo3_dpt"]),
+]
+for _em in ("mono_sw", "mono_fm", "mono_digi"):
+    PAGES[_em] = [
+        ("MAIN", ["@bank", "@patch", "em_model", "em_voicing", "em_s1", "em_s2", "em_s3", "em_s4"]),
+    ] + _MM_COMMON + [
+        ("MIX", ["em_model", "em_voicing", "em_amp_vol", "em_amp_dist", "em_flt_base", "em_flt_wdth", "em_fx_ds", "gain"]),
+    ]
+for _em in ("mono_sid", "mono_vo"):
+    PAGES[_em] = [
+        ("MAIN", ["@bank", "@patch", "em_voicing", "em_s1", "em_s2", "em_s3", "em_s4", "em_s5"]),
+    ] + _MM_COMMON + [
+        ("MIX", ["em_voicing", "em_amp_vol", "em_amp_dist", "em_flt_base", "em_flt_wdth", "em_fx_ds", "em_amp_pan", "gain"]),
+    ]
+PAGES["mono_fx"] = [
+    ("MAIN", ["@bank", "@patch", "em_model", "em_s1", "em_s2", "em_s3", "em_s4", "em_s5"]),
+] + _MM_COMMON + [
+    ("MIX", ["em_model", "em_amp_vol", "em_amp_dist", "em_flt_base", "em_flt_wdth", "em_fx_ds", "em_amp_pan", "gain"]),
+]
+PAGES["drum"] = [
+    ("MIXER 1-8", ["@bank", "@patch", "t1_lev", "t2_lev", "t3_lev", "t4_lev", "t5_lev", "t6_lev"]),
+    ("MIXER 9-16", ["t7_lev", "t8_lev", "t9_lev", "t10_lev", "t11_lev", "t12_lev", "t13_lev", "t14_lev"]),
+    ("MUTES 1-8", ["t1_mute", "t2_mute", "t3_mute", "t4_mute", "t5_mute", "t6_mute", "t7_mute", "t8_mute"]),
+    ("MUTES 9-16", ["t9_mute", "t10_mute", "t11_mute", "t12_mute", "t13_mute", "t14_mute", "t15_mute", "t16_mute"]),
+    ("T1 BD", ["t1_model", "t1_s1", "t1_s2", "t1_s3", "t1_s4", "t1_dist", "t1_del_send", "t1_rev_send"]),
+    ("T2 SD", ["t2_model", "t2_s1", "t2_s2", "t2_s3", "t2_s4", "t2_dist", "t2_del_send", "t2_rev_send"]),
+    ("T6 CP / T7 CH", ["t6_model", "t6_s1", "t6_s2", "t6_rev_send", "t7_model", "t7_s1", "t7_s2", "t7_del_send"]),
+    ("DELAY", ["ed_mdel_time", "ed_mdel_mod", "ed_mdel_mfrq", "ed_mdel_fb", "ed_mdel_fltf", "ed_mdel_fltw", "ed_mdel_mono", "ed_mdel_lev"]),
+    ("REVERB", ["ed_mrev_dvol", "ed_mrev_pred", "ed_mrev_dec", "ed_mrev_damp", "ed_mrev_hpf", "ed_mrev_lpf", "ed_mrev_gate", "ed_mrev_lev"]),
+    ("MASTER EQ", ["ed_meq_lf", "ed_meq_lg", "ed_meq_hf", "ed_meq_hg", "ed_meq_pf", "ed_meq_pg", "ed_meq_pq", "ed_meq_gn"]),
+    ("DYNAMIX", ["ed_mdyn_atk", "ed_mdyn_rel", "ed_mdyn_trsh", "ed_mdyn_rat", "ed_mdyn_knee", "ed_mdyn_hpf", "ed_mdyn_out", "ed_mdyn_mix"]),
+    ("MASTER MIX", ["t15_lev", "t16_lev", "ed_mdel_lev", "ed_mrev_lev", "ed_meq_gn", "ed_mdyn_out", "ed_mdyn_mix", "gain"]),
+]
+PAGES["mono"] = [
+    ("MIXER", ["@bank", "@patch", "mm_voicing", "t1_lev", "t2_lev", "t3_lev", "t4_lev", "t5_lev"]),
+    ("T1 SYNTH", ["t1_model", "t1_s1", "t1_s2", "t1_s3", "t1_s4", "t1_s5", "t1_s6", "t1_s7"]),
+    ("T1 AMP / FLT", ["t1_amp_atk", "t1_amp_dec", "t1_amp_rel", "t1_amp_dist", "t1_flt_base", "t1_flt_wdth", "t1_flt_lpq", "t1_fx_ds"]),
+    ("T2 SYNTH / FLT", ["t2_model", "t2_s1", "t2_s2", "t2_s3", "t2_s4", "t2_flt_base", "t2_flt_wdth", "t2_fx_ds"]),
+    ("T3 / T4", ["t3_model", "t3_s1", "t3_s2", "t3_flt_wdth", "t4_model", "t4_s1", "t4_s2", "t4_flt_wdth"]),
+    ("T5 / T6 FX", ["t5_model", "t5_s1", "t5_flt_wdth", "t6_model", "t6_s1", "t6_s2", "t6_s7", "gain"]),
+    ("MUTES", ["t1_mute", "t2_mute", "t3_mute", "t4_mute", "t5_mute", "t6_mute", "t6_lev", "gain"]),
+]
 
 # Machinista profiles that differ from PAGES: only these pages, and the
 # profile (and its preset banks) only holds the parameters on them; the rest
@@ -283,6 +369,22 @@ CLAP_FILL = {
     "strings": ["vibrato", "vib_delay"],
     "aether": ["field", "mix"],
     "aether_fx": ["feed", "shimmer_on"],
+    "spice": ["tune", "gain"],
+    "array": ["feedback", "reverb"],
+    "nebel": ["dry_wet", "feedback"],
+    "drum_trx": ["ed_s6", "ed_s7"],
+    "drum_efm": ["ed_s6", "ed_s7"],
+    "drum_e12": ["ed_s6", "ed_s7"],
+    "drum_pi": ["ed_s6", "ed_s7"],
+    "drum_fx": ["ed_del_send", "ed_rev_send"],
+    "mono_sw": ["em_flt_base", "em_flt_wdth"],
+    "mono_sid": ["em_flt_base", "em_flt_wdth"],
+    "mono_fm": ["em_flt_base", "em_flt_wdth"],
+    "mono_vo": ["em_flt_base", "em_flt_wdth"],
+    "mono_digi": ["em_flt_base", "em_flt_wdth"],
+    "mono_fx": ["em_flt_base", "em_flt_wdth"],
+    "drum": ["t15_lev", "gain"],
+    "mono": ["t6_lev", "gain"],
 }
 
 
@@ -292,7 +394,16 @@ def _la50_off_page():
     return {p["symbol"] for p in la50_layout.params()} - on
 
 
+def _elektron_all_off_page(voice):
+    import gen_params
+    params, _ = gen_params.elektron_drum_all_params() if voice == "drum" else gen_params.elektron_mono_all_params()
+    on = {c for _, controls in PAGES[voice] for c in controls}
+    return {p["symbol"] for p in params} - on
+
+
 OFF_PAGE["la50"] = _la50_off_page()
+OFF_PAGE["drum"] = _elektron_all_off_page("drum")
+OFF_PAGE["mono"] = _elektron_all_off_page("mono")
 
 # MIDI PC (On/Off) and Program (an output): on no page, in every voice. Hosts
 # show them generically (e.g. Zynthian in the Mix port group); MIDI Bank Select /

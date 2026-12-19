@@ -1,0 +1,16 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Techno Hypno
+category = Techno
+tags = four, sparse, evolving perc
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 25
+t3_density = 50
+t4_density = 12.5
+t8_density = 25
+t8_synco = 60
+chaos = 20
+chaos_seed = 12

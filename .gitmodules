@@ -1,3 +1,7 @@
 [submodule "dpf"]
 	path = dpf
 	url = https://github.com/DISTRHO/DPF.git
+[submodule "elektron/third_party/gearmulator-md-mm"]
+	path = elektron/third_party/gearmulator-md-mm
+	url = https://github.com/joelanders/gearmulator-md-mm.git
+	branch = release/md-mm-alpha

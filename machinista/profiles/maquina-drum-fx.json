@@ -1,0 +1,708 @@
+{
+  "schema": 1,
+  "id": "maquina-drum-fx",
+  "uri": "urn:maquina:drum-fx",
+  "title": "Maquina DrumFX",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 7,
+      "symbol": "ed_model",
+      "name": "IN MODE",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "INP-G"
+        ],
+        [
+          1,
+          "INP-F"
+        ],
+        [
+          2,
+          "INP-E"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 8,
+      "symbol": "ed_s1",
+      "name": "INPUT 1",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 9,
+      "symbol": "ed_s2",
+      "name": "INPUT 2",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "ed_s3",
+      "name": "INPUT 3",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "ed_s4",
+      "name": "INPUT 4",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "ed_s5",
+      "name": "INPUT 5",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 13,
+      "symbol": "ed_s6",
+      "name": "INPUT 6",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "ed_s7",
+      "name": "INPUT 7",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "ed_s8",
+      "name": "INPUT 8",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "ed_am_d",
+      "name": "AM DEPTH",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "ed_am_r",
+      "name": "AM RATE",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "ed_eq_f",
+      "name": "EQ FREQ",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "ed_eq_g",
+      "name": "EQ GAIN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 20,
+      "symbol": "ed_flt_b",
+      "name": "FLT BASE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 21,
+      "symbol": "ed_flt_w",
+      "name": "FLT WDTH",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 22,
+      "symbol": "ed_flt_q",
+      "name": "FLT Q",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 23,
+      "symbol": "ed_srr",
+      "name": "SRR",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 24,
+      "symbol": "ed_dist",
+      "name": "DISTORT",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 25,
+      "symbol": "ed_del_send",
+      "name": "DEL SEND",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 26,
+      "symbol": "ed_rev_send",
+      "name": "REV SEND",
+      "default": 40,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 27,
+      "symbol": "ed_mdel_time",
+      "name": "DEL TIME",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 28,
+      "symbol": "ed_mdel_mod",
+      "name": "DEL MOD",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 29,
+      "symbol": "ed_mdel_mfrq",
+      "name": "DEL MFRQ",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 30,
+      "symbol": "ed_mdel_fb",
+      "name": "DEL FB",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 31,
+      "symbol": "ed_mdel_fltf",
+      "name": "DEL FLTF",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 32,
+      "symbol": "ed_mdel_fltw",
+      "name": "DEL FLTW",
+      "default": 127,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 33,
+      "symbol": "ed_mdel_mono",
+      "name": "DEL MONO",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 34,
+      "symbol": "ed_mdel_lev",
+      "name": "DEL LEV",
+      "default": 100,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 35,
+      "symbol": "ed_mrev_dvol",
+      "name": "REV DVOL",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 36,
+      "symbol": "ed_mrev_pred",
+      "name": "REV PRED",
+      "default": 20,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 37,
+      "symbol": "ed_mrev_dec",
+      "name": "REV DEC",
+      "default": 68,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 38,
+      "symbol": "ed_mrev_damp",
+      "name": "REV DAMP",
+      "default": 48,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 39,
+      "symbol": "ed_mrev_hpf",
+      "name": "REV HPF",
+      "default": 16,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 40,
+      "symbol": "ed_mrev_lpf",
+      "name": "REV LPF",
+      "default": 104,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 41,
+      "symbol": "ed_mrev_gate",
+      "name": "REV GATE",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 42,
+      "symbol": "ed_mrev_lev",
+      "name": "REV LEV",
+      "default": 100,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 43,
+      "symbol": "ed_meq_lf",
+      "name": "EQ LOFRQ",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 44,
+      "symbol": "ed_meq_lg",
+      "name": "EQ LOGN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 45,
+      "symbol": "ed_meq_hf",
+      "name": "EQ HIFRQ",
+      "default": 96,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 46,
+      "symbol": "ed_meq_hg",
+      "name": "EQ HIGN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 47,
+      "symbol": "ed_meq_pf",
+      "name": "EQ PKFRQ",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 48,
+      "symbol": "ed_meq_pg",
+      "name": "EQ PKGN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 49,
+      "symbol": "ed_meq_pq",
+      "name": "EQ PKQ",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 50,
+      "symbol": "ed_meq_gn",
+      "name": "EQ GAIN",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 51,
+      "symbol": "ed_mdyn_atk",
+      "name": "DYN ATK",
+      "default": 24,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 52,
+      "symbol": "ed_mdyn_rel",
+      "name": "DYN REL",
+      "default": 56,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 53,
+      "symbol": "ed_mdyn_trsh",
+      "name": "DYN TRSH",
+      "default": 96,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 54,
+      "symbol": "ed_mdyn_rat",
+      "name": "DYN RAT",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 55,
+      "symbol": "ed_mdyn_knee",
+      "name": "DYN KNEE",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 56,
+      "symbol": "ed_mdyn_hpf",
+      "name": "DYN HPF",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 57,
+      "symbol": "ed_mdyn_out",
+      "name": "DYN OUT",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 58,
+      "symbol": "ed_mdyn_mix",
+      "name": "DYN MIX",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 59,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "INPUT",
+      "controls": [
+        "@bank",
+        "@patch",
+        "ed_model",
+        "ed_s1",
+        "ed_s2",
+        "ed_s3",
+        "ed_s4",
+        "ed_s5"
+      ]
+    },
+    {
+      "title": "INPUT / SEND",
+      "controls": [
+        "ed_s5",
+        "ed_s6",
+        "ed_s7",
+        "ed_s8",
+        "ed_dist",
+        "ed_del_send",
+        "ed_rev_send",
+        "gain"
+      ]
+    },
+    {
+      "title": "TRACK FX",
+      "controls": [
+        "ed_am_d",
+        "ed_am_r",
+        "ed_eq_f",
+        "ed_eq_g",
+        "ed_flt_b",
+        "ed_flt_w",
+        "ed_flt_q",
+        "ed_srr"
+      ]
+    },
+    {
+      "title": "DELAY",
+      "controls": [
+        "ed_mdel_time",
+        "ed_mdel_mod",
+        "ed_mdel_mfrq",
+        "ed_mdel_fb",
+        "ed_mdel_fltf",
+        "ed_mdel_fltw",
+        "ed_mdel_mono",
+        "ed_mdel_lev"
+      ]
+    },
+    {
+      "title": "REVERB",
+      "controls": [
+        "ed_mrev_dvol",
+        "ed_mrev_pred",
+        "ed_mrev_dec",
+        "ed_mrev_damp",
+        "ed_mrev_hpf",
+        "ed_mrev_lpf",
+        "ed_mrev_gate",
+        "ed_mrev_lev"
+      ]
+    },
+    {
+      "title": "MASTER EQ",
+      "controls": [
+        "ed_meq_lf",
+        "ed_meq_lg",
+        "ed_meq_hf",
+        "ed_meq_hg",
+        "ed_meq_pf",
+        "ed_meq_pg",
+        "ed_meq_pq",
+        "ed_meq_gn"
+      ]
+    },
+    {
+      "title": "DYNAMIX",
+      "controls": [
+        "ed_mdyn_atk",
+        "ed_mdyn_rel",
+        "ed_mdyn_trsh",
+        "ed_mdyn_rat",
+        "ed_mdyn_knee",
+        "ed_mdyn_hpf",
+        "ed_mdyn_out",
+        "ed_mdyn_mix"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Stereo Input (INP-G/F/E) + Track FX + Master Delay/Reverb/EQ/Dynamix via gearmulator-md-mm; requires 8 MiB MD OS 1.63 ROM."
+  ]
+}

@@ -1,0 +1,27 @@
+name = Physical Acoustic Kit
+category = Physical
+tags = bright, punchy, clean
+
+t1_model = 40
+t1_s1 = 42
+t1_s2 = 68
+t1_s3 = 76
+t2_model = 41
+t2_s1 = 64
+t2_s5 = 88
+t2_rev_send = 34
+t3_model = 42
+t3_s1 = 68
+t4_model = 42
+t4_s1 = 54
+t5_model = 43
+t5_del_send = 36
+t6_model = 45
+t7_model = 48
+t7_s2 = 42
+t8_model = 46
+t8_s2 = 90
+t9_model = 47
+ed_mrev_dec = 72
+ed_mrev_damp = 44
+ed_mrev_lev = 96

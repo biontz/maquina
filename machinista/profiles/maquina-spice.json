@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "id": "maquina-spice",
+  "uri": "urn:maquina:spice",
+  "title": "Maquina Spice",
+  "provider": "parameter-bank",
+  "bank_format": "json",
+  "extensions": [
+    ".json"
+  ],
+  "parameters": [
+    {
+      "index": 5,
+      "symbol": "tune",
+      "name": "TUNE",
+      "default": 0,
+      "min": -64,
+      "max": 63,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 6,
+      "symbol": "cutoff",
+      "name": "CUTOFF",
+      "default": 30,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 7,
+      "symbol": "resonance",
+      "name": "RESONANCE",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 8,
+      "symbol": "env_mod",
+      "name": "ENV MOD",
+      "default": 32,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 9,
+      "symbol": "decay",
+      "name": "DECAY",
+      "default": 38,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 10,
+      "symbol": "accent",
+      "name": "ACCENT",
+      "default": 64,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 11,
+      "symbol": "waveform",
+      "name": "WAVEFORM",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 12,
+      "symbol": "filter_mode",
+      "name": "FILTER",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "toggle": false,
+      "log": false,
+      "choices": [
+        [
+          0,
+          "TB-303"
+        ],
+        [
+          1,
+          "LP 18DB"
+        ],
+        [
+          2,
+          "LP 24DB"
+        ],
+        [
+          3,
+          "LP 12DB"
+        ]
+      ],
+      "choice": true
+    },
+    {
+      "index": 13,
+      "symbol": "slide_time",
+      "name": "SLIDE",
+      "default": 28,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 14,
+      "symbol": "accent_decay",
+      "name": "ACC DECAY",
+      "default": 57,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 15,
+      "symbol": "amp_sustain",
+      "name": "SUSTAIN",
+      "default": 0,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 16,
+      "symbol": "feedback_hpf",
+      "name": "FB HPF",
+      "default": 80,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 17,
+      "symbol": "square_drive",
+      "name": "SQ DRIVE",
+      "default": 78,
+      "min": 0,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 18,
+      "symbol": "accent_vel",
+      "name": "ACC VEL",
+      "default": 100,
+      "min": 1,
+      "max": 127,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    },
+    {
+      "index": 19,
+      "symbol": "gain",
+      "name": "GAIN",
+      "default": 0,
+      "min": -24,
+      "max": 12,
+      "integer": true,
+      "toggle": false,
+      "log": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "SYNTH",
+      "controls": [
+        "@bank",
+        "@patch",
+        "cutoff",
+        "resonance",
+        "env_mod",
+        "decay",
+        "accent",
+        "waveform"
+      ]
+    },
+    {
+      "title": "DEVILFISH",
+      "controls": [
+        "filter_mode",
+        "slide_time",
+        "accent_decay",
+        "amp_sustain",
+        "feedback_hpf",
+        "square_drive",
+        "tune",
+        "gain"
+      ]
+    },
+    {
+      "title": "PLAY / MIX",
+      "controls": [
+        "waveform",
+        "filter_mode",
+        "tune",
+        "accent_vel",
+        "gain",
+        "cutoff",
+        "resonance",
+        "decay"
+      ]
+    }
+  ],
+  "controller_compact": true,
+  "quirks": [
+    "Diode-ladder TB-303 acid bass synth based on Robin Schmidt's Open303 (4x oversampled Mystran/Kunn ladder).",
+    "WAVEFORM blends continuously from 303 saw (0) to tanh-shaped 303 square (127); FILTER picks TB-303 / LP 18 / 24 / 12 dB.",
+    "Velocity >= ACC VEL triggers accent; overlapping notes trigger legato slide."
+  ]
+}

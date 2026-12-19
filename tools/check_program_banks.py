@@ -23,7 +23,7 @@ from layout import ROOT
 
 VOICES = ["kick", "tom", "snare", "cymbal", "hihat", "dredrum", "plethora", "oneiroi", "oneiroi_fx",
           "klang", "klong", "klong_fx", "acida", "acida_fx", "bl101", "bl101_fx", "la50", "strings",
-          "aether", "aether_fx"]
+          "aether", "aether_fx", "spice", "array", "nebel"]
 
 
 def main():

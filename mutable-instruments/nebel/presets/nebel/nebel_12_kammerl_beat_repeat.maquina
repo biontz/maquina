@@ -1,0 +1,18 @@
+# Maquina Nebel factory preset
+voice = nebel
+name = Kammerl Beat Repeat
+category = Beat Repeat
+tags = punchy, short, lo-fi, modulated
+mode = Beat Repeat
+quality = 16b Stereo
+position = 36
+size = 48
+pitch = 0
+density = 42
+texture = 56
+dry_wet = 96
+stereo = 64
+feedback = 44
+reverb = 28
+reverse = Off
+sync = On

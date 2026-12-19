@@ -6,7 +6,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 awk '
 /^error: Object not in range <http:\/\/lv2plug.in\/ns\/lv2core#ExtensionData>/ { next }
-/^error: Property <http:\/\/moddevices.com\/ns\/mod#(brand|label)> has no label/ { next }
+/^error: Property <http:\/\/moddevices.com\/ns\/mod#(brand|label|fileTypes)> has no label/ { next }
 # the optional feature behind MIDI program change (ProgramMap.hpp): error, blank,
 # subject, predicate, then the feature URI, which must be the KXStudio one
 /^error: Object not in range <http:\/\/lv2plug.in\/ns\/lv2core#Feature>/ { feat=4; next }

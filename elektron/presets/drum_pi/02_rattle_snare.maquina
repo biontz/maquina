@@ -1,0 +1,15 @@
+# Maquina preset
+voice = drum_pi
+name = Rattle Snare
+category = Snare
+tags = punchy, noisy, bright
+ed_model = PI-SD
+ed_s1 = 64
+ed_s2 = 58
+ed_s3 = 82
+ed_s4 = 54
+ed_s5 = 96
+ed_s6 = 62
+ed_s7 = 44
+ed_rev_send = 28
+ed_vol = 116

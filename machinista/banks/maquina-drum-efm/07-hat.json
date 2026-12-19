@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:drum-efm",
+ "name": "Hat",
+ "patches": [
+  {
+   "name": "FM Shimmer Hat",
+   "controls": {
+    "ed_model": 6,
+    "ed_s1": 74,
+    "ed_s2": 44,
+    "ed_s3": 32,
+    "ed_s4": 68,
+    "ed_s5": 102,
+    "ed_s6": 92,
+    "ed_s7": 60,
+    "ed_s8": 62,
+    "ed_am_d": 0,
+    "ed_am_r": 32,
+    "ed_eq_f": 64,
+    "ed_eq_g": 64,
+    "ed_flt_b": 0,
+    "ed_flt_w": 127,
+    "ed_flt_q": 0,
+    "ed_srr": 0,
+    "ed_dist": 0,
+    "ed_vol": 112,
+    "ed_pan": 64,
+    "ed_del_send": 0,
+    "ed_rev_send": 0,
+    "ed_lfo_spd": 32,
+    "ed_lfo_dpth": 0,
+    "ed_lfo_shp": 0,
+    "ed_lfo_dest": 0,
+    "ed_lfo_w1": 0,
+    "ed_lfo_w2": 0,
+    "ed_lfo_mode": 0,
+    "ed_key_track": 0,
+    "gain": 0
+   }
+  }
+ ]
+}

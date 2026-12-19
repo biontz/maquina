@@ -1,0 +1,17 @@
+name = Poly-6 FM+ Glass Keys
+category = Poly
+tags = metallic, clean, bright
+
+mm_voicing = 1
+t1_model = 5
+t1_s1 = 48
+t1_s2 = 72
+t1_s3 = 58
+t1_s4 = 16
+t1_s5 = 76
+t1_amp_atk = 0
+t1_amp_hold = 32
+t1_amp_dec = 84
+t1_amp_rel = 72
+t1_fx_ds = 44
+t1_fx_dfb = 48

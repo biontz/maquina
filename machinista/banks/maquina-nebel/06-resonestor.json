@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:nebel",
+ "name": "Resonestor",
+ "patches": [
+  {
+   "name": "Resonestor Chords",
+   "controls": {
+    "mode": 5,
+    "quality": 0,
+    "position": 42,
+    "size": 68,
+    "pitch": 0,
+    "density": 92,
+    "texture": 52,
+    "dry_wet": 36,
+    "stereo": 98,
+    "feedback": 24,
+    "reverb": 64,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

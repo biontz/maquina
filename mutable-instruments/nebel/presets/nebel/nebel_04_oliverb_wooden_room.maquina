@@ -1,0 +1,18 @@
+# Maquina Nebel factory preset
+voice = nebel
+name = Oliverb Wooden Room
+category = Oliverb
+tags = short, soft, clean
+mode = Oliverb
+quality = 16b Stereo
+position = 8
+size = 38
+pitch = 0
+density = 56
+texture = 62
+dry_wet = 48
+stereo = 82
+feedback = 30
+reverb = 22
+reverse = Off
+sync = Off

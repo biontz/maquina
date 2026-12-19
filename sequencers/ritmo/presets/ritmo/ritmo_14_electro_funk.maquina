@@ -1,0 +1,16 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Electro Funk
+category = Electro
+tags = syncopated kick, 16th hats
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 15
+branch = 7
+t2_density = 12.5
+t3_density = 100
+t3_vdepth = 40
+t7_density = 6
+accent = 70

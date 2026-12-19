@@ -1,0 +1,61 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:array",
+ "name": "Shimmer",
+ "patches": [
+  {
+   "name": "Octave Shimmer",
+   "controls": {
+    "time": 44,
+    "density": 36,
+    "size": 80,
+    "shape": 82,
+    "pitch": 12,
+    "rand_time": 24,
+    "rand_size": -22,
+    "rand_shape": 8,
+    "rand_pitch": -12,
+    "feedback": 58,
+    "dry_wet": 78,
+    "reverb": 82,
+    "quality": 1,
+    "freeze": 0,
+    "stereo": 104,
+    "source": 0,
+    "wt_bank": 0,
+    "seed_mode": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Fifth Halo",
+   "controls": {
+    "time": 60,
+    "density": 30,
+    "size": 88,
+    "shape": 80,
+    "pitch": 7,
+    "rand_time": -22,
+    "rand_size": 18,
+    "rand_shape": 12,
+    "rand_pitch": -8,
+    "feedback": 46,
+    "dry_wet": 70,
+    "reverb": 74,
+    "quality": 1,
+    "freeze": 0,
+    "stereo": 96,
+    "source": 0,
+    "wt_bank": 0,
+    "seed_mode": 0,
+    "sync": 0,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

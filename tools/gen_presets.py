@@ -30,7 +30,10 @@ RANDOM_HPP = os.path.join(COMMON, "Randomizer.hpp")
 OUT_HPP = os.path.join(COMMON, "FactoryPresets.generated.hpp")
 VOICES = ["kick", "tom", "snare", "cymbal", "hihat", "dredrum", "plethora", "oneiroi", "oneiroi_fx",
           "klang", "klong", "klong_fx", "acida", "acida_fx", "bl101", "bl101_fx", "la50", "strings",
-          "aether", "aether_fx"]
+          "aether", "aether_fx", "spice", "array", "nebel",
+          "drum_trx", "drum_efm", "drum_e12", "drum_pi", "drum_fx",
+          "mono_sw", "mono_sid", "mono_fm", "mono_vo", "mono_digi", "mono_fx",
+          "drum", "mono"]
 
 
 def c_str(s):

@@ -1,0 +1,17 @@
+# Maquina Spice factory preset
+voice = spice
+name = Chirp Resonance
+category = Squelch
+tags = short, bright, metallic
+waveform = 96
+filter_mode = TB-303
+cutoff = 60
+resonance = 125
+env_mod = 124
+decay = 24
+accent = 120
+slide_time = 18
+accent_decay = 32
+amp_sustain = 0
+feedback_hpf = 98
+square_drive = 96

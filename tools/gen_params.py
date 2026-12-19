@@ -953,6 +953,578 @@ def aether_params(fx=False):
     return params, [pg for pg in pages if pg["controls"]]
 
 
+# Maquina Spice (Open303 diode-ladder TB-303 bass synth): open303/spice/
+SPICE_VOICE = 31
+# page 0 SYNTH, 1 DEVILFISH, 2 PLAY, 7 MIX (common/DrumPlugin.cpp kSpicePageNames)
+SPICE_PAGE_TITLES = {0: "SYNTH", 1: "DEVILFISH", 2: "PLAY", 7: "MIX"}
+
+
+def spice_params():
+    """Maquina Spice parameters (open303/spice/engine/SpiceUnits.hpp)."""
+    params = []
+
+    def p(symbol, name, short, page, kind_, default, fwmax=127, offset=0, labels=None, fwmin=0):
+        params.append(dict(symbol=symbol, name=name, short=short, page=page, kind=kind_, fwmax=fwmax,
+                           offset=offset, labels=labels, default=default, fwmin=fwmin))
+
+    p("tune", "Tune", "Tune", 0, "Int", 0, 127, -64)
+    p("cutoff", "Cutoff", "Cutoff", 0, "Int", 30)
+    p("resonance", "Resonance", "Resonance", 0, "Int", 64)
+    p("env_mod", "Env Mod", "Env Mod", 0, "Int", 32)
+    p("decay", "Decay", "Decay", 0, "Int", 38)
+    p("accent", "Accent", "Accent", 0, "Int", 64)
+    p("waveform", "Waveform", "Waveform", 0, "Int", 0)
+    p("filter_mode", "Filter Mode", "Filter", 0, "Enum", 0, 3,
+      labels=["TB-303", "LP 18dB", "LP 24dB", "LP 12dB"])
+    p("slide_time", "Slide Time", "Slide", 1, "Int", 28)
+    p("accent_decay", "Accent Decay", "Acc Decay", 1, "Int", 57)
+    p("amp_sustain", "Amp Sustain", "Sustain", 1, "Int", 0)
+    p("feedback_hpf", "Feedback HPF", "FB HPF", 1, "Int", 80)
+    p("square_drive", "Square Drive", "Sq Drive", 1, "Int", 78)
+    p("accent_vel", "Accent Vel", "Acc Vel", 2, "Int", 100, 127, fwmin=1)
+
+    for q in params:
+        q.update(par="0", modtargets=None)
+        if len(q["short"]) > MAX_SHORT_NAME:
+            sys.exit(f"spice: '{q['short']}' is longer than {MAX_SHORT_NAME} characters")
+        lo, hi = q["fwmin"] + q["offset"], q["fwmax"] + q["offset"]
+        if q["kind"] in ("Enum", "Toggle"):
+            lo, hi = 0, len(q["labels"]) - 1
+        if not lo <= q["default"] <= hi:
+            sys.exit(f"spice: {q['symbol']}: default {q['default']} outside {lo}..{hi}")
+    pages = [dict(title=t, controls=[q["symbol"] for q in params if q["page"] == i])
+             for i, t in sorted(SPICE_PAGE_TITLES.items())]
+    return params, [pg for pg in pages if pg["controls"]]
+
+
+# Maquina Array (Beads-inspired stereo granular / delay / reverb / wavetable): array/array/
+ARRAY_VOICE = 32
+# page 0 GRAIN, 1 RANDOM, 2 SPACE, 3 SOURCE, 7 MIX (common/DrumPlugin.cpp kArrayPageNames)
+ARRAY_PAGE_TITLES = {0: "GRAIN", 1: "RANDOM", 2: "SPACE", 3: "SOURCE", 7: "MIX"}
+
+
+def array_params():
+    """Maquina Array parameters (array/array/engine/ArrayUnits.hpp)."""
+    params = []
+
+    def p(symbol, name, short, page, kind_, default, fwmax=127, offset=0, labels=None, fwmin=0):
+        params.append(dict(symbol=symbol, name=name, short=short, page=page, kind=kind_, fwmax=fwmax,
+                           offset=offset, labels=labels, default=default, fwmin=fwmin))
+
+    # Page 0: GRAIN (primary Beads granular / delay controls)
+    p("time", "Time", "Time", 0, "Int", 48)
+    p("density", "Density", "Density", 0, "Int", 24, 127, -64)
+    p("size", "Size", "Size", 0, "Int", 82)
+    p("shape", "Shape", "Shape", 0, "Int", 72)
+    p("pitch", "Pitch", "Pitch", 0, "Int", 0, 48, -24)
+
+    # Page 1: RANDOM (the 4 Beads attenurandomizers: <0 peaky, >0 uniform)
+    p("rand_time", "Time Rand", "Rnd Time", 1, "Int", 0, 127, -64)
+    p("rand_size", "Size Rand", "Rnd Size", 1, "Int", 0, 127, -64)
+    p("rand_shape", "Shape Rand", "Rnd Shape", 1, "Int", 0, 127, -64)
+    p("rand_pitch", "Pitch Rand", "Rnd Pitch", 1, "Int", 0, 127, -64)
+
+    # Page 2: SPACE (feedback, dry/wet, reverb, quality, stereo, freeze)
+    p("feedback", "Feedback", "Feedback", 2, "Int", 32)
+    p("dry_wet", "Dry/Wet", "Dry/Wet", 2, "Int", 64)
+    p("reverb", "Reverb", "Reverb", 2, "Int", 36)
+    p("quality", "Quality", "Quality", 2, "Enum", 1, 3,
+      labels=["Cold", "Sunny", "Scorched", "Bright"])
+    p("freeze", "Freeze", "Freeze", 2, "Toggle", 0, 1, labels=["Off", "On"])
+    p("stereo", "Stereo", "Stereo", 2, "Int", 64)
+
+    # Page 3: SOURCE & TRIGGERING (Audio / Plaits Wavetable, Seed Mode, Sync, Input)
+    p("source", "Source", "Source", 3, "Enum", 0, 2,
+      labels=["Audio", "Wavetable", "Both"])
+    p("wt_bank", "WT Bank", "WT Bank", 3, "Enum", 0, 7,
+      labels=["Harmonics", "Formants", "Digital", "Organ", "Vowels", "Waves", "Sweep", "Chaos"])
+    p("seed_mode", "Seed Mode", "Seed", 3, "Enum", 0, 2,
+      labels=["Latched", "Gated", "Trigger"])
+    p("sync", "Tempo Sync", "Sync", 3, "Toggle", 0, 1, labels=["Off", "On"])
+    p("in_gain", "Input Gain", "In Gain", 3, "Int", 0, 36, -12)
+    p("midi_pitch", "MIDI Pitch", "MIDI V/O", 3, "Toggle", 1, 1, labels=["Off", "On"])
+
+    for q in params:
+        q.update(par="0", modtargets=None)
+        if len(q["short"]) > MAX_SHORT_NAME:
+            sys.exit(f"array: '{q['short']}' is longer than {MAX_SHORT_NAME} characters")
+        lo, hi = q["fwmin"] + q["offset"], q["fwmax"] + q["offset"]
+        if q["kind"] in ("Enum", "Toggle"):
+            lo, hi = 0, len(q["labels"]) - 1
+        if not lo <= q["default"] <= hi:
+            sys.exit(f"array: {q['symbol']}: default {q['default']} outside {lo}..{hi}")
+    pages = [dict(title=t, controls=[q["symbol"] for q in params if q["page"] == i])
+             for i, t in sorted(ARRAY_PAGE_TITLES.items())]
+    return params, [pg for pg in pages if pg["controls"]]
+
+
+# Maquina Nebel (Clouds Superparasites: Oliverb, Looping Delay, Beat-Repeat, etc.): mutable-instruments/nebel/
+NEBEL_VOICE = 33
+# page 0 TEXTURE, 1 BLEND, 2 MODE, 7 MIX (common/DrumPlugin.cpp kNebelPageNames)
+NEBEL_PAGE_TITLES = {0: "TEXTURE", 1: "BLEND", 2: "MODE", 7: "MIX"}
+
+
+def nebel_params():
+    """Maquina Nebel parameters (mutable-instruments/nebel/engine/NebelUnits.hpp)."""
+    params = []
+
+    def p(symbol, name, short, page, kind_, default, fwmax=127, offset=0, labels=None, fwmin=0):
+        params.append(dict(symbol=symbol, name=name, short=short, page=page, kind=kind_, fwmax=fwmax,
+                           offset=offset, labels=labels, default=default, fwmin=fwmin))
+
+    # Page 2: MODE & ENGINE
+    p("mode", "Mode", "Mode", 2, "Enum", 4, 7,
+      labels=["Granular", "Stretch", "Loop Delay", "Spectral", "Oliverb", "Resonestor", "Beat Repeat", "Spec Cloud"])
+    p("quality", "Quality", "Quality", 2, "Enum", 0, 3,
+      labels=["16b Stereo", "16b Mono", "8b Stereo", "8b Mono"])
+
+    # Page 0: TEXTURE (Clouds 5 primary knobs)
+    p("position", "Position", "Position", 0, "Int", 48)
+    p("size", "Size", "Size", 0, "Int", 80)
+    p("pitch", "Pitch", "Pitch", 0, "Int", 0, 48, -24)
+    p("density", "Density", "Density", 0, "Int", 76)
+    p("texture", "Texture", "Texture", 0, "Int", 64)
+
+    # Page 1: BLEND (Clouds 4 blend knobs)
+    p("dry_wet", "Dry/Wet", "Dry/Wet", 1, "Int", 64)
+    p("stereo", "Stereo", "Stereo", 1, "Int", 80)
+    p("feedback", "Feedback", "Feedback", 1, "Int", 32)
+    p("reverb", "Reverb", "Reverb", 1, "Int", 36)
+
+    # Page 2: PERFORMANCE & CLOCK
+    p("freeze", "Freeze", "Freeze", 2, "Toggle", 0, 1, labels=["Off", "On"])
+    p("reverse", "Reverse", "Reverse", 2, "Toggle", 0, 1, labels=["Off", "On"])
+    p("sync", "Tempo Sync", "Sync", 2, "Toggle", 0, 1, labels=["Off", "On"])
+    p("in_gain", "Input Gain", "In Gain", 2, "Int", 0, 30, -12)
+    p("midi_pitch", "MIDI Pitch", "MIDI V/O", 2, "Toggle", 1, 1, labels=["Off", "On"])
+
+    for q in params:
+        q.update(par="0", modtargets=None)
+        if len(q["short"]) > MAX_SHORT_NAME:
+            sys.exit(f"nebel: '{q['short']}' is longer than {MAX_SHORT_NAME} characters")
+        lo, hi = q["fwmin"] + q["offset"], q["fwmax"] + q["offset"]
+        if q["kind"] in ("Enum", "Toggle"):
+            lo, hi = 0, len(q["labels"]) - 1
+        if not lo <= q["default"] <= hi:
+            sys.exit(f"nebel: {q['symbol']}: default {q['default']} outside {lo}..{hi}")
+    pages = [dict(title=t, controls=[q["symbol"] for q in params if q["page"] == i])
+             for i, t in sorted(NEBEL_PAGE_TITLES.items())]
+    return params, [pg for pg in pages if pg["controls"]]
+
+
+# Maquina Elektron Series (gearmulator-md-mm mdLib): 5 Machinedrum + 6 Monomachine plugins
+DRUM_TRX_VOICE  = 34
+DRUM_EFM_VOICE  = 35
+DRUM_E12_VOICE  = 36
+DRUM_PI_VOICE   = 37
+DRUM_FX_VOICE   = 38
+MONO_SW_VOICE   = 39
+MONO_SID_VOICE  = 40
+MONO_FM_VOICE   = 41
+MONO_VO_VOICE   = 42
+MONO_DIGI_VOICE = 43
+MONO_FX_VOICE   = 44
+DRUM_ALL_VOICE  = 45
+MONO_ALL_VOICE  = 46
+
+ELEKTRON_DRUM_ALL_MODELS = [
+    "OFF", "GND-SN", "GND-NS",
+    "TRX-BD", "TRX-B2", "TRX-SD", "TRX-XT", "TRX-CP", "TRX-RS", "TRX-CB",
+    "TRX-CH", "TRX-OH", "TRX-CY", "TRX-MA", "TRX-CL", "TRX-XC",
+    "EFM-BD", "EFM-SD", "EFM-XT", "EFM-CP", "EFM-RS", "EFM-CB", "EFM-HH", "EFM-CY",
+    "E12-BD", "E12-SD", "E12-HT", "E12-LT", "E12-CP", "E12-RS", "E12-CB", "E12-CH",
+    "E12-OH", "E12-RC", "E12-CC", "E12-BR", "E12-TA", "E12-TR", "E12-SH", "E12-BC",
+    "PI-BD", "PI-SD", "PI-XT", "PI-ML", "PI-MA", "PI-RS", "PI-RC", "PI-CC", "PI-HH",
+]
+ELEKTRON_DRUM_ALL_DEFAULTS = {
+    0: (4,  [40, 72, 52, 24, 40,  8,  0, 16]),  # T01 BD: TRX-B2
+    1: (5,  [64, 56, 36, 40, 88, 64, 64,  0]),  # T02 SD: TRX-SD
+    2: (18, [56, 64, 44, 44, 40, 56, 48, 12]),  # T03 HT: EFM-XT
+    3: (27, [64, 84,  0,  0,  0,  0, 32, 64]),  # T04 MT: E12-LT
+    4: (42, [56, 68, 64, 48, 64, 28, 64, 48]),  # T05 LT: PI-XT
+    5: (7,  [64, 72, 64, 48, 56, 36, 52, 64]),  # T06 CP: TRX-CP
+    6: (10, [32, 36, 56, 96, 64,  0,  0,  0]),  # T07 RS: TRX-CH
+    7: (11, [32, 76, 48, 96, 64,  0,  0,  0]),  # T08 CB: TRX-OH
+}
+ELEKTRON_MONO_ALL_MODELS = [
+    "OFF", "SWAVE-SAW", "SWAVE-PUL", "SWAVE-ENS", "SID-6581",
+    "FM+-STAT", "FM+-PAR", "FM+-DYN", "VO-6",
+    "DPRO-WAVE", "DPRO-BBOX", "DPRO-DDRW", "DPRO-DENS",
+    "FX-THRU", "FX-REV", "FX-CHOR", "FX-DYN", "FX-RING", "FX-PHAS", "FX-FLNG",
+]
+ELEKTRON_MONO_ALL_DEFAULTS = {
+    0: (1,  [64, 48, 32,  0,  0,  0, 64,  0], 0),  # T1: SWAVE-SAW
+    1: (4,  [ 2, 64, 24, 32,  0, 64,  0,  0], 0),  # T2: SID-6581
+    2: (5,  [32, 64, 64, 24, 64, 64, 64,110], 0),  # T3: FM+-STAT
+    3: (8,  [ 0, 32, 64, 32, 64, 64,110, 64], 0),  # T4: VO-6
+    4: (9,  [ 0, 64,  0, 64,  0, 64,  0,110], 0),  # T5: DPRO-WAVE
+    5: (14, [72, 76, 48, 16,104, 24, 64,127], 2),  # T6: FX-REV (in=CD)
+}
+ELEKTRON_DRUM_ALL_PAGE_TITLES = {
+    0: "T01 BD", 1: "T02 SD", 2: "T03 HT", 3: "T04 MT", 4: "T05 LT", 5: "T06 CP", 6: "T07 RS", 7: "T08 CB",
+    8: "T09-12", 9: "T13-16", 10: "DELAY", 11: "REVERB", 12: "MASTER EQ", 13: "DYNAMIX", 14: "MIX",
+}
+ELEKTRON_MONO_ALL_PAGE_TITLES = {
+    0: "TRACK 1", 1: "TRACK 2", 2: "TRACK 3", 3: "TRACK 4", 4: "TRACK 5", 5: "TRACK 6", 6: "GLOBAL", 7: "MIX",
+}
+
+ELEKTRON_DRUM_PAGE_TITLES = {0: "SYNTHESIS", 1: "TRACK FX", 2: "ROUTING", 3: "LFO", 7: "MIX"}
+ELEKTRON_DRUM_FX_PAGE_TITLES = {0: "INPUT", 1: "TRACK FX", 2: "DELAY", 3: "REVERB", 4: "MASTER EQ", 5: "DYNAMIX", 7: "MIX"}
+ELEKTRON_MONO_PAGE_TITLES = {0: "SYNTHESIS", 1: "AMP", 2: "FILTER", 3: "EFFECTS", 4: "LFO 1", 5: "LFO 2", 6: "LFO 3", 7: "MIX"}
+
+ELEKTRON_DRUM_MODELS = {
+    "drum_trx": (["TRX-BD", "TRX-B2", "TRX-SD", "TRX-XT", "TRX-CP", "TRX-RS", "TRX-CB",
+                  "TRX-CH", "TRX-OH", "TRX-CY", "TRX-MA", "TRX-CL", "TRX-XC"],
+                 [48, 64, 48, 32, 48, 12, 24, 0]),
+    "drum_efm": (["EFM-BD", "EFM-SD", "EFM-XT", "EFM-CP", "EFM-RS", "EFM-CB", "EFM-HH", "EFM-CY"],
+                 [44, 68, 52, 32, 48, 40, 36, 16]),
+    "drum_e12": (["E12-BD", "E12-SD", "E12-HT", "E12-LT", "E12-CP", "E12-RS", "E12-CB", "E12-CH",
+                  "E12-OH", "E12-RC", "E12-CC", "E12-BR", "E12-TA", "E12-TR", "E12-SH", "E12-BC"],
+                 [64, 84, 32, 40, 0, 0, 32, 64]),
+    "drum_pi":  (["PI-BD", "PI-SD", "PI-XT", "PI-ML", "PI-MA", "PI-RS", "PI-RC", "PI-CC", "PI-HH"],
+                 [44, 68, 72, 48, 40, 32, 64, 32]),
+}
+
+ELEKTRON_MONO_MODELS = {
+    "mono_sw":   (["SWAVE-SAW", "SWAVE-PUL", "SWAVE-ENS"], [64, 64, 0, 32, 0, 0, 0, 110]),
+    "mono_sid":  (None, [2, 64, 24, 32, 0, 64, 0, 0]),
+    "mono_fm":   (["FM+-STAT", "FM+-PAR", "FM+-DYN"], [32, 64, 64, 24, 64, 64, 64, 110]),
+    "mono_vo":   (None, [0, 32, 64, 32, 64, 64, 110, 64]),
+    "mono_digi": (["DPRO-WAVE", "DPRO-BBOX", "DPRO-DDRW", "DPRO-DENS"], [0, 64, 0, 64, 0, 64, 0, 110]),
+    "mono_fx":   (["FX-THRU", "FX-REV", "FX-CHOR", "FX-DYN", "FX-RING", "FX-PHAS", "FX-FLNG"],
+                  [127, 0, 0, 0, 0, 0, 0, 127]),
+}
+
+
+def _validate_elektron(vid, params, page_titles):
+    for q in params:
+        q.setdefault("modtargets", None)
+        if len(q["short"]) > MAX_SHORT_NAME:
+            sys.exit(f"{vid}: '{q['short']}' is longer than {MAX_SHORT_NAME} characters")
+        lo, hi = q["fwmin"] + q["offset"], q["fwmax"] + q["offset"]
+        if q["kind"] in ("Enum", "Toggle"):
+            lo, hi = 0, len(q["labels"]) - 1
+        if not lo <= q["default"] <= hi:
+            sys.exit(f"{vid}: {q['symbol']}: default {q['default']} outside {lo}..{hi}")
+    pages = [dict(title=t, controls=[q["symbol"] for q in params if q["page"] == i])
+             for i, t in sorted(page_titles.items())]
+    return params, [pg for pg in pages if pg["controls"]]
+
+
+def elektron_drum_params(vid):
+    """Maquina Drum TRX / EFM / E12 / PI parameters (elektron/engine/ElektronHost.hpp)."""
+    models, sdefs = ELEKTRON_DRUM_MODELS[vid]
+    params = []
+
+    def p(sym, short, page, par, kind_, default, fwmax=127, labels=None):
+        params.append(dict(symbol=sym, name=short, short=short, page=page, par=str(par),
+                           kind=kind_, fwmin=0, fwmax=fwmax, offset=0, labels=labels, default=default))
+
+    # Page 0: SYNTHESIS (Model + P1..P8)
+    p("ed_model", "Model", 0, 0, "Enum", 0, len(models) - 1, labels=models)
+    for i in range(8):
+        p(f"ed_s{i+1}", f"Synth {i+1}", 0, 10 + i, "Int", sdefs[i])
+
+    # Page 1: TRACK FX (AM, EQ, Filter, SRR)
+    p("ed_am_d", "AM Depth", 1, 20, "Int", 0)
+    p("ed_am_r", "AM Rate",  1, 21, "Int", 32)
+    p("ed_eq_f", "EQ Freq",  1, 22, "Int", 64)
+    p("ed_eq_g", "EQ Gain",  1, 23, "Int", 64)
+    p("ed_flt_b", "Flt Base", 1, 24, "Int", 0)
+    p("ed_flt_w", "Flt Wdth", 1, 25, "Int", 127)
+    p("ed_flt_q", "Flt Q",    1, 26, "Int", 0)
+    p("ed_srr",   "SRR",      1, 27, "Int", 0)
+
+    # Page 2: ROUTING
+    p("ed_dist",     "Distort",  2, 30, "Int", 0)
+    p("ed_vol",      "Volume",   2, 31, "Int", 110)
+    p("ed_pan",      "Pan",      2, 32, "Int", 64)
+    p("ed_del_send", "Del Send", 2, 33, "Int", 0)
+    p("ed_rev_send", "Rev Send", 2, 34, "Int", 0)
+
+    # Page 3: LFO
+    p("ed_lfo_spd",  "LFO Spd",  3, 35, "Int", 32)
+    p("ed_lfo_dpth", "LFO Amt",  3, 36, "Int", 0)
+    p("ed_lfo_shp",  "LFO Mix",  3, 37, "Int", 0)
+    p("ed_lfo_dest", "LFO Dest", 3, 38, "Int", 0, 23)
+    p("ed_lfo_w1",   "LFO Wav1", 3, 39, "Enum", 0, 5, labels=["Tri", "InvTri", "Saw", "Sqr", "Exp", "Rnd"])
+    p("ed_lfo_w2",   "LFO Wav2", 3, 40, "Enum", 0, 5, labels=["Tri", "InvTri", "Saw", "Sqr", "Exp", "Rnd"])
+    p("ed_lfo_mode", "LFO Mode", 3, 41, "Enum", 0, 2, labels=["Free", "Trig", "Hold"])
+
+    # Page 7: MIX / PLAY
+    p("ed_key_track", "Key Trk", 7, 2, "Toggle", 0, 1, labels=["Off", "On"])
+
+    return _validate_elektron(vid, params, ELEKTRON_DRUM_PAGE_TITLES)
+
+
+def elektron_drum_fx_params():
+    """Maquina Drum FX parameters (MD INP-G/F/E + Track FX + Master Delay/Reverb/EQ/Dynamix)."""
+    params = []
+
+    def p(sym, short, page, par, kind_, default, fwmax=127, labels=None):
+        params.append(dict(symbol=sym, name=short, short=short, page=page, par=str(par),
+                           kind=kind_, fwmin=0, fwmax=fwmax, offset=0, labels=labels, default=default))
+
+    # Page 0: INPUT MACHINE
+    p("ed_model", "In Mode", 0, 0, "Enum", 0, 2, labels=["INP-G", "INP-F", "INP-E"])
+    in_defs = [127, 0, 0, 127, 127, 0, 0, 0]
+    for i in range(8):
+        p(f"ed_s{i+1}", f"Input {i+1}", 0, 10 + i, "Int", in_defs[i])
+
+    # Page 1: TRACK FX
+    p("ed_am_d",     "AM Depth", 1, 20, "Int", 0)
+    p("ed_am_r",     "AM Rate",  1, 21, "Int", 32)
+    p("ed_eq_f",     "EQ Freq",  1, 22, "Int", 64)
+    p("ed_eq_g",     "EQ Gain",  1, 23, "Int", 64)
+    p("ed_flt_b",    "Flt Base", 1, 24, "Int", 0)
+    p("ed_flt_w",    "Flt Wdth", 1, 25, "Int", 127)
+    p("ed_flt_q",    "Flt Q",    1, 26, "Int", 0)
+    p("ed_srr",      "SRR",      1, 27, "Int", 0)
+    p("ed_dist",     "Distort",  1, 30, "Int", 0)
+    p("ed_del_send", "Del Send", 1, 33, "Int", 48)
+    p("ed_rev_send", "Rev Send", 1, 34, "Int", 40)
+
+    # Page 2: MASTER DELAY (0x5D)
+    del_specs = [("ed_mdel_time", "Del Time", 48), ("ed_mdel_mod", "Del Mod", 0),
+                 ("ed_mdel_mfrq", "Del MFrq", 32), ("ed_mdel_fb", "Del FB", 48),
+                 ("ed_mdel_fltf", "Del FltF", 0),  ("ed_mdel_fltw", "Del FltW", 127),
+                 ("ed_mdel_mono", "Del Mono", 0),  ("ed_mdel_lev", "Del Lev", 100)]
+    for i, (sym, sh, d) in enumerate(del_specs):
+        p(sym, sh, 2, 50 + i, "Int", d)
+
+    # Page 3: MASTER REVERB (0x5E)
+    rev_specs = [("ed_mrev_dvol", "Rev DVol", 0),  ("ed_mrev_pred", "Rev PreD", 20),
+                 ("ed_mrev_dec",  "Rev Dec",  68), ("ed_mrev_damp", "Rev Damp", 48),
+                 ("ed_mrev_hpf",  "Rev HPF",  16), ("ed_mrev_lpf",  "Rev LPF", 104),
+                 ("ed_mrev_gate", "Rev Gate", 0),  ("ed_mrev_lev",  "Rev Lev", 100)]
+    for i, (sym, sh, d) in enumerate(rev_specs):
+        p(sym, sh, 3, 60 + i, "Int", d)
+
+    # Page 4: MASTER EQ (0x5F)
+    meq_specs = [("ed_meq_lf", "EQ LoFrq", 32), ("ed_meq_lg", "EQ LoGn", 64),
+                 ("ed_meq_hf", "EQ HiFrq", 96), ("ed_meq_hg", "EQ HiGn", 64),
+                 ("ed_meq_pf", "EQ PkFrq", 64), ("ed_meq_pg", "EQ PkGn", 64),
+                 ("ed_meq_pq", "EQ PkQ",   32), ("ed_meq_gn", "EQ Gain", 64)]
+    for i, (sym, sh, d) in enumerate(meq_specs):
+        p(sym, sh, 4, 70 + i, "Int", d)
+
+    # Page 5: MASTER DYNAMIX (0x60)
+    dyn_specs = [("ed_mdyn_atk",  "Dyn Atk",  24), ("ed_mdyn_rel", "Dyn Rel", 56),
+                 ("ed_mdyn_trsh", "Dyn Trsh", 96), ("ed_mdyn_rat", "Dyn Rat", 32),
+                 ("ed_mdyn_knee", "Dyn Knee", 32), ("ed_mdyn_hpf", "Dyn HPF", 0),
+                 ("ed_mdyn_out",  "Dyn Out",  64), ("ed_mdyn_mix", "Dyn Mix", 0)]
+    for i, (sym, sh, d) in enumerate(dyn_specs):
+        p(sym, sh, 5, 80 + i, "Int", d)
+
+    return _validate_elektron("drum_fx", params, ELEKTRON_DRUM_FX_PAGE_TITLES)
+
+
+def elektron_mono_params(vid):
+    """Maquina Mono SW / SID / FM+ / VO / Digi / FX parameters (elektron/engine/ElektronHost.hpp)."""
+    models, sdefs = ELEKTRON_MONO_MODELS[vid]
+    is_fx = (vid == "mono_fx")
+    params = []
+
+    def p(sym, short, page, par, kind_, default, fwmax=127, labels=None):
+        params.append(dict(symbol=sym, name=short, short=short, page=page, par=str(par),
+                           kind=kind_, fwmin=0, fwmax=fwmax, offset=0, labels=labels, default=default))
+
+    # Page 0: SYNTHESIS / FX MACHINE
+    if models is not None:
+        p("em_model", "Model", 0, 0, "Enum", 0, len(models) - 1, labels=models)
+    if not is_fx:
+        p("em_voicing", "Voicing", 0, 1, "Enum", 0, 1, labels=["Mono", "Poly 6"])
+    for i in range(8):
+        p(f"em_s{i+1}", f"Synth {i+1}", 0, 10 + i, "Int", sdefs[i])
+
+    # Page 1: AMP (DIST is bipolar -64..+63: 64 = 0 dB clean, 0 = -64 full attenuation)
+    amp_defs = [0, 127, 127, 127, 64, 115, 64, 0] if is_fx else [0, 16, 56, 36, 64, 110, 64, 0]
+    amp_specs = [("em_amp_atk", "Amp Atk"), ("em_amp_hold", "Amp Hold"), ("em_amp_dec", "Amp Dec"),
+                 ("em_amp_rel", "Amp Rel"), ("em_amp_dist", "Amp Dist"), ("em_amp_vol", "Amp Vol"),
+                 ("em_amp_pan", "Amp Pan"), ("em_amp_port", "Porta")]
+    for i, (sym, sh) in enumerate(amp_specs):
+        p(sym, sh, 1, 100 + i, "Int", amp_defs[i])
+
+    # Page 2: FILTER
+    flt_specs = [("em_flt_base", "Flt Base", 0),   ("em_flt_wdth", "Flt Wdth", 127),
+                 ("em_flt_hpq",  "Flt HPQ",  0),   ("em_flt_lpq",  "Flt LPQ",  0),
+                 ("em_flt_atk",  "Flt Atk",  0),   ("em_flt_dec",  "Flt Dec",  48),
+                 ("em_flt_bofs", "Base Ofs", 0),   ("em_flt_wofs", "Wdth Ofs", 0)]
+    for i, (sym, sh, d) in enumerate(flt_specs):
+        p(sym, sh, 2, 110 + i, "Int", d)
+
+    # Page 3: TRACK EFFECTS
+    fx_specs = [("em_fx_eqf", "EQ Freq", 64), ("em_fx_eqg", "EQ Gain", 64),
+                ("em_fx_srr", "SRR",      0), ("em_fx_dt",  "Del Time", 32),
+                ("em_fx_ds",  "Del Send", 0), ("em_fx_dfb", "Del FB",  40),
+                ("em_fx_db",  "Del Base", 0), ("em_fx_dw",  "Del Wdth", 127)]
+    for i, (sym, sh, d) in enumerate(fx_specs):
+        p(sym, sh, 3, 120 + i, "Int", d)
+
+    # Pages 4..6: LFO 1..3
+    lfo_pages = ["Synth", "Amp", "Filter", "FX", "LFO1", "LFO2", "LFO3"]
+    lfo_trigs = ["Free", "Trig", "Hold", "One", "Half"]
+    lfo_waves = ["Tri", "InvTri", "Saw", "InvSaw", "Sqr", "InvSqr", "Exp", "InvExp", "Ramp", "InvRmp", "Rnd"]
+    for ln, base_par, pg in ((1, 130, 4), (2, 140, 5), (3, 150, 6)):
+        p(f"em_lfo{ln}_pg",   f"L{ln} Page", pg, base_par + 0, "Enum", 2, len(lfo_pages) - 1, labels=lfo_pages)
+        p(f"em_lfo{ln}_dst",  f"L{ln} Dest", pg, base_par + 1, "Int",  0, 7)
+        p(f"em_lfo{ln}_trg",  f"L{ln} Trig", pg, base_par + 2, "Enum", 0, len(lfo_trigs) - 1, labels=lfo_trigs)
+        p(f"em_lfo{ln}_wav",  f"L{ln} Wave", pg, base_par + 3, "Enum", 0, len(lfo_waves) - 1, labels=lfo_waves)
+        p(f"em_lfo{ln}_mlt",  f"L{ln} Mult", pg, base_par + 4, "Int",  2, 63)
+        p(f"em_lfo{ln}_spd",  f"L{ln} Spd",  pg, base_par + 5, "Int", 32)
+        p(f"em_lfo{ln}_int",  f"L{ln} Intl", pg, base_par + 6, "Int",  0)
+        p(f"em_lfo{ln}_dpt",  f"L{ln} Amt",  pg, base_par + 7, "Int",  0)
+
+    return _validate_elektron(vid, params, ELEKTRON_MONO_PAGE_TITLES)
+
+
+def elektron_drum_all_params():
+    """All-in-One Maquina Drum (16 tracks + Master Delay/Reverb/EQ/Dynamix)."""
+    params = []
+    lfo_waves = ["Tri", "InvTri", "Saw", "Sqr", "Exp", "Rnd"]
+    lfo_modes = ["Free", "Trig", "Hold"]
+    out_buses = ["AB", "A", "B", "C", "D", "E", "F"]
+
+    def p(sym, short, page, par, kind_, default, fwmax=127, labels=None):
+        params.append(dict(symbol=sym, name=short, short=short, page=page, par=str(par),
+                           kind=kind_, fwmin=0, fwmax=fwmax, offset=0, labels=labels, default=default))
+
+    for t in range(16):
+        tn = t + 1
+        pg = t if t < 8 else (8 if t < 12 else 9)
+        enc = lambda loc, tr=t: ((tr + 1) << 8) | loc
+        mdef, sdefs = ELEKTRON_DRUM_ALL_DEFAULTS.get(t, (0, [64, 64, 48, 32, 48, 32, 32, 0]))
+        p(f"t{tn}_model", f"T{tn} Model", pg, enc(0), "Enum", mdef, len(ELEKTRON_DRUM_ALL_MODELS) - 1,
+          labels=ELEKTRON_DRUM_ALL_MODELS)
+        p(f"t{tn}_lev",   f"T{tn} Level", pg, enc(3), "Int", 115)
+        p(f"t{tn}_mute",  f"T{tn} Mute",  pg, enc(4), "Toggle", 0, 1, labels=["Off", "On"])
+        p(f"t{tn}_out",   f"T{tn} Out",   pg, enc(5), "Enum", 0, 6, labels=out_buses)
+        for i in range(8):
+            p(f"t{tn}_s{i+1}", f"T{tn} P{i+1}", pg, enc(10 + i), "Int", sdefs[i])
+        p(f"t{tn}_am_d",     f"T{tn} AMD",  pg, enc(20), "Int", 0)
+        p(f"t{tn}_am_r",     f"T{tn} AMR",  pg, enc(21), "Int", 32)
+        p(f"t{tn}_eq_f",     f"T{tn} EQF",  pg, enc(22), "Int", 64)
+        p(f"t{tn}_eq_g",     f"T{tn} EQG",  pg, enc(23), "Int", 64)
+        p(f"t{tn}_flt_b",    f"T{tn} FltB", pg, enc(24), "Int", 0)
+        p(f"t{tn}_flt_w",    f"T{tn} FltW", pg, enc(25), "Int", 127)
+        p(f"t{tn}_flt_q",    f"T{tn} FltQ", pg, enc(26), "Int", 0)
+        p(f"t{tn}_srr",      f"T{tn} SRR",  pg, enc(27), "Int", 0)
+        p(f"t{tn}_dist",     f"T{tn} Dist", pg, enc(30), "Int", 0)
+        p(f"t{tn}_vol",      f"T{tn} Vol",  pg, enc(31), "Int", 110)
+        p(f"t{tn}_pan",      f"T{tn} Pan",  pg, enc(32), "Int", 64)
+        p(f"t{tn}_del_send", f"T{tn} Del",  pg, enc(33), "Int", 0)
+        p(f"t{tn}_rev_send", f"T{tn} Rev",  pg, enc(34), "Int", 0)
+        p(f"t{tn}_lfo_spd",  f"T{tn} LSpd", pg, enc(35), "Int", 32)
+        p(f"t{tn}_lfo_dpth", f"T{tn} LDpt", pg, enc(36), "Int", 0)
+        p(f"t{tn}_lfo_shp",  f"T{tn} LShp", pg, enc(37), "Int", 0)
+        p(f"t{tn}_lfo_dest", f"T{tn} LDst", pg, enc(38), "Int", 0, 23)
+        p(f"t{tn}_lfo_w1",   f"T{tn} LW1",  pg, enc(39), "Enum", 0, 5, labels=lfo_waves)
+        p(f"t{tn}_lfo_w2",   f"T{tn} LW2",  pg, enc(40), "Enum", 0, 5, labels=lfo_waves)
+        p(f"t{tn}_lfo_mode", f"T{tn} LMod", pg, enc(41), "Enum", 0, 2, labels=lfo_modes)
+
+    p("ed_mdel_time", "Del Time", 10, 50, "Int", 48)
+    p("ed_mdel_mod",  "Del Mod",  10, 51, "Int", 0)
+    p("ed_mdel_mfrq", "Del MFrq", 10, 52, "Int", 32)
+    p("ed_mdel_fb",   "Del FB",   10, 53, "Int", 44)
+    p("ed_mdel_fltf", "Del FltF", 10, 54, "Int", 64)
+    p("ed_mdel_fltw", "Del FltW", 10, 55, "Int", 127)
+    p("ed_mdel_mono", "Del Mono", 10, 56, "Int", 0)
+    p("ed_mdel_lev",  "Del Lev",  10, 57, "Int", 100)
+
+    p("ed_mrev_dvol", "Rev DVol", 11, 60, "Int", 64)
+    p("ed_mrev_pred", "Rev PreD", 11, 61, "Int", 16)
+    p("ed_mrev_dec",  "Rev Dec",  11, 62, "Int", 64)
+    p("ed_mrev_damp", "Rev Damp", 11, 63, "Int", 48)
+    p("ed_mrev_hpf",  "Rev HPF",  11, 64, "Int", 16)
+    p("ed_mrev_lpf",  "Rev LPF",  11, 65, "Int", 112)
+    p("ed_mrev_gate", "Rev Gate", 11, 66, "Int", 0)
+    p("ed_mrev_lev",  "Rev Lev",  11, 67, "Int", 100)
+
+    p("ed_meq_lf", "MEQ LF", 12, 70, "Int", 32)
+    p("ed_meq_lg", "MEQ LG", 12, 71, "Int", 64)
+    p("ed_meq_hf", "MEQ HF", 12, 72, "Int", 96)
+    p("ed_meq_hg", "MEQ HG", 12, 73, "Int", 64)
+    p("ed_meq_pf", "MEQ PF", 12, 74, "Int", 64)
+    p("ed_meq_pg", "MEQ PG", 12, 75, "Int", 64)
+    p("ed_meq_pq", "MEQ PQ", 12, 76, "Int", 32)
+    p("ed_meq_gn", "MEQ Gain", 12, 77, "Int", 64)
+
+    p("ed_mdyn_atk",  "Dyn Atk",  13, 80, "Int", 16)
+    p("ed_mdyn_rel",  "Dyn Rel",  13, 81, "Int", 48)
+    p("ed_mdyn_trsh", "Dyn Trsh", 13, 82, "Int", 127)
+    p("ed_mdyn_rat",  "Dyn Rat",  13, 83, "Int", 32)
+    p("ed_mdyn_knee", "Dyn Knee", 13, 84, "Int", 32)
+    p("ed_mdyn_hpf",  "Dyn HPF",  13, 85, "Int", 0)
+    p("ed_mdyn_out",  "Dyn Out",  13, 86, "Int", 64)
+    p("ed_mdyn_mix",  "Dyn Mix",  13, 87, "Int", 0)
+
+    return _validate_elektron("drum", params, ELEKTRON_DRUM_ALL_PAGE_TITLES)
+
+
+def elektron_mono_all_params():
+    """All-in-One Maquina Mono (6 tracks Multi/Poly-6 + internal FX bus routing)."""
+    params = []
+    lfo_pages = ["Synth", "Amp", "Filter", "FX"]
+    lfo_trigs = ["Free", "Trig", "Hold", "One", "Half"]
+    lfo_waves = ["Tri", "InvTri", "Saw", "InvSaw", "Sqr", "Exp", "InvExp", "Ramp", "InvRmp", "Sin", "Rnd"]
+    out_buses = ["AB", "CD", "EF"]
+    in_buses = ["None", "AB", "CD", "EF"]
+
+    def p(sym, short, page, par, kind_, default, fwmax=127, labels=None):
+        params.append(dict(symbol=sym, name=short, short=short, page=page, par=str(par),
+                           kind=kind_, fwmin=0, fwmax=fwmax, offset=0, labels=labels, default=default))
+
+    p("mm_voicing", "Mode", 6, 1, "Enum", 0, 1, labels=["Multi", "Poly-6"])
+
+    for t in range(6):
+        tn = t + 1
+        enc = lambda loc, tr=t: ((tr + 1) << 8) | loc
+        mdef, sdefs, indef = ELEKTRON_MONO_ALL_DEFAULTS[t]
+        p(f"t{tn}_model", f"T{tn} Model", t, enc(0), "Enum", mdef, len(ELEKTRON_MONO_ALL_MODELS) - 1,
+          labels=ELEKTRON_MONO_ALL_MODELS)
+        p(f"t{tn}_lev",   f"T{tn} Level", t, enc(3), "Int", 115)
+        p(f"t{tn}_mute",  f"T{tn} Mute",  t, enc(4), "Toggle", 0, 1, labels=["Off", "On"])
+        p(f"t{tn}_out",   f"T{tn} Out",   t, enc(5), "Enum", 0, 2, labels=out_buses)
+        p(f"t{tn}_in",    f"T{tn} In",    t, enc(6), "Enum", indef, 3, labels=in_buses)
+        for i in range(8):
+            p(f"t{tn}_s{i+1}", f"T{tn} P{i+1}", t, enc(10 + i), "Int", sdefs[i])
+        p(f"t{tn}_amp_atk",  f"T{tn} Atk",  t, enc(100), "Int", 0)
+        p(f"t{tn}_amp_hold", f"T{tn} Hold", t, enc(101), "Int", 127 if mdef >= 13 else 32)
+        p(f"t{tn}_amp_dec",  f"T{tn} Dec",  t, enc(102), "Int", 127 if mdef >= 13 else 64)
+        p(f"t{tn}_amp_rel",  f"T{tn} Rel",  t, enc(103), "Int", 127 if mdef >= 13 else 48)
+        p(f"t{tn}_amp_dist", f"T{tn} Dist", t, enc(104), "Int", 64)
+        p(f"t{tn}_amp_vol",  f"T{tn} Vol",  t, enc(105), "Int", 115)
+        p(f"t{tn}_amp_pan",  f"T{tn} Pan",  t, enc(106), "Int", 64)
+        p(f"t{tn}_amp_port", f"T{tn} Port", t, enc(107), "Int", 0)
+        p(f"t{tn}_flt_base", f"T{tn} Base", t, enc(110), "Int", 0)
+        p(f"t{tn}_flt_wdth", f"T{tn} Wdth", t, enc(111), "Int", 127)
+        p(f"t{tn}_flt_hpq",  f"T{tn} HPQ",  t, enc(112), "Int", 0)
+        p(f"t{tn}_flt_lpq",  f"T{tn} LPQ",  t, enc(113), "Int", 0)
+        p(f"t{tn}_flt_atk",  f"T{tn} FAtk", t, enc(114), "Int", 0)
+        p(f"t{tn}_flt_dec",  f"T{tn} FDec", t, enc(115), "Int", 48)
+        p(f"t{tn}_flt_bofs", f"T{tn} BOfs", t, enc(116), "Int", 0)
+        p(f"t{tn}_flt_wofs", f"T{tn} WOfs", t, enc(117), "Int", 0)
+        p(f"t{tn}_fx_eqf", f"T{tn} EQF", t, enc(120), "Int", 64)
+        p(f"t{tn}_fx_eqg", f"T{tn} EQG", t, enc(121), "Int", 64)
+        p(f"t{tn}_fx_srr", f"T{tn} SRR", t, enc(122), "Int", 0)
+        p(f"t{tn}_fx_dt",  f"T{tn} DlyT", t, enc(123), "Int", 32)
+        p(f"t{tn}_fx_ds",  f"T{tn} DlyS", t, enc(124), "Int", 0)
+        p(f"t{tn}_fx_dfb", f"T{tn} DlyF", t, enc(125), "Int", 32)
+        p(f"t{tn}_fx_db",  f"T{tn} DlyB", t, enc(126), "Int", 0)
+        p(f"t{tn}_fx_dw",  f"T{tn} DlyW", t, enc(127), "Int", 127)
+        for li, lbase in ((1, 130), (2, 140), (3, 150)):
+            p(f"t{tn}_lfo{li}_pg",  f"T{tn} L{li}P", t, enc(lbase + 0), "Enum", 2, 3, labels=lfo_pages)
+            p(f"t{tn}_lfo{li}_dst", f"T{tn} L{li}D", t, enc(lbase + 1), "Int", 0, 7)
+            p(f"t{tn}_lfo{li}_trg", f"T{tn} L{li}T", t, enc(lbase + 2), "Enum", 0, 4, labels=lfo_trigs)
+            p(f"t{tn}_lfo{li}_wav", f"T{tn} L{li}W", t, enc(lbase + 3), "Enum", 0, 10, labels=lfo_waves)
+            p(f"t{tn}_lfo{li}_mlt", f"T{tn} L{li}M", t, enc(lbase + 4), "Int", 2, 63)
+            p(f"t{tn}_lfo{li}_spd", f"T{tn} L{li}S", t, enc(lbase + 5), "Int", 32)
+            p(f"t{tn}_lfo{li}_int", f"T{tn} L{li}I", t, enc(lbase + 6), "Int", 0)
+            p(f"t{tn}_lfo{li}_dpt", f"T{tn} L{li}A", t, enc(lbase + 7), "Int", 0)
+
+    return _validate_elektron("mono", params, ELEKTRON_MONO_ALL_PAGE_TITLES)
+
+
 NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
 
@@ -1248,6 +1820,47 @@ def main():
         ae_params, ae_pages = aether_params(fx)
         plugins_out.append(dict(id=aeid, name=aename, voice=aevoice, params=ae_params))
         layout[aeid] = dict(name=aename, pages=ae_pages)
+    sp_params, sp_pages = spice_params()
+    plugins_out.append(dict(id="spice", name="Spice", voice=SPICE_VOICE, params=sp_params))
+    layout["spice"] = dict(name="Spice", pages=sp_pages)
+    ar_params, ar_pages = array_params()
+    plugins_out.append(dict(id="array", name="Array", voice=ARRAY_VOICE, params=ar_params))
+    layout["array"] = dict(name="Array", pages=ar_pages)
+    nb_params, nb_pages = nebel_params()
+    plugins_out.append(dict(id="nebel", name="Nebel", voice=NEBEL_VOICE, params=nb_params))
+    layout["nebel"] = dict(name="Nebel", pages=nb_pages)
+
+    for eid, ename, evoice in (
+        ("drum_trx", "Drum TRX", DRUM_TRX_VOICE),
+        ("drum_efm", "Drum EFM", DRUM_EFM_VOICE),
+        ("drum_e12", "Drum E12", DRUM_E12_VOICE),
+        ("drum_pi",  "Drum PI",  DRUM_PI_VOICE),
+    ):
+        ep, epg = elektron_drum_params(eid)
+        plugins_out.append(dict(id=eid, name=ename, voice=evoice, params=ep))
+        layout[eid] = dict(name=ename, pages=epg)
+    dfx_p, dfx_pg = elektron_drum_fx_params()
+    plugins_out.append(dict(id="drum_fx", name="Drum FX", voice=DRUM_FX_VOICE, params=dfx_p))
+    layout["drum_fx"] = dict(name="Drum FX", pages=dfx_pg)
+
+    for eid, ename, evoice in (
+        ("mono_sw",   "Mono SW",   MONO_SW_VOICE),
+        ("mono_sid",  "Mono SID",  MONO_SID_VOICE),
+        ("mono_fm",   "Mono FM+",  MONO_FM_VOICE),
+        ("mono_vo",   "Mono VO",   MONO_VO_VOICE),
+        ("mono_digi", "Mono Digi", MONO_DIGI_VOICE),
+        ("mono_fx",   "Mono FX",   MONO_FX_VOICE),
+    ):
+        ep, epg = elektron_mono_params(eid)
+        plugins_out.append(dict(id=eid, name=ename, voice=evoice, params=ep))
+        layout[eid] = dict(name=ename, pages=epg)
+
+    da_p, da_pg = elektron_drum_all_params()
+    plugins_out.append(dict(id="drum", name="Drum", voice=DRUM_ALL_VOICE, params=da_p))
+    layout["drum"] = dict(name="Drum", pages=da_pg)
+    ma_p, ma_pg = elektron_mono_all_params()
+    plugins_out.append(dict(id="mono", name="Mono", voice=MONO_ALL_VOICE, params=ma_p))
+    layout["mono"] = dict(name="Mono", pages=ma_pg)
 
     write_header(plugins_out)
     os.makedirs(os.path.join(ROOT, "machinista"), exist_ok=True)

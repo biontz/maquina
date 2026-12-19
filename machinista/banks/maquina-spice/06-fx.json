@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:spice",
+ "name": "FX",
+ "patches": [
+  {
+   "name": "Laser Zap Percussion",
+   "controls": {
+    "tune": 0,
+    "cutoff": 12,
+    "resonance": 124,
+    "env_mod": 127,
+    "decay": 10,
+    "accent": 127,
+    "waveform": 0,
+    "filter_mode": 3,
+    "slide_time": 10,
+    "accent_decay": 12,
+    "amp_sustain": 0,
+    "feedback_hpf": 112,
+    "square_drive": 78,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  }
+ ]
+}

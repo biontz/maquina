@@ -1,0 +1,19 @@
+# Maquina preset
+voice = drum_fx
+name = Auto Filter Sweep
+category = Filter
+tags = modulated, bright, clean
+ed_model = INP-F
+ed_s1 = 127
+ed_s2 = 8
+ed_s3 = 12
+ed_s4 = 64
+ed_s5 = 72
+ed_s6 = 80
+ed_s7 = 40
+ed_s8 = 56
+ed_flt_b = 16
+ed_flt_w = 96
+ed_flt_q = 44
+ed_del_send = 40
+ed_rev_send = 32

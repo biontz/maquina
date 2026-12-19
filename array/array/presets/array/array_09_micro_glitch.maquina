@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Micro Glitch
+category = FX
+tags = short, bright, metallic, lo-fi
+time = 22
+density = -52
+size = 54
+shape = 10
+pitch = 0
+rand_time = 42
+rand_size = 28
+rand_shape = 24
+rand_pitch = 26
+feedback = 42
+dry_wet = 86
+reverb = 24
+quality = Bright
+stereo = 114
+source = Audio
+wt_bank = Harmonics
+seed_mode = Latched
+sync = Off

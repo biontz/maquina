@@ -1,0 +1,17 @@
+# Maquina Spice factory preset
+voice = spice
+name = Devilfish Drone Slide
+category = Devilfish
+tags = long, dark, dirty
+waveform = 84
+filter_mode = TB-303
+cutoff = 28
+resonance = 108
+env_mod = 88
+decay = 104
+accent = 96
+slide_time = 92
+accent_decay = 96
+amp_sustain = 94
+feedback_hpf = 44
+square_drive = 118

@@ -1,0 +1,20 @@
+# Maquina preset
+voice = mono_vo
+name = Formant Choir
+category = Choir
+tags = long, soft, modulated
+em_voicing = Poly 6
+em_s1 = 0
+em_s2 = 16
+em_s3 = 24
+em_s4 = 34
+em_s5 = 68
+em_s6 = 84
+em_s7 = 114
+em_s8 = 64
+em_amp_atk = 36
+em_amp_hold = 40
+em_amp_dec = 96
+em_amp_rel = 68
+em_fx_ds = 48
+em_fx_dfb = 56

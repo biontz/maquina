@@ -1,0 +1,21 @@
+# Maquina preset
+voice = mono_sid
+name = SID Chip Lead
+category = Chip
+tags = bright, lo-fi, modulated
+em_voicing = Mono
+em_s1 = 2
+em_s2 = 40
+em_s3 = 48
+em_s4 = 60
+em_s5 = 1
+em_s6 = 72
+em_s7 = 0
+em_s8 = 24
+em_amp_atk = 0
+em_amp_hold = 20
+em_amp_dec = 64
+em_amp_rel = 28
+em_fx_ds = 32
+em_fx_dt = 24
+em_fx_dfb = 44

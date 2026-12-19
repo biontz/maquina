@@ -1,0 +1,67 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:spice",
+ "name": "Acid",
+ "patches": [
+  {
+   "name": "Classic Saw Acid",
+   "controls": {
+    "tune": 0,
+    "cutoff": 36,
+    "resonance": 98,
+    "env_mod": 82,
+    "decay": 52,
+    "accent": 86,
+    "waveform": 0,
+    "filter_mode": 0,
+    "slide_time": 28,
+    "accent_decay": 57,
+    "amp_sustain": 0,
+    "feedback_hpf": 80,
+    "square_drive": 78,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Hollow Square 303",
+   "controls": {
+    "tune": 0,
+    "cutoff": 42,
+    "resonance": 104,
+    "env_mod": 76,
+    "decay": 44,
+    "accent": 78,
+    "waveform": 127,
+    "filter_mode": 0,
+    "slide_time": 28,
+    "accent_decay": 52,
+    "amp_sustain": 0,
+    "feedback_hpf": 80,
+    "square_drive": 86,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Warehouse Acid Line",
+   "controls": {
+    "tune": 0,
+    "cutoff": 52,
+    "resonance": 114,
+    "env_mod": 96,
+    "decay": 58,
+    "accent": 102,
+    "waveform": 28,
+    "filter_mode": 0,
+    "slide_time": 32,
+    "accent_decay": 48,
+    "amp_sustain": 0,
+    "feedback_hpf": 72,
+    "square_drive": 92,
+    "accent_vel": 100,
+    "gain": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Sub Abyss
+category = Drone
+tags = dark, boomy, long, pitched
+time = 86
+density = 18
+size = 108
+shape = 88
+pitch = -12
+rand_time = -24
+rand_size = -16
+rand_shape = 12
+rand_pitch = -4
+feedback = 70
+dry_wet = 88
+reverb = 94
+quality = Scorched
+stereo = 84
+source = Audio
+wt_bank = Harmonics
+seed_mode = Latched
+sync = Off

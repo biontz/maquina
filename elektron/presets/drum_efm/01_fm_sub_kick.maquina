@@ -1,0 +1,16 @@
+# Maquina preset
+voice = drum_efm
+name = FM Sub Kick
+category = Kick
+tags = boomy, punchy, dark
+ed_model = EFM-BD
+ed_s1 = 40
+ed_s2 = 76
+ed_s3 = 62
+ed_s4 = 34
+ed_s5 = 56
+ed_s6 = 36
+ed_s7 = 30
+ed_s8 = 24
+ed_dist = 16
+ed_vol = 118

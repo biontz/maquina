@@ -1,0 +1,21 @@
+# Maquina preset
+voice = drum_fx
+name = Dub Echo & Gatebox
+category = Chain
+tags = modulated, dark, dirty
+ed_model = INP-G
+ed_s1 = 127
+ed_s2 = 0
+ed_s3 = 0
+ed_s4 = 127
+ed_s5 = 127
+ed_dist = 14
+ed_del_send = 72
+ed_rev_send = 52
+ed_mdel_time = 48
+ed_mdel_fb = 68
+ed_mdel_fltf = 28
+ed_mdel_fltw = 76
+ed_mdel_lev = 112
+ed_mrev_dec = 78
+ed_mrev_lev = 96

@@ -149,6 +149,147 @@ static const ClapRemotePage k_aether_fx_remote_pages[] = {
     { "MOD SOURCE", { "lfo_on", "mod_norm", "lfo_rate", "lfo_wave", "lfo_depth", "env_sens", "soft_clip", "gain" } },
     { "MOD MATRIX", { "mod_field", "mod_time", "mod_form", "mod_cell", "mod_feed", "shimmer_on", "mix", "gain" } },
 };
+static const ClapRemotePage k_spice_remote_pages[] = {
+    { "SYNTH", { "cutoff", "resonance", "env_mod", "decay", "accent", "waveform", "tune", "gain" } },
+    { "DEVILFISH", { "filter_mode", "slide_time", "accent_decay", "amp_sustain", "feedback_hpf", "square_drive", "tune", "gain" } },
+    { "PLAY / MIX", { "waveform", "filter_mode", "tune", "accent_vel", "gain", "cutoff", "resonance", "decay" } },
+};
+static const ClapRemotePage k_array_remote_pages[] = {
+    { "GRAIN", { "time", "density", "size", "shape", "pitch", "dry_wet", "feedback", "reverb" } },
+    { "RANDOM / FX", { "rand_time", "rand_size", "rand_shape", "rand_pitch", "feedback", "reverb", "quality", "freeze" } },
+    { "SOURCE / MIX", { "source", "wt_bank", "seed_mode", "sync", "in_gain", "stereo", "midi_pitch", "gain" } },
+};
+static const ClapRemotePage k_nebel_remote_pages[] = {
+    { "TEXTURE", { "mode", "position", "size", "pitch", "density", "texture", "dry_wet", "feedback" } },
+    { "BLEND / FX", { "dry_wet", "stereo", "feedback", "reverb", "quality", "freeze", "sync", "gain" } },
+    { "PLAY / MODE", { "mode", "quality", "reverse", "freeze", "sync", "in_gain", "midi_pitch", "gain" } },
+};
+static const ClapRemotePage k_drum_trx_remote_pages[] = {
+    { "SYNTH", { "ed_model", "ed_s1", "ed_s2", "ed_s3", "ed_s4", "ed_s5", "ed_s6", "ed_s7" } },
+    { "SYNTH / MIX", { "ed_s5", "ed_s6", "ed_s7", "ed_s8", "ed_dist", "ed_vol", "ed_pan", "gain" } },
+    { "TRACK FX", { "ed_am_d", "ed_am_r", "ed_eq_f", "ed_eq_g", "ed_flt_b", "ed_flt_w", "ed_flt_q", "ed_srr" } },
+    { "LFO / SEND", { "ed_del_send", "ed_rev_send", "ed_lfo_spd", "ed_lfo_dpth", "ed_lfo_shp", "ed_lfo_dest", "ed_lfo_w1", "ed_lfo_w2" } },
+    { "PLAY", { "ed_model", "ed_lfo_mode", "ed_key_track", "ed_dist", "ed_flt_b", "ed_flt_w", "ed_vol", "gain" } },
+};
+static const ClapRemotePage k_drum_efm_remote_pages[] = {
+    { "SYNTH", { "ed_model", "ed_s1", "ed_s2", "ed_s3", "ed_s4", "ed_s5", "ed_s6", "ed_s7" } },
+    { "SYNTH / MIX", { "ed_s5", "ed_s6", "ed_s7", "ed_s8", "ed_dist", "ed_vol", "ed_pan", "gain" } },
+    { "TRACK FX", { "ed_am_d", "ed_am_r", "ed_eq_f", "ed_eq_g", "ed_flt_b", "ed_flt_w", "ed_flt_q", "ed_srr" } },
+    { "LFO / SEND", { "ed_del_send", "ed_rev_send", "ed_lfo_spd", "ed_lfo_dpth", "ed_lfo_shp", "ed_lfo_dest", "ed_lfo_w1", "ed_lfo_w2" } },
+    { "PLAY", { "ed_model", "ed_lfo_mode", "ed_key_track", "ed_dist", "ed_flt_b", "ed_flt_w", "ed_vol", "gain" } },
+};
+static const ClapRemotePage k_drum_e12_remote_pages[] = {
+    { "SYNTH", { "ed_model", "ed_s1", "ed_s2", "ed_s3", "ed_s4", "ed_s5", "ed_s6", "ed_s7" } },
+    { "SYNTH / MIX", { "ed_s5", "ed_s6", "ed_s7", "ed_s8", "ed_dist", "ed_vol", "ed_pan", "gain" } },
+    { "TRACK FX", { "ed_am_d", "ed_am_r", "ed_eq_f", "ed_eq_g", "ed_flt_b", "ed_flt_w", "ed_flt_q", "ed_srr" } },
+    { "LFO / SEND", { "ed_del_send", "ed_rev_send", "ed_lfo_spd", "ed_lfo_dpth", "ed_lfo_shp", "ed_lfo_dest", "ed_lfo_w1", "ed_lfo_w2" } },
+    { "PLAY", { "ed_model", "ed_lfo_mode", "ed_key_track", "ed_dist", "ed_flt_b", "ed_flt_w", "ed_vol", "gain" } },
+};
+static const ClapRemotePage k_drum_pi_remote_pages[] = {
+    { "SYNTH", { "ed_model", "ed_s1", "ed_s2", "ed_s3", "ed_s4", "ed_s5", "ed_s6", "ed_s7" } },
+    { "SYNTH / MIX", { "ed_s5", "ed_s6", "ed_s7", "ed_s8", "ed_dist", "ed_vol", "ed_pan", "gain" } },
+    { "TRACK FX", { "ed_am_d", "ed_am_r", "ed_eq_f", "ed_eq_g", "ed_flt_b", "ed_flt_w", "ed_flt_q", "ed_srr" } },
+    { "LFO / SEND", { "ed_del_send", "ed_rev_send", "ed_lfo_spd", "ed_lfo_dpth", "ed_lfo_shp", "ed_lfo_dest", "ed_lfo_w1", "ed_lfo_w2" } },
+    { "PLAY", { "ed_model", "ed_lfo_mode", "ed_key_track", "ed_dist", "ed_flt_b", "ed_flt_w", "ed_vol", "gain" } },
+};
+static const ClapRemotePage k_drum_fx_remote_pages[] = {
+    { "INPUT", { "ed_model", "ed_s1", "ed_s2", "ed_s3", "ed_s4", "ed_s5", "ed_del_send", "ed_rev_send" } },
+    { "INPUT / SEND", { "ed_s5", "ed_s6", "ed_s7", "ed_s8", "ed_dist", "ed_del_send", "ed_rev_send", "gain" } },
+    { "TRACK FX", { "ed_am_d", "ed_am_r", "ed_eq_f", "ed_eq_g", "ed_flt_b", "ed_flt_w", "ed_flt_q", "ed_srr" } },
+    { "DELAY", { "ed_mdel_time", "ed_mdel_mod", "ed_mdel_mfrq", "ed_mdel_fb", "ed_mdel_fltf", "ed_mdel_fltw", "ed_mdel_mono", "ed_mdel_lev" } },
+    { "REVERB", { "ed_mrev_dvol", "ed_mrev_pred", "ed_mrev_dec", "ed_mrev_damp", "ed_mrev_hpf", "ed_mrev_lpf", "ed_mrev_gate", "ed_mrev_lev" } },
+    { "MASTER EQ", { "ed_meq_lf", "ed_meq_lg", "ed_meq_hf", "ed_meq_hg", "ed_meq_pf", "ed_meq_pg", "ed_meq_pq", "ed_meq_gn" } },
+    { "DYNAMIX", { "ed_mdyn_atk", "ed_mdyn_rel", "ed_mdyn_trsh", "ed_mdyn_rat", "ed_mdyn_knee", "ed_mdyn_hpf", "ed_mdyn_out", "ed_mdyn_mix" } },
+};
+static const ClapRemotePage k_mono_sw_remote_pages[] = {
+    { "MAIN", { "em_model", "em_voicing", "em_s1", "em_s2", "em_s3", "em_s4", "em_flt_base", "em_flt_wdth" } },
+    { "SYNTH", { "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_s6", "em_s7", "em_s8" } },
+    { "AMP", { "em_amp_atk", "em_amp_hold", "em_amp_dec", "em_amp_rel", "em_amp_dist", "em_amp_vol", "em_amp_pan", "em_amp_port" } },
+    { "FILTER", { "em_flt_base", "em_flt_wdth", "em_flt_hpq", "em_flt_lpq", "em_flt_atk", "em_flt_dec", "em_flt_bofs", "em_flt_wofs" } },
+    { "EFFECTS", { "em_fx_eqf", "em_fx_eqg", "em_fx_srr", "em_fx_dt", "em_fx_ds", "em_fx_dfb", "em_fx_db", "em_fx_dw" } },
+    { "LFO 1", { "em_lfo1_pg", "em_lfo1_dst", "em_lfo1_trg", "em_lfo1_wav", "em_lfo1_mlt", "em_lfo1_spd", "em_lfo1_int", "em_lfo1_dpt" } },
+    { "LFO 2", { "em_lfo2_pg", "em_lfo2_dst", "em_lfo2_trg", "em_lfo2_wav", "em_lfo2_mlt", "em_lfo2_spd", "em_lfo2_int", "em_lfo2_dpt" } },
+    { "LFO 3", { "em_lfo3_pg", "em_lfo3_dst", "em_lfo3_trg", "em_lfo3_wav", "em_lfo3_mlt", "em_lfo3_spd", "em_lfo3_int", "em_lfo3_dpt" } },
+    { "MIX", { "em_model", "em_voicing", "em_amp_vol", "em_amp_dist", "em_flt_base", "em_flt_wdth", "em_fx_ds", "gain" } },
+};
+static const ClapRemotePage k_mono_sid_remote_pages[] = {
+    { "MAIN", { "em_voicing", "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_flt_base", "em_flt_wdth" } },
+    { "SYNTH", { "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_s6", "em_s7", "em_s8" } },
+    { "AMP", { "em_amp_atk", "em_amp_hold", "em_amp_dec", "em_amp_rel", "em_amp_dist", "em_amp_vol", "em_amp_pan", "em_amp_port" } },
+    { "FILTER", { "em_flt_base", "em_flt_wdth", "em_flt_hpq", "em_flt_lpq", "em_flt_atk", "em_flt_dec", "em_flt_bofs", "em_flt_wofs" } },
+    { "EFFECTS", { "em_fx_eqf", "em_fx_eqg", "em_fx_srr", "em_fx_dt", "em_fx_ds", "em_fx_dfb", "em_fx_db", "em_fx_dw" } },
+    { "LFO 1", { "em_lfo1_pg", "em_lfo1_dst", "em_lfo1_trg", "em_lfo1_wav", "em_lfo1_mlt", "em_lfo1_spd", "em_lfo1_int", "em_lfo1_dpt" } },
+    { "LFO 2", { "em_lfo2_pg", "em_lfo2_dst", "em_lfo2_trg", "em_lfo2_wav", "em_lfo2_mlt", "em_lfo2_spd", "em_lfo2_int", "em_lfo2_dpt" } },
+    { "LFO 3", { "em_lfo3_pg", "em_lfo3_dst", "em_lfo3_trg", "em_lfo3_wav", "em_lfo3_mlt", "em_lfo3_spd", "em_lfo3_int", "em_lfo3_dpt" } },
+    { "MIX", { "em_voicing", "em_amp_vol", "em_amp_dist", "em_flt_base", "em_flt_wdth", "em_fx_ds", "em_amp_pan", "gain" } },
+};
+static const ClapRemotePage k_mono_fm_remote_pages[] = {
+    { "MAIN", { "em_model", "em_voicing", "em_s1", "em_s2", "em_s3", "em_s4", "em_flt_base", "em_flt_wdth" } },
+    { "SYNTH", { "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_s6", "em_s7", "em_s8" } },
+    { "AMP", { "em_amp_atk", "em_amp_hold", "em_amp_dec", "em_amp_rel", "em_amp_dist", "em_amp_vol", "em_amp_pan", "em_amp_port" } },
+    { "FILTER", { "em_flt_base", "em_flt_wdth", "em_flt_hpq", "em_flt_lpq", "em_flt_atk", "em_flt_dec", "em_flt_bofs", "em_flt_wofs" } },
+    { "EFFECTS", { "em_fx_eqf", "em_fx_eqg", "em_fx_srr", "em_fx_dt", "em_fx_ds", "em_fx_dfb", "em_fx_db", "em_fx_dw" } },
+    { "LFO 1", { "em_lfo1_pg", "em_lfo1_dst", "em_lfo1_trg", "em_lfo1_wav", "em_lfo1_mlt", "em_lfo1_spd", "em_lfo1_int", "em_lfo1_dpt" } },
+    { "LFO 2", { "em_lfo2_pg", "em_lfo2_dst", "em_lfo2_trg", "em_lfo2_wav", "em_lfo2_mlt", "em_lfo2_spd", "em_lfo2_int", "em_lfo2_dpt" } },
+    { "LFO 3", { "em_lfo3_pg", "em_lfo3_dst", "em_lfo3_trg", "em_lfo3_wav", "em_lfo3_mlt", "em_lfo3_spd", "em_lfo3_int", "em_lfo3_dpt" } },
+    { "MIX", { "em_model", "em_voicing", "em_amp_vol", "em_amp_dist", "em_flt_base", "em_flt_wdth", "em_fx_ds", "gain" } },
+};
+static const ClapRemotePage k_mono_vo_remote_pages[] = {
+    { "MAIN", { "em_voicing", "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_flt_base", "em_flt_wdth" } },
+    { "SYNTH", { "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_s6", "em_s7", "em_s8" } },
+    { "AMP", { "em_amp_atk", "em_amp_hold", "em_amp_dec", "em_amp_rel", "em_amp_dist", "em_amp_vol", "em_amp_pan", "em_amp_port" } },
+    { "FILTER", { "em_flt_base", "em_flt_wdth", "em_flt_hpq", "em_flt_lpq", "em_flt_atk", "em_flt_dec", "em_flt_bofs", "em_flt_wofs" } },
+    { "EFFECTS", { "em_fx_eqf", "em_fx_eqg", "em_fx_srr", "em_fx_dt", "em_fx_ds", "em_fx_dfb", "em_fx_db", "em_fx_dw" } },
+    { "LFO 1", { "em_lfo1_pg", "em_lfo1_dst", "em_lfo1_trg", "em_lfo1_wav", "em_lfo1_mlt", "em_lfo1_spd", "em_lfo1_int", "em_lfo1_dpt" } },
+    { "LFO 2", { "em_lfo2_pg", "em_lfo2_dst", "em_lfo2_trg", "em_lfo2_wav", "em_lfo2_mlt", "em_lfo2_spd", "em_lfo2_int", "em_lfo2_dpt" } },
+    { "LFO 3", { "em_lfo3_pg", "em_lfo3_dst", "em_lfo3_trg", "em_lfo3_wav", "em_lfo3_mlt", "em_lfo3_spd", "em_lfo3_int", "em_lfo3_dpt" } },
+    { "MIX", { "em_voicing", "em_amp_vol", "em_amp_dist", "em_flt_base", "em_flt_wdth", "em_fx_ds", "em_amp_pan", "gain" } },
+};
+static const ClapRemotePage k_mono_digi_remote_pages[] = {
+    { "MAIN", { "em_model", "em_voicing", "em_s1", "em_s2", "em_s3", "em_s4", "em_flt_base", "em_flt_wdth" } },
+    { "SYNTH", { "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_s6", "em_s7", "em_s8" } },
+    { "AMP", { "em_amp_atk", "em_amp_hold", "em_amp_dec", "em_amp_rel", "em_amp_dist", "em_amp_vol", "em_amp_pan", "em_amp_port" } },
+    { "FILTER", { "em_flt_base", "em_flt_wdth", "em_flt_hpq", "em_flt_lpq", "em_flt_atk", "em_flt_dec", "em_flt_bofs", "em_flt_wofs" } },
+    { "EFFECTS", { "em_fx_eqf", "em_fx_eqg", "em_fx_srr", "em_fx_dt", "em_fx_ds", "em_fx_dfb", "em_fx_db", "em_fx_dw" } },
+    { "LFO 1", { "em_lfo1_pg", "em_lfo1_dst", "em_lfo1_trg", "em_lfo1_wav", "em_lfo1_mlt", "em_lfo1_spd", "em_lfo1_int", "em_lfo1_dpt" } },
+    { "LFO 2", { "em_lfo2_pg", "em_lfo2_dst", "em_lfo2_trg", "em_lfo2_wav", "em_lfo2_mlt", "em_lfo2_spd", "em_lfo2_int", "em_lfo2_dpt" } },
+    { "LFO 3", { "em_lfo3_pg", "em_lfo3_dst", "em_lfo3_trg", "em_lfo3_wav", "em_lfo3_mlt", "em_lfo3_spd", "em_lfo3_int", "em_lfo3_dpt" } },
+    { "MIX", { "em_model", "em_voicing", "em_amp_vol", "em_amp_dist", "em_flt_base", "em_flt_wdth", "em_fx_ds", "gain" } },
+};
+static const ClapRemotePage k_mono_fx_remote_pages[] = {
+    { "MAIN", { "em_model", "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_flt_base", "em_flt_wdth" } },
+    { "SYNTH", { "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_s6", "em_s7", "em_s8" } },
+    { "AMP", { "em_amp_atk", "em_amp_hold", "em_amp_dec", "em_amp_rel", "em_amp_dist", "em_amp_vol", "em_amp_pan", "em_amp_port" } },
+    { "FILTER", { "em_flt_base", "em_flt_wdth", "em_flt_hpq", "em_flt_lpq", "em_flt_atk", "em_flt_dec", "em_flt_bofs", "em_flt_wofs" } },
+    { "EFFECTS", { "em_fx_eqf", "em_fx_eqg", "em_fx_srr", "em_fx_dt", "em_fx_ds", "em_fx_dfb", "em_fx_db", "em_fx_dw" } },
+    { "LFO 1", { "em_lfo1_pg", "em_lfo1_dst", "em_lfo1_trg", "em_lfo1_wav", "em_lfo1_mlt", "em_lfo1_spd", "em_lfo1_int", "em_lfo1_dpt" } },
+    { "LFO 2", { "em_lfo2_pg", "em_lfo2_dst", "em_lfo2_trg", "em_lfo2_wav", "em_lfo2_mlt", "em_lfo2_spd", "em_lfo2_int", "em_lfo2_dpt" } },
+    { "LFO 3", { "em_lfo3_pg", "em_lfo3_dst", "em_lfo3_trg", "em_lfo3_wav", "em_lfo3_mlt", "em_lfo3_spd", "em_lfo3_int", "em_lfo3_dpt" } },
+    { "MIX", { "em_model", "em_amp_vol", "em_amp_dist", "em_flt_base", "em_flt_wdth", "em_fx_ds", "em_amp_pan", "gain" } },
+};
+static const ClapRemotePage k_drum_remote_pages[] = {
+    { "MIXER 1-8", { "t1_lev", "t2_lev", "t3_lev", "t4_lev", "t5_lev", "t6_lev", "t15_lev", "gain" } },
+    { "MIXER 9-16", { "t7_lev", "t8_lev", "t9_lev", "t10_lev", "t11_lev", "t12_lev", "t13_lev", "t14_lev" } },
+    { "MUTES 1-8", { "t1_mute", "t2_mute", "t3_mute", "t4_mute", "t5_mute", "t6_mute", "t7_mute", "t8_mute" } },
+    { "MUTES 9-16", { "t9_mute", "t10_mute", "t11_mute", "t12_mute", "t13_mute", "t14_mute", "t15_mute", "t16_mute" } },
+    { "T1 BD", { "t1_model", "t1_s1", "t1_s2", "t1_s3", "t1_s4", "t1_dist", "t1_del_send", "t1_rev_send" } },
+    { "T2 SD", { "t2_model", "t2_s1", "t2_s2", "t2_s3", "t2_s4", "t2_dist", "t2_del_send", "t2_rev_send" } },
+    { "T6 CP / T7 CH", { "t6_model", "t6_s1", "t6_s2", "t6_rev_send", "t7_model", "t7_s1", "t7_s2", "t7_del_send" } },
+    { "DELAY", { "ed_mdel_time", "ed_mdel_mod", "ed_mdel_mfrq", "ed_mdel_fb", "ed_mdel_fltf", "ed_mdel_fltw", "ed_mdel_mono", "ed_mdel_lev" } },
+    { "REVERB", { "ed_mrev_dvol", "ed_mrev_pred", "ed_mrev_dec", "ed_mrev_damp", "ed_mrev_hpf", "ed_mrev_lpf", "ed_mrev_gate", "ed_mrev_lev" } },
+    { "MASTER EQ", { "ed_meq_lf", "ed_meq_lg", "ed_meq_hf", "ed_meq_hg", "ed_meq_pf", "ed_meq_pg", "ed_meq_pq", "ed_meq_gn" } },
+    { "DYNAMIX", { "ed_mdyn_atk", "ed_mdyn_rel", "ed_mdyn_trsh", "ed_mdyn_rat", "ed_mdyn_knee", "ed_mdyn_hpf", "ed_mdyn_out", "ed_mdyn_mix" } },
+    { "MASTER MIX", { "t15_lev", "t16_lev", "ed_mdel_lev", "ed_mrev_lev", "ed_meq_gn", "ed_mdyn_out", "ed_mdyn_mix", "gain" } },
+};
+static const ClapRemotePage k_mono_remote_pages[] = {
+    { "MIXER", { "mm_voicing", "t1_lev", "t2_lev", "t3_lev", "t4_lev", "t5_lev", "t6_lev", "gain" } },
+    { "T1 SYNTH", { "t1_model", "t1_s1", "t1_s2", "t1_s3", "t1_s4", "t1_s5", "t1_s6", "t1_s7" } },
+    { "T1 AMP / FLT", { "t1_amp_atk", "t1_amp_dec", "t1_amp_rel", "t1_amp_dist", "t1_flt_base", "t1_flt_wdth", "t1_flt_lpq", "t1_fx_ds" } },
+    { "T2 SYNTH / FLT", { "t2_model", "t2_s1", "t2_s2", "t2_s3", "t2_s4", "t2_flt_base", "t2_flt_wdth", "t2_fx_ds" } },
+    { "T3 / T4", { "t3_model", "t3_s1", "t3_s2", "t3_flt_wdth", "t4_model", "t4_s1", "t4_s2", "t4_flt_wdth" } },
+    { "T5 / T6 FX", { "t5_model", "t5_s1", "t5_flt_wdth", "t6_model", "t6_s1", "t6_s2", "t6_s7", "gain" } },
+    { "MUTES", { "t1_mute", "t2_mute", "t3_mute", "t4_mute", "t5_mute", "t6_mute", "t6_lev", "gain" } },
+};
 
 static const ClapRemotePages k_remote_pages[] = {
     { k_kick_remote_pages, sizeof(k_kick_remote_pages) / sizeof(k_kick_remote_pages[0]) },
@@ -171,4 +312,20 @@ static const ClapRemotePages k_remote_pages[] = {
     { k_strings_remote_pages, sizeof(k_strings_remote_pages) / sizeof(k_strings_remote_pages[0]) },
     { k_aether_remote_pages, sizeof(k_aether_remote_pages) / sizeof(k_aether_remote_pages[0]) },
     { k_aether_fx_remote_pages, sizeof(k_aether_fx_remote_pages) / sizeof(k_aether_fx_remote_pages[0]) },
+    { k_spice_remote_pages, sizeof(k_spice_remote_pages) / sizeof(k_spice_remote_pages[0]) },
+    { k_array_remote_pages, sizeof(k_array_remote_pages) / sizeof(k_array_remote_pages[0]) },
+    { k_nebel_remote_pages, sizeof(k_nebel_remote_pages) / sizeof(k_nebel_remote_pages[0]) },
+    { k_drum_trx_remote_pages, sizeof(k_drum_trx_remote_pages) / sizeof(k_drum_trx_remote_pages[0]) },
+    { k_drum_efm_remote_pages, sizeof(k_drum_efm_remote_pages) / sizeof(k_drum_efm_remote_pages[0]) },
+    { k_drum_e12_remote_pages, sizeof(k_drum_e12_remote_pages) / sizeof(k_drum_e12_remote_pages[0]) },
+    { k_drum_pi_remote_pages, sizeof(k_drum_pi_remote_pages) / sizeof(k_drum_pi_remote_pages[0]) },
+    { k_drum_fx_remote_pages, sizeof(k_drum_fx_remote_pages) / sizeof(k_drum_fx_remote_pages[0]) },
+    { k_mono_sw_remote_pages, sizeof(k_mono_sw_remote_pages) / sizeof(k_mono_sw_remote_pages[0]) },
+    { k_mono_sid_remote_pages, sizeof(k_mono_sid_remote_pages) / sizeof(k_mono_sid_remote_pages[0]) },
+    { k_mono_fm_remote_pages, sizeof(k_mono_fm_remote_pages) / sizeof(k_mono_fm_remote_pages[0]) },
+    { k_mono_vo_remote_pages, sizeof(k_mono_vo_remote_pages) / sizeof(k_mono_vo_remote_pages[0]) },
+    { k_mono_digi_remote_pages, sizeof(k_mono_digi_remote_pages) / sizeof(k_mono_digi_remote_pages[0]) },
+    { k_mono_fx_remote_pages, sizeof(k_mono_fx_remote_pages) / sizeof(k_mono_fx_remote_pages[0]) },
+    { k_drum_remote_pages, sizeof(k_drum_remote_pages) / sizeof(k_drum_remote_pages[0]) },
+    { k_mono_remote_pages, sizeof(k_mono_remote_pages) / sizeof(k_mono_remote_pages[0]) },
 };

@@ -86,6 +86,22 @@ static const RandGroup kRandGroups[] = {
       { "mod_norm", "lfo_rate", "lfo_wave", "lfo_depth", "env_sens",
         "mod_field", "mod_time", "mod_form", "mod_cell", "mod_feed" }, kAetherFxVoice },
     { "afxin", "INPUT", true, 0, 100, { "in_gain", "input_mode", "soft_clip", "sync" }, kAetherFxVoice },
+    // Maquina Spice (voice-scoped groups; tune & play locked by default)
+    { "sp303osc", "OSC / FILTER", false, 15, 90, { "waveform", "filter_mode", "cutoff", "resonance" }, kSpiceVoice },
+    { "sp303env", "ENVELOPE", false, 10, 90, { "env_mod", "decay", "accent", "accent_decay" }, kSpiceVoice },
+    { "sp303mod", "DEVILFISH", false, 0, 80, { "slide_time", "amp_sustain", "feedback_hpf", "square_drive" }, kSpiceVoice },
+    { "sp303play", "TUNE / PLAY", true, 0, 100, { "tune", "accent_vel" }, kSpiceVoice },
+    // Maquina Array (Beads-inspired stereo granular / delay / reverb / wavetable processor)
+    { "argrain", "GRAIN", false, 0, 100, { "time", "density", "size", "shape" }, kArrayVoice },
+    { "arpitch", "PITCH", true, 0, 100, { "pitch" }, kArrayVoice },
+    { "arrand", "RANDOM", false, 15, 85, { "rand_time", "rand_size", "rand_shape", "rand_pitch" }, kArrayVoice },
+    { "arspace", "SPACE", false, 0, 100, { "feedback", "dry_wet", "reverb", "stereo", "quality" }, kArrayVoice },
+    { "arsource", "SOURCE", true, 0, 100, { "source", "wt_bank", "seed_mode", "sync" }, kArrayVoice },
+    // Maquina Nebel (Clouds Superparasites: Oliverb, Looping Delay, Beat-Repeat, etc.)
+    { "nbmode", "MODE", true, 0, 100, { "mode", "quality", "sync", "reverse" }, kNebelVoice },
+    { "nbcore", "TEXTURE", false, 0, 100, { "position", "size", "density", "texture" }, kNebelVoice },
+    { "nbpitch", "PITCH", true, 0, 100, { "pitch" }, kNebelVoice },
+    { "nbblend", "BLEND", false, 0, 100, { "dry_wet", "stereo", "feedback", "reverb" }, kNebelVoice },
     { "osc", "OSC", false, 0, 100,
       { "osc_coarse", "osc_fine", "osc_wave", "osc_pwm", "noise_freq", "noise_mix", "fm_amount", "fm_freq",
         "fm_wave", "fm_mode", "mod1_freq", "mod1_gain", "mod1_wave", "mod2_freq", "mod2_gain", "mod2_wave" } },
@@ -191,6 +207,27 @@ static const RandGroup kRandGroups[] = {
     { "lfx", "EFFECTS", true, 0, 100,
       { "u_eq_*", "l_eq_*", "u_chorus_*", "l_chorus_*", "patch_reverb_*", "patch_output_mode" } },
     { "lpatch", "PATCH", true, 0, 100, { "patch_*" } },
+    // Maquina Elektron Drum & Mono series (sentinel 0xFD = Drum, 0xFE = Mono)
+    { "edmod", "MODEL", true, 0, 100, { "ed_model" }, 0xFD },
+    { "edsyn", "SYNTH", false, 0, 100, { "ed_s1", "ed_s2", "ed_s3", "ed_s4", "ed_s5", "ed_s6", "ed_s7", "ed_s8" }, 0xFD },
+    { "edfx", "TRACK FX", false, 0, 100, { "ed_am_*", "ed_eq_*", "ed_flt_*", "ed_srr" }, 0xFD },
+    { "edrtg", "ROUTING", false, 0, 100, { "ed_dist", "ed_vol", "ed_pan", "ed_del_send", "ed_rev_send" }, 0xFD },
+    { "edlfo", "LFO", false, 0, 100, { "ed_lfo_*" }, 0xFD },
+    { "eddel", "DELAY", false, 0, 100, { "ed_mdel_*" }, 0xFD },
+    { "edrev", "REVERB", false, 0, 100, { "ed_mrev_*" }, 0xFD },
+    { "edmeq", "MASTER EQ", true, 0, 100, { "ed_meq_*" }, 0xFD },
+    { "eddyn", "DYNAMIX", true, 0, 100, { "ed_mdyn_*" }, 0xFD },
+    { "emmod", "MODEL", true, 0, 100, { "em_model", "em_voicing" }, 0xFE },
+    { "emsyn", "SYNTH", false, 0, 100, { "em_s1", "em_s2", "em_s3", "em_s4", "em_s5", "em_s6", "em_s7", "em_s8" }, 0xFE },
+    { "emamp", "AMP", false, 0, 85, { "em_amp_*" }, 0xFE },
+    { "emflt", "FILTER", false, 15, 100, { "em_flt_*" }, 0xFE },
+    { "emfx", "EFFECTS", false, 0, 100, { "em_fx_*" }, 0xFE },
+    { "emlfo", "LFO", false, 0, 100, { "em_lfo*" }, 0xFE },
+    // All-in-One Maquina Drum (16 tracks + Master FX) & Maquina Mono (6 tracks + Poly-6)
+    { "mdkit1", "TRACKS 1-8", false, 0, 100, { "t1_*", "t2_*", "t3_*", "t4_*", "t5_*", "t6_*", "t7_*", "t8_*" }, kDrumAllVoice },
+    { "mdkit2", "TRACKS 9-16", false, 0, 100, { "t9_*", "t10_*", "t11_*", "t12_*", "t13_*", "t14_*", "t15_*", "t16_*" }, kDrumAllVoice },
+    { "mmmode", "VOICING", true, 0, 100, { "mm_voicing" }, kMonoAllVoice },
+    { "mmtrk", "TRACKS 1-6", false, 0, 100, { "t1_*", "t2_*", "t3_*", "t4_*", "t5_*", "t6_*" }, kMonoAllVoice },
 };
 constexpr int kNumRandGroups = int(sizeof(kRandGroups) / sizeof(kRandGroups[0]));
 
@@ -206,6 +243,8 @@ inline bool symbolMatches(const char* pattern, const char* symbol)
 // is group g one of this voice's (its own, or a group for any voice)
 inline bool randGroupFor(int g, uint8_t voice)
 {
+    if (kRandGroups[g].voice == 0xFD) return isElektronDrum(voice);
+    if (kRandGroups[g].voice == 0xFE) return isElektronMono(voice);
     return kRandGroups[g].voice == kAnyVoice || kRandGroups[g].voice == voice;
 }
 

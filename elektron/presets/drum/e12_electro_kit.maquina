@@ -1,0 +1,26 @@
+name = 12-Bit Electro E12
+category = Electro
+tags = lo-fi, punchy, short
+
+t1_model = 24
+t1_s1 = 58
+t1_s2 = 80
+t1_s3 = 44
+t2_model = 25
+t2_s1 = 68
+t2_s2 = 76
+t2_rev_send = 24
+t3_model = 26
+t4_model = 27
+t5_model = 28
+t5_rev_send = 32
+t6_model = 29
+t7_model = 31
+t7_s2 = 58
+t8_model = 32
+t8_s2 = 84
+t9_model = 30
+t10_model = 36
+ed_mdel_time = 48
+ed_mdel_fb = 40
+ed_mdel_lev = 92

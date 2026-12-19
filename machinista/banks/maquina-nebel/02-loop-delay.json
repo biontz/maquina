@@ -1,0 +1,73 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:nebel",
+ "name": "Loop Delay",
+ "patches": [
+  {
+   "name": "Ping-Pong Loop Delay",
+   "controls": {
+    "mode": 2,
+    "quality": 0,
+    "position": 54,
+    "size": 64,
+    "pitch": 0,
+    "density": 18,
+    "texture": 58,
+    "dry_wet": 56,
+    "stereo": 118,
+    "feedback": 66,
+    "reverb": 28,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 1,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Diffused Dub Delay",
+   "controls": {
+    "mode": 2,
+    "quality": 2,
+    "position": 68,
+    "size": 72,
+    "pitch": 0,
+    "density": 74,
+    "texture": 38,
+    "dry_wet": 66,
+    "stereo": 92,
+    "feedback": 84,
+    "reverb": 52,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 1,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  },
+  {
+   "name": "Fifth Shimmer Delay",
+   "controls": {
+    "mode": 2,
+    "quality": 0,
+    "position": 46,
+    "size": 78,
+    "pitch": 7,
+    "density": 56,
+    "texture": 66,
+    "dry_wet": 62,
+    "stereo": 100,
+    "feedback": 70,
+    "reverb": 64,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 1,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

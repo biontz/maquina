@@ -1,0 +1,20 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Jungle Rush
+category = Breaks
+tags = break, fast, snare rolls
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 15
+branch = 6
+t2_density = 19
+t2_synco = 35
+t2_roll = 25
+roll_hits = 4
+roll_place = 1
+t3_density = 100
+t3_vdepth = 50
+energy = 40
+auto_fill = 2

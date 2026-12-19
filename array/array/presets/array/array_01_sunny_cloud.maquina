@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Sunny Cloud
+category = Granular
+tags = long, soft, clean, modulated
+time = 52
+density = 28
+size = 86
+shape = 78
+pitch = 0
+rand_time = 20
+rand_size = -18
+rand_shape = 10
+rand_pitch = -6
+feedback = 36
+dry_wet = 72
+reverb = 48
+quality = Sunny
+stereo = 82
+source = Audio
+wt_bank = Harmonics
+seed_mode = Latched
+sync = Off

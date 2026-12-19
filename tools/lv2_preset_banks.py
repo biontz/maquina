@@ -20,9 +20,12 @@ MARK = "# Maquina preset banks (tools/lv2_preset_banks.py)"
 
 
 def voice_of(bundle):
-    """MaquinaAcidaFX.lv2 -> acida_fx, MaquinaBL101.lv2 -> bl101"""
+    """MaquinaAcidaFX.lv2 -> acida_fx, MaquinaDrumTRX.lv2 -> drum_trx, MaquinaBL101.lv2 -> bl101"""
     name = os.path.basename(os.path.normpath(bundle))
     name = re.sub(r"\.lv2$", "", name)[len("Maquina"):]
+    for prefix in ("Drum", "Mono"):
+        if name.startswith(prefix) and len(name) > len(prefix):
+            return prefix.lower() + "_" + name[len(prefix):].lower()
     fx = name.endswith("FX")
     return name[:-2].lower() + "_fx" if fx else name.lower()
 

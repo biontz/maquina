@@ -1,0 +1,17 @@
+# Maquina Spice factory preset
+voice = spice
+name = Screaming 303 Lead
+category = Lead
+tags = bright, dirty, long
+waveform = 110
+filter_mode = TB-303
+cutoff = 88
+resonance = 116
+env_mod = 92
+decay = 66
+accent = 108
+slide_time = 38
+accent_decay = 62
+amp_sustain = 60
+feedback_hpf = 90
+square_drive = 112

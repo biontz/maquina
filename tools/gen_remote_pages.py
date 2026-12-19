@@ -24,10 +24,16 @@ EXTRA = os.path.join(COMMON, "ExtraParams.hpp")
 OUT_HPP = os.path.join(COMMON, "RemotePages.generated.hpp")
 VOICES = ["kick", "tom", "snare", "cymbal", "hihat", "dredrum", "plethora", "oneiroi",
           "oneiroi_fx", "klang", "klong", "klong_fx", "acida", "acida_fx", "bl101", "bl101_fx", "la50", "strings",
-          "aether", "aether_fx"]  # order of k_voices / MAQUINA_VOICE_INDEX
+          "aether", "aether_fx", "spice", "array", "nebel",
+          "drum_trx", "drum_efm", "drum_e12", "drum_pi", "drum_fx",
+          "mono_sw", "mono_sid", "mono_fm", "mono_vo", "mono_digi", "mono_fx",
+          "drum", "mono"]  # order of k_voices / MAQUINA_VOICE_INDEX
 EXTRA_SYMBOLS = {v: {"note_pitch", "gain", "midi_pc", "midi_program"} for v in VOICES}
 for v in ("dredrum", "plethora", "oneiroi", "oneiroi_fx", "klang", "klong", "klong_fx", "acida", "acida_fx",
-          "bl101", "bl101_fx", "la50", "strings", "aether", "aether_fx"):
+          "bl101", "bl101_fx", "la50", "strings", "aether", "aether_fx", "spice", "array", "nebel",
+          "drum_trx", "drum_efm", "drum_e12", "drum_pi", "drum_fx",
+          "mono_sw", "mono_sid", "mono_fm", "mono_vo", "mono_digi", "mono_fx",
+          "drum", "mono"):
     EXTRA_SYMBOLS[v] = {"gain", "midi_pc", "midi_program"}  # numExtraParams() == 3
 
 

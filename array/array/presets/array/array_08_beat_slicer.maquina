@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Beat Slicer
+category = Delay
+tags = punchy, bright, pitched, modulated
+time = 46
+density = -24
+size = 127
+shape = 44
+pitch = 12
+rand_time = 18
+rand_size = 0
+rand_shape = 20
+rand_pitch = 0
+feedback = 48
+dry_wet = 72
+reverb = 28
+quality = Bright
+stereo = 94
+source = Audio
+wt_bank = Harmonics
+seed_mode = Latched
+sync = On

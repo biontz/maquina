@@ -1,0 +1,20 @@
+# Maquina Ritmo factory preset (groove only: roles, notes, channels, clock and capture stay)
+voice = ritmo
+name = Techno Rolling
+category = Techno
+tags = four, perc rolls
+t1_density = 0
+t2_density = 0
+t3_density = 0
+t4_density = 0
+t1_density = 25
+t3_density = 75
+t3_vdepth = 40
+t4_density = 25
+t7_density = 12.5
+t8_density = 30
+t8_synco = 40
+t8_roll = 30
+roll_hits = 1
+roll_place = 1
+auto_fill = 2

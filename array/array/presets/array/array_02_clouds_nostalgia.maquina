@@ -1,0 +1,23 @@
+# Maquina Array factory preset
+voice = array
+name = Clouds Nostalgia
+category = Granular
+tags = long, soft, lo-fi, modulated
+time = 74
+density = 22
+size = 96
+shape = 84
+pitch = 0
+rand_time = -28
+rand_size = 16
+rand_shape = 14
+rand_pitch = -4
+feedback = 54
+dry_wet = 84
+reverb = 66
+quality = Cold
+stereo = 92
+source = Audio
+wt_bank = Harmonics
+seed_mode = Latched
+sync = Off

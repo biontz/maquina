@@ -1,0 +1,27 @@
+name = Acid Bass + Digi + Chorus
+category = Bass
+tags = dirty, punchy, dark
+
+mm_voicing = 0
+t1_model = 2
+t1_s1 = 56
+t1_s2 = 40
+t1_amp_dec = 48
+t1_amp_rel = 20
+t1_amp_dist = 84
+t1_flt_base = 8
+t1_flt_wdth = 68
+t1_flt_lpq = 56
+t1_flt_dec = 40
+t1_out = 1
+t2_model = 11
+t2_s1 = 4
+t2_s2 = 16
+t2_s3 = 64
+t2_out = 1
+t6_model = 15
+t6_in = 2
+t6_out = 0
+t6_s1 = 72
+t6_s2 = 36
+t6_s7 = 64

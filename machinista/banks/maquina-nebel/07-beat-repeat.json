@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "uri": "urn:maquina:nebel",
+ "name": "Beat Repeat",
+ "patches": [
+  {
+   "name": "Kammerl Beat Repeat",
+   "controls": {
+    "mode": 6,
+    "quality": 0,
+    "position": 36,
+    "size": 48,
+    "pitch": 0,
+    "density": 42,
+    "texture": 56,
+    "dry_wet": 96,
+    "stereo": 64,
+    "feedback": 44,
+    "reverb": 28,
+    "freeze": 0,
+    "reverse": 0,
+    "sync": 1,
+    "in_gain": 0,
+    "midi_pitch": 1,
+    "gain": 0
+   }
+  }
+ ]
+}

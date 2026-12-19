@@ -1051,7 +1051,8 @@ void drawBfSwitch(NanoVG& v, float cx, float cy, float h, int n, int k, bool hot
 
 // knob: a dashed tick ring is the value display (5° ticks every 10°, white up to the value,
 // dim after; or lit from 12 o'clock when bipolar is true), dark body with a thin ring, grey cap, white pointer
-void drawErKnob(NanoVG& v, float cx, float cy, float size, float t, bool hot, bool bipolar = false)
+void drawErKnob(NanoVG& v, float cx, float cy, float size, float t, bool hot, bool bipolar = false,
+                Rgb litCol = { 0xff, 0xff, 0xff })
 {
     const float R = size / 2, a0 = kKnobA0, a1 = kKnobA1, tc = std::clamp(t, 0.f, 1.f);
     const float av = a0 + tc * (a1 - a0), am = 0.5f * (a0 + a1);
@@ -1067,7 +1068,7 @@ void drawErKnob(NanoVG& v, float cx, float cy, float size, float t, bool hot, bo
         }
         v.beginPath();
         v.arc(cx, cy, R - 2.5f, a, std::min(a + tick, a1), NanoVG::CW);
-        v.strokeColor(lit ? rgba(hot ? Rgb { 0xff, 0xff, 0xff } : Rgb { 0xff, 0xff, 0xff }) : Color(1.f, 1.f, 1.f, 0.22f));
+        v.strokeColor(lit ? rgba(litCol) : Color(1.f, 1.f, 1.f, 0.20f));
         v.strokeWidth(5);
         v.lineCap(NanoVG::BUTT);
         v.stroke();
@@ -1154,5 +1155,66 @@ void drawErOled(NanoVG& v, float x, float y, float w, float h, bool hot)
     v.fill();
     v.strokeColor(rgba(hot ? Rgb { 0x8a, 0x8a, 0x8a } : Rgb { 0x3a, 0x3a, 0x3a }));
     v.strokeWidth(1.5f);
+    v.stroke();
+}
+
+// Brushed black anodized aluminum panel (Elektron series): deep obsidian-charcoal
+// anodized base + elliptical studio overhead lighting + diagonal metal sheen +
+// seamless GPU anisotropic micro-brush texture (no periodic scanline stripes!)
+void drawDmPanel(NanoVG& v, float x, float y, float w, float h, float r, const NanoImage* brushTex = nullptr)
+{
+    boxShadow(v, x, y, w, h, r, 10, 26, 200);
+
+    // 1. Deep anodized black aluminum base
+    v.beginPath();
+    v.roundedRect(x, y, w, h, r);
+    v.fillPaint(v.linearGradient(x, y, x, y + h, rgba({ 0x1a, 0x1c, 0x20 }), rgba({ 0x10, 0x11, 0x14 })));
+    v.fill();
+
+    // 2. Smooth elliptical overhead studio sheen (like LXR / Graphene panels)
+    v.save();
+    v.scale(1.f, h / w);
+    const float cy = (y - 0.12f * h) * w / h;
+    v.beginPath();
+    v.roundedRect(x, y * w / h, w, h * w / h, r);
+    v.fillPaint(v.radialGradient(x + 0.36f * w, cy, 0.f, 0.68f * w,
+                                 Color(0.20f, 0.21f, 0.24f, 0.34f), Color(0.06f, 0.065f, 0.075f, 0.f)));
+    v.fill();
+    v.restore();
+
+    // 3. Subtle diagonal anodized metallic reflection band
+    v.beginPath();
+    v.roundedRect(x, y, w, h, r);
+    v.fillPaint(v.linearGradient(x, y, x + w * 0.85f, y + h * 0.65f,
+                                 Color(1.f, 1.f, 1.f, 0.025f), Color(0.f, 0.f, 0.f, 0.04f)));
+    v.fill();
+
+    // 4. Seamless tileable 256x256 GPU micro-brushed aluminum texture
+    if (brushTex && brushTex->isValid()) {
+        v.beginPath();
+        v.roundedRect(x + 1.f, y + 1.f, w - 2.f, h - 2.f, std::max(0.f, r - 1.f));
+        v.fillPaint(v.imagePattern(x, y, 256.f, 256.f, 0.f, *brushTex, 1.f));
+        v.fill();
+    }
+
+    // 5. Soft inset vignette along panel edges for machined depth
+    v.beginPath();
+    v.roundedRect(x + 1.f, y + 1.f, w - 2.f, h - 2.f, std::max(0.f, r - 1.f));
+    v.fillPaint(v.boxGradient(x + 2.f, y + 2.f, w - 4.f, h - 4.f, r, 16.f,
+                              Color(0.f, 0.f, 0.f, 0.f), Color(0.f, 0.f, 0.f, 0.32f)));
+    v.fill();
+
+    // 6. Crisp CNC chamfered top specular highlight + machined dark anodized rim
+    v.beginPath();
+    v.moveTo(x + r, y + 0.75f);
+    v.lineTo(x + w - r, y + 0.75f);
+    v.strokeColor(Color(1.f, 1.f, 1.f, 0.11f));
+    v.strokeWidth(1.f);
+    v.stroke();
+
+    v.beginPath();
+    v.roundedRect(x + 0.5f, y + 0.5f, w - 1.f, h - 1.f, r);
+    v.strokeColor(rgba({ 0x2c, 0x30, 0x38 }));
+    v.strokeWidth(1.f);
     v.stroke();
 }

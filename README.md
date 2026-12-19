@@ -9,7 +9,7 @@ Bitwig Studio on macOS, and on a Raspberry Pi 5 with Machinista.
 instrument (with its FX version). Linux and the Pi: build from source, see [Building](#building).
 
 Twenty instrument and effect plugins, built from open-source hardware/synth engines plus original
-Maquina DSP:
+Maquina DSP, and a MIDI drum pattern generator to play them:
 
 * **Kick, Tom, Snare, Cymbal, HiHat**: the drum voices of the Erica
   Synths LXR-02 drum machine
@@ -67,6 +67,27 @@ Maquina DSP:
   `Attractor`, `Wander`) and a 4-slot routing matrix. Aether FX runs the input
   conditioning, DJ filter, spatial processor, shimmer and modulation on an audio
   track.
+* **Drum, Drum FX, Mono, and Mono FX**: two All-in-One multi-track instruments
+  plus two standalone stereo FX processors running original Motorola DSP56300 +
+  ColdFire firmware images via
+  [gearmulator-md-mm](https://github.com/joelanders/gearmulator-md-mm) (a fork
+  of The Usual Suspects' [gearmulator](https://github.com/dsp56300/gearmulator)).
+  **Drum** packs all 16 percussion tracks (49 machines across `TRX`, `EFM`,
+  `E12`, `P-I`, and `GND`), Track FX, per-track bus routing, and always-visible
+  Master FX (`Delay`, `Reverb`, `Master EQ`, `Dynamix`) into a single emulated
+  unit; **Mono** packs all 6 multitimbral / `Poly-6` tracks (12 synth machines +
+  7 internal FX machines with internal bus routing) into a single emulated unit;
+  **Drum FX** and **Mono FX** run the input/effects engines on stereo audio
+  tracks. Each plugin boots from a user-supplied 8 MiB OS flash dump (not
+  included) and uses Smart Auto-Sleep (`0%` CPU when silent). Legacy
+  single-engine synth plugins remain in-repo (`make elektron-single-plugins`).
+* **Ritmo**: a MIDI drum pattern generator (no audio) for the drum voices, Dredrum or any
+  sampler: semi-random grooves grown from density and syncopation per track, with Energy,
+  Evolve and branches after the Omnitone Rhythmi Eurorack module, or read from the drum map
+  of the Mutable Instruments Grids module (Émilie Gillet,
+  [pichenettes/eurorack](https://github.com/pichenettes/eurorack)). Eight tracks with roles,
+  notes and MIDI channels, velocity shapes, humanize and rolls; Capture stores the groove as
+  Zynthian clips.
 
 Formats: **LV2, CLAP, VST3** and a JACK standalone (via [DPF](https://github.com/DISTRHO/DPF)).
 Platforms: Linux x86_64, Raspberry Pi OS 64-bit (aarch64) and macOS 10.15+ (universal: Intel +
@@ -90,6 +111,15 @@ Apple Silicon, CLAP + VST3); Windows later.
 > format it reads. Roland's PCM waves and factory patches are not included.
 > Strings is not affiliated with jpcima or Mutable Instruments; Aether and
 > Aether FX are original clean-room GPL-3.0-only plugins.
+> Drum, Drum FX, Mono, Mono FX (and the optional single-engine Drum/Mono
+> builds) are not affiliated with Elektron Music Machines MAV AB, The Usual
+> Suspects, or gearmulator-md-mm's authors. "Machinedrum" and "Monomachine" are
+> trademarks of Elektron Music Machines MAV AB and are not used in the plugins'
+> names. Firmware ROM images are not included and must be supplied by the user.
+>
+> Ritmo is not affiliated with Omnitone or Mutable Instruments: its Grow mode is
+> written from the published description of Rhythmi (no code), its Map mode uses
+> the Grids drum map data (GPL-3.0-or-later), and it has its own name.
 
 ## Downloads
 
@@ -436,6 +466,146 @@ effect (**Aether FX**) at 48 kHz:
   `Pad`, `Chords`, `Shimmer`, `Metallic`, `FX`, `Techno Atmos`, `Underwater`, `Sub & Bass`,
   `Rhythmic`, `Organic`, `Sci-Fi`, `Dark`) and 13 presets across 7 categories on Aether FX
   (`Chamber`, `Diffuse`, `Shimmer`, `Shifter`, `Comb`, `Filter`, `Space`).
+
+### Drum, Drum FX, Mono, and Mono FX
+
+Four active plugins (two All-in-One multi-track instruments + two standalone
+stereo FX processors) powered by `elektron/third_party/gearmulator-md-mm`
+(trimmed headless `mdLib` + Motorola DSP56300 JIT + ColdFire emulator compiled
+into `libelektron.a`, with zero JUCE/UI dependencies):
+
+* **Maquina Drum (All-in-One, OS 1.63):** 16 percussion tracks (MIDI notes
+  `C1..D#2` / 36–51) selectable across all 49 drum machines (`OFF`, `GND`, 13
+  `TRX`, 8 `EFM`, 16 `E12`, 9 `P-I`), Track FX (`AM`, `EQ`, `Filter`, `SRR`),
+  Track Routing + LFO, and always-visible Master FX (`Delay`, `Reverb`,
+  `Master EQ`, `Dynamix`) — all inside one emulator instance. CLAP/VST3/JACK
+  expose 6 outputs (`Main AB`, `Out CD`, `Out EF`); LV2 exposes 2 stereo outputs
+  with `CD`/`EF` automatically folded into `Main AB` for Machinista & Zynthian.
+* **Maquina Drum FX (OS 1.63):** Standalone stereo audio processor (`2 in / 2 out`)
+  running the stereo `INP-GA/FA/EA` input machines + Track FX + Master Delay,
+  Reverb, Master EQ, and Dynamix.
+* **Maquina Mono (All-in-One, OS 1.32b):** 6 tracks selectable across all 20
+  machines (`OFF`, 12 synth machines across `SWAVE`, `SID-6581`, `FM+`, `VO-6`,
+  `DigiPro`, plus 7 internal FX machines `THRU`, `REVERB`, `CHORUS`, `DYNAMIX`,
+  `RINGMOD`, `PHASER`, `FLANGER`), with `MULTI` (MIDI Ch 1–6) and `POLY-6` (Ch 1)
+  voicing, internal bus FX routing (`In Bus` / `Out Bus`), and 6-out CLAP/VST3/JACK
+  vs 2-out folded LV2.
+* **Maquina Mono FX (OS 1.32b):** Standalone stereo audio processor (`2 in / 2 out`)
+  running the 7 FX machines + Track Amp/Filter/EQ/SRR/Delay and 3 LFOs.
+* **Smart Auto-Sleep:** Automatically sleeps the emulator (`0%` idle CPU) after
+  ~0.6 s of silence below `-76.5 dBFS` with no active notes/MIDI/input, waking
+  instantly on the next MIDI event, parameter change, or audio input.
+* **Paused single-engine plugins:** The 9 single-engine synth plugins
+  (`drum-{trx,efm,e12,pi}`, `mono-{sw,sid,fm,vo,digi}`) remain intact in-repo
+  under `ELEKTRON_SINGLE_PLUGIN_DIRS` and can still be built via
+  `make elektron-single-plugins`.
+* **User-supplied ROMs (not included):** Each plugin searches for the verified
+  8 MiB hardware OS flash dump (OS 1.63 for Drum; OS 1.32b for Mono) in:
+  1. `$MAQUINA_ROM_DIR`
+  2. `~/.local/share/maquina/roms/`
+  3. `$GEARMULATOR_DATA_ROOT/roms/` and `$GEARMULATOR_DATA_ROOT/`
+  4. `~/.local/share/The Usual Suspects/`
+  First boot caches the initialized baseline NVRAM + UW flash snapshot in
+  `~/.cache/maquina/elektron/` so subsequent loads warm-boot in a background
+  thread without blocking the DAW.
+* **Brushed black anodized aluminum UI & dynamic labels:** Seamless GPU
+  anisotropic micro-brush texture over an anodized obsidian chassis with
+  recessed dark wells, LXR red LEDs/accents, Dredrum rotary knobs, an
+  interactive 16-track / 6-track selector strip with audition `TRIG` button,
+  and a pixel OLED displaying live per-machine `P1..P8` names.
+* **Factory presets, CLAP remote pages & Machinista profiles:** 6 kits on
+  `Maquina Drum`, 6 multi-track/Poly-6 racks on `Maquina Mono`, plus 7 FX
+  presets across `Drum FX` and `Mono FX` (and 41 legacy presets kept for the
+  single-engine builds).
+
+#### MIDI Trigger & Channel Mapping
+
+**Maquina Drum** triggers all 16 tracks chromatically from MIDI notes **36–51**
+(`C1`–`D#2`, using `C3 = 60` naming) on any MIDI channel:
+
+| Track | Slot | MIDI Note | Note (`C3=60`) | Default Machine |
+| --- | --- | ---: | --- | --- |
+| T01 | BD | 36 | C1 | `TRX-B2` |
+| T02 | SD | 37 | C#1 | `TRX-SD` |
+| T03 | HT | 38 | D1 | `EFM-XT` |
+| T04 | MT | 39 | D#1 | `E12-LT` |
+| T05 | LT | 40 | E1 | `PI-XT` |
+| T06 | CP | 41 | F1 | `TRX-CP` |
+| T07 | RS | 42 | F#1 | `TRX-CH` |
+| T08 | CB | 43 | G1 | `TRX-OH` |
+| T09 | CH | 44 | G#1 | `OFF` |
+| T10 | OH | 45 | A1 | `OFF` |
+| T11 | RC | 46 | A#1 | `OFF` |
+| T12 | CC | 47 | B1 | `OFF` |
+| T13 | M1 | 48 | C2 | `OFF` |
+| T14 | M2 | 49 | C#2 | `OFF` |
+| T15 | M3 | 50 | D2 | `OFF` |
+| T16 | M4 | 51 | D#2 | `OFF` |
+
+**Maquina Mono** routes MIDI by channel:
+
+* **MULTI mode:** MIDI **Channels 1–6** play Tracks **T1–T6** independently across the full keyboard (defaults: T1 `SWAVE-SAW`, T2 `SID-6581`, T3 `FM+-STAT`, T4 `VO-6`, T5 `DPRO-WAVE`, T6 `FX-REV` listening on bus `CD`).
+* **POLY-6 mode:** MIDI **Channel 1** plays Track 1's machine with 6-voice polyphony.
+
+### Ritmo
+
+A MIDI generator with **8 tracks**: put it in front of the drums, it sends notes. Each track has a
+**Role** (Kick, Snare, Closed hat, Open hat, Tom, Crash, Clap, Perc: where its hits go), a **Note** and a
+**MIDI channel** (default General MIDI drums on channel 10: tracks 1-8 = kick 36, snare 38, closed hat 42,
+open hat 46, tom 45, crash 49, clap 39, perc 37). Give the tracks different channels to play up to 8
+instruments (one Maquina voice per chain). Incoming MIDI passes through (**MIDI thru**).
+
+* **Grow** (after Rhythmi): per track, **Density** sets how many hits and **Synco** how many of them fall
+  *between* the steps (with Step = 1/8 that is Rhythmi's syncopation on the 16ths; with 1/16 they are 32nd
+  ghost notes). Raising Density adds hits in the order of the **Base** pattern (Straight, Mirror, Turned,
+  Anticipate, Clave). **Branch** picks a family of related grooves (0 = the textbook order); **Evolve**
+  walks away from that root rhythm and back (fully down = the root), the tracks joining one after another;
+  **Variation** picks which way it walks. Both are stored with the patch, so a groove comes back exactly.
+* **Map** (after Grids): kick, snare, clap and the hats read the Grids drum map at **Map X / Y**, and
+  Density works as on Grids. Synco adds hits between the steps. Tom, crash and perc grow.
+* **Energy**: more kick, snare and clap early in the loop, toms late (fills, falling in pitch). From 75 %
+  every loop starts with crash + kick and Synco drifts towards 50/50. **Chaos** is Grids' randomness: new
+  on every loop (from the **Chaos seed**, so a captured clip holds the same notes). **Fill** (hold) and
+  **Auto fill** (every 2 / 4 / 8 / 16 loops) add energy for one loop.
+* **Velocity** per track, like a small CV sequencer: **Vel shape** (Flat, Downbeats, Offbeats, Ramp up,
+  Ramp down, Triangle, Every 3, Random steps: a fixed random sequence per Variation) over **Vel length**
+  1-32 steps (its own cycle: it can run against the loop), **Vel depth**, and **Humanize** (random
+  velocity, new every loop). Defaults: closed hats Downbeats with a little humanize, open hat and crash a
+  little humanize.
+* **Rolls**: per track the chance that a hit becomes a roll (ratchet) of **Roll hits** 2 / 3 / 4 / 6 /
+  Mixed within its step, its velocity climbing by **Roll ramp**; **Rolls where**: anywhere, the last
+  quarter of the loop, or only in fill loops. **Build up**: a crescendo over the last quarter of the loop.
+* **Length** 2-32 steps, **Swing** 50-90 % (every second step later), **Gate**, **Accent** (strong hits
+  at Velocity, the rest softer; between-step hits are ghost notes).
+* Toms: **Tom pitches** 1-5 from **Tom notes** = Scale (minor pentatonic from the tom track's note: for
+  Maquina Tom with Key Track on) or GM kit (41-48). **Hat choke**: an open hat replaces the closed hats
+  on its step.
+* **Clock**: Auto (MIDI clock when it arrives, else the host transport, else the internal clock while
+  **Run** is on), Host, MIDI clock (Start/Stop/Continue, Song Position) or Internal (**Tempo**). **Step**:
+  1/4, 1/8, 1/8T, 1/16, 1/16T, 1/32. With the host transport the loop is locked to the song position, so
+  it starts the same at bar 1 every time.
+* **Capture** (Zynthian): turned on, the groove is stored as clips in Zynthian's clip launcher, one clip
+  per MIDI channel the tracks use, in the chain on that channel (**Capture to**: next empty row or the
+  selected row; **Capture bars**: Auto or 1-16). Done on the Pi itself by the
+  [zynthian-mcp](https://github.com/biontz/zynthian-mcp) bridge (`docs/RITMO.md` there) with
+  `tools/ritmo_test/ritmo_export`, the same engine: the clips hold what Ritmo plays from bar 1 (checked by
+  `make ritmo-check`). Works from the encoders or the Push 2, no computer needed.
+
+112 parameters on 14 pages of eight (`sequencers/ritmo/engine/RitmoLayout.hpp`): Play, Groove,
+Map & rolls, then one page per track with all of its musical settings (Density, Synco, Roll, Role | Vel
+shape, Vel depth, Vel length, Humanize), so the Push 2 banks through the voices; the setup comes last
+(Notes, MIDI channels, Clock & Capture). Each page is two Zynthian screens of four, one Push 2 page and one
+CLAP remote-control page in Bitwig. No editor yet.
+Clock Auto: MIDI clock once it got a Start, the host while its position moves, otherwise the Run switch
+(a bare MIDI clock or a transport that reports "rolling" with a frozen position does not stop Run).
+Factory presets: Init plus 16 grooves in banks Techno, House, Breaks, Hip Hop, Dub, Electro and Grids
+(`sequencers/ritmo/presets/ritmo/*.maquina`, built by `sequencers/ritmo/tools/ritmo_presets.py`). A preset
+sets only the groove: roles, notes, MIDI channels, clock and capture stay as they are.
+
+**Zynthian:** add Ritmo as a MIDI chain (or as the first MIDI processor of a drum chain) and route its
+MIDI output to the drum chains. One Maquina voice per chain: give each chain its own MIDI channel and set
+the tracks' **Channel** to match (e.g. kick 1, snare 2, hats 3 ...); a sampler with a kit (msampler,
+Dredrum) takes them all on one channel by note.
 
 ## Using the plugins
 
@@ -1306,6 +1476,15 @@ stringmachine/              Strings hybrid string machine; Makefile builds libst
 soundscape/                 Aether & Aether FX (original GPL-3.0 engine); Makefile builds libaether.a
   aether/                   engine/ (AetherEngine, AetherGenerator, AetherProcessor, AetherShimmer, AetherMod, AetherHost),
                             plugins/aether(-fx), presets/aether(_fx)
+sequencers/                 MIDI generators
+  ritmo/                    Ritmo: engine/ (RitmoEngine: patterns + clocked MIDI + render, header-only;
+                            RitmoParams: the parameter table; GridsMap: the Grids drum map;
+                            RitmoPages: CLAP pages), plugins/ritmo
+elektron/                   Drum, Drum FX, Mono, Mono FX (+ paused single-engine builds); Makefile builds libelektron.a
+  engine/                   ElektronHost (multi-track + Smart Auto-Sleep), RomCache, ElektronMachines, ElektronSysex
+  plugins/                  4 active plugins (drum, drum-fx, mono, mono-fx) + 9 paused single-engine plugins
+  presets/                  Curated kit/rack/FX factory presets across active & paused Elektron plugins
+  third_party/gearmulator-md-mm/  trimmed headless gearmulator-md-mm submodule (GPL-3.0-or-later)
 common/                     shared by all plugins: DPF plugin, editor, randomizer, presets, resamplers,
                             generated tables, plugin.mk, paths.mk (where everything lives)
 tools/                      generators, tests, aarch64 sysroot, dredrum_flash + dredrum_ref (AVR reference),
@@ -1317,7 +1496,9 @@ tools/                      generators, tests, aarch64 sysroot, dredrum_flash + 
                             la50_layout.py + d50_syx.py (D-50 patch format, .syx), la50_presets.py,
                             screenshots.sh (the editor screenshots in docs/screenshots; MAQUINA_UI_PRESET hook),
                             la50_test (LA-50 behaviour + .syx readers),
-                            strings_test + strings_bench, aether_test + aether_bench
+                            strings_test + strings_bench, aether_test + aether_bench,
+                            ritmo_test (ritmo_print: patterns as text; ritmo_host: the LV2 on three clocks;
+                            ritmo_export: the groove as notes for clips; check_export.py: export == plugin)
 machinista/                 Machinista profiles + layout
 dpf/                        DPF submodule
 patches/dpf/                local DPF fixes (CLAP latency sync, CLAP remote-controls), applied by `make dpf-patches`
@@ -1345,6 +1526,8 @@ Other included code, all compatible with GPL-3.0-only:
 | `lasynth/la50/third_party/dsynkant` (patch model, reference) | Nil Geisweiller | GPL-2.0-or-later |
 | `s1vave/bl101/third_party/s1vave`, `s1vave/bl101/engine/Bl101Dsp.*` (port of it), BL-101 factory presets | Andrew GG (S1Vave), on zvenson's OberVave | GPL-3.0-only (logo and brand not included) |
 | `stringmachine/strings/third_party/string-machine` | Jean Pierre Cimalando (`jpcima/string-machine`) | Boost Software License 1.0 |
+| `elektron/third_party/gearmulator-md-mm` | The Usual Suspects (`dsp56300/gearmulator`) & Joel Anders (`joelanders/gearmulator-md-mm`) | GPL-3.0-or-later |
+| `sequencers/ritmo/engine/GridsMap.hpp` (the Grids drum map data and its interpolation) | Émilie Gillet (Mutable Instruments Grids) | GPL-3.0-or-later |
 | `dpf` | DISTRHO | ISC |
 
 Befaco's own Noise Plethora firmware framework is licensed CC BY-NC-SA and is

@@ -1039,6 +1039,232 @@ static const FactoryPreset k_aether_fx_presets[] = {
     { "BBD Multitap", "Space", "long, dark, lo-fi, modulated", k_aether_fx_pv12, 10 },
 };
 
+static const PresetValue k_spice_pv0[] = { { 1, 18 }, { 2, 26 }, { 3, 34 }, { 4, 62 }, { 5, 48 }, { 7, 2 }, { 9, 64 }, { 11, 40 } };
+static const PresetValue k_spice_pv1[] = { { 1, 24 }, { 2, 54 }, { 3, 52 }, { 4, 36 }, { 6, 127 }, { 8, 22 }, { 9, 50 }, { 11, 65 }, { 12, 72 } };
+static const PresetValue k_spice_pv2[] = { { 1, 36 }, { 2, 98 }, { 3, 82 }, { 4, 52 }, { 5, 86 } };
+static const PresetValue k_spice_pv3[] = { { 1, 42 }, { 2, 104 }, { 3, 76 }, { 4, 44 }, { 5, 78 }, { 6, 127 }, { 9, 52 }, { 12, 86 } };
+static const PresetValue k_spice_pv4[] = { { 1, 52 }, { 2, 114 }, { 3, 96 }, { 4, 58 }, { 5, 102 }, { 6, 28 }, { 8, 32 }, { 9, 48 }, { 11, 72 }, { 12, 92 } };
+static const PresetValue k_spice_pv5[] = { { 1, 72 }, { 2, 86 }, { 3, 68 }, { 4, 74 }, { 5, 76 }, { 6, 64 }, { 7, 1 }, { 8, 46 }, { 9, 70 }, { 10, 48 }, { 12, 82 } };
+static const PresetValue k_spice_pv6[] = { { 1, 88 }, { 2, 116 }, { 3, 92 }, { 4, 66 }, { 5, 108 }, { 6, 110 }, { 8, 38 }, { 9, 62 }, { 10, 60 }, { 11, 90 }, { 12, 112 } };
+static const PresetValue k_spice_pv7[] = { { 2, 122 }, { 3, 118 }, { 4, 48 }, { 5, 116 }, { 8, 36 }, { 9, 44 }, { 11, 88 } };
+static const PresetValue k_spice_pv8[] = { { 1, 60 }, { 2, 125 }, { 3, 124 }, { 4, 24 }, { 5, 120 }, { 6, 96 }, { 8, 18 }, { 9, 32 }, { 11, 98 }, { 12, 96 } };
+static const PresetValue k_spice_pv9[] = { { 1, 28 }, { 2, 108 }, { 3, 88 }, { 4, 104 }, { 5, 96 }, { 6, 84 }, { 8, 92 }, { 9, 96 }, { 10, 94 }, { 11, 44 }, { 12, 118 } };
+static const PresetValue k_spice_pv10[] = { { 1, 46 }, { 2, 94 }, { 3, 78 }, { 4, 42 }, { 5, 114 }, { 6, 127 }, { 7, 1 }, { 8, 24 }, { 9, 30 }, { 10, 40 }, { 11, 30 }, { 12, 127 } };
+static const PresetValue k_spice_pv11[] = { { 1, 12 }, { 2, 124 }, { 3, 127 }, { 4, 10 }, { 5, 127 }, { 7, 3 }, { 8, 10 }, { 9, 12 }, { 11, 112 } };
+static const FactoryPreset k_spice_presets[] = {
+    { "Deep Sub Saw", "Bass", "boomy, dark, clean", k_spice_pv0, 8 },
+    { "Rubber Square Bass", "Bass", "short, punchy, clean", k_spice_pv1, 9 },
+    { "Classic Saw Acid", "Acid", "punchy, bright, modulated", k_spice_pv2, 5 },
+    { "Hollow Square 303", "Acid", "short, punchy, dark", k_spice_pv3, 8 },
+    { "Warehouse Acid Line", "Acid", "dirty, punchy, bright", k_spice_pv4, 10 },
+    { "Hypnotic Blend Lead", "Lead", "long, bright, pitched", k_spice_pv5, 11 },
+    { "Screaming 303 Lead", "Lead", "bright, dirty, long", k_spice_pv6, 11 },
+    { "Liquid Squelch", "Squelch", "bright, modulated, dirty", k_spice_pv7, 7 },
+    { "Chirp Resonance", "Squelch", "short, bright, metallic", k_spice_pv8, 10 },
+    { "Devilfish Drone Slide", "Devilfish", "long, dark, dirty", k_spice_pv9, 11 },
+    { "Devilfish Overdriven Square", "Devilfish", "punchy, dirty, boomy", k_spice_pv10, 12 },
+    { "Laser Zap Percussion", "FX", "short, bright, metallic", k_spice_pv11, 9 },
+};
+
+static const PresetValue k_array_pv0[] = { { 0, 52 }, { 1, 28 }, { 2, 86 }, { 3, 78 }, { 5, 20 }, { 6, -18 }, { 7, 10 }, { 8, -6 }, { 9, 36 }, { 10, 72 }, { 11, 48 }, { 14, 82 } };
+static const PresetValue k_array_pv1[] = { { 0, 74 }, { 1, 22 }, { 2, 96 }, { 3, 84 }, { 5, -28 }, { 6, 16 }, { 7, 14 }, { 8, -4 }, { 9, 54 }, { 10, 84 }, { 11, 66 }, { 12, 0 }, { 14, 92 } };
+static const PresetValue k_array_pv2[] = { { 0, 56 }, { 1, 32 }, { 2, 18 }, { 3, 96 }, { 5, 30 }, { 6, 24 }, { 7, 16 }, { 9, 44 }, { 10, 80 }, { 11, 56 }, { 12, 0 }, { 14, 108 } };
+static const PresetValue k_array_pv3[] = { { 0, 58 }, { 1, 0 }, { 2, 127 }, { 3, 0 }, { 5, 24 }, { 9, 56 }, { 10, 58 }, { 11, 32 }, { 14, 88 }, { 18, 1 } };
+static const PresetValue k_array_pv4[] = { { 0, 46 }, { 1, -24 }, { 2, 127 }, { 3, 44 }, { 4, 12 }, { 5, 18 }, { 7, 20 }, { 9, 48 }, { 10, 72 }, { 11, 28 }, { 12, 3 }, { 14, 94 }, { 18, 1 } };
+static const PresetValue k_array_pv5[] = { { 0, 44 }, { 1, 36 }, { 2, 80 }, { 3, 82 }, { 4, 12 }, { 5, 24 }, { 6, -22 }, { 7, 8 }, { 8, -12 }, { 9, 58 }, { 10, 78 }, { 11, 82 }, { 14, 104 } };
+static const PresetValue k_array_pv6[] = { { 0, 60 }, { 1, 30 }, { 2, 88 }, { 3, 80 }, { 4, 7 }, { 5, -22 }, { 6, 18 }, { 7, 12 }, { 8, -8 }, { 9, 46 }, { 10, 70 }, { 11, 74 }, { 14, 96 } };
+static const PresetValue k_array_pv7[] = { { 0, 68 }, { 1, -18 }, { 2, 94 }, { 3, 74 }, { 5, -16 }, { 6, -12 }, { 7, 12 }, { 8, -5 }, { 9, 62 }, { 10, 76 }, { 11, 42 }, { 12, 2 }, { 14, 68 } };
+static const PresetValue k_array_pv8[] = { { 0, 86 }, { 1, 18 }, { 2, 108 }, { 3, 88 }, { 4, -12 }, { 5, -24 }, { 6, -16 }, { 7, 12 }, { 8, -4 }, { 9, 70 }, { 10, 88 }, { 11, 94 }, { 12, 2 }, { 14, 84 } };
+static const PresetValue k_array_pv9[] = { { 0, 54 }, { 1, 30 }, { 2, 92 }, { 3, 84 }, { 5, 26 }, { 6, -20 }, { 7, 12 }, { 8, -10 }, { 9, 42 }, { 10, 82 }, { 11, 76 }, { 14, 98 }, { 15, 1 }, { 16, 1 } };
+static const PresetValue k_array_pv10[] = { { 0, 36 }, { 1, 40 }, { 2, 72 }, { 3, 54 }, { 4, 12 }, { 5, 18 }, { 6, -14 }, { 7, 10 }, { 8, -12 }, { 9, 34 }, { 11, 62 }, { 14, 90 }, { 15, 1 }, { 16, 3 }, { 17, 1 } };
+static const PresetValue k_array_pv11[] = { { 0, 22 }, { 1, -52 }, { 2, 54 }, { 3, 10 }, { 5, 42 }, { 6, 28 }, { 7, 24 }, { 8, 26 }, { 9, 42 }, { 10, 86 }, { 11, 24 }, { 12, 3 }, { 14, 114 } };
+static const FactoryPreset k_array_presets[] = {
+    { "Sunny Cloud", "Granular", "long, soft, clean, modulated", k_array_pv0, 12 },
+    { "Clouds Nostalgia", "Granular", "long, soft, lo-fi, modulated", k_array_pv1, 13 },
+    { "Reverse Waterfall", "Granular", "long, modulated, bright", k_array_pv2, 12 },
+    { "Synced Tape Delay", "Delay", "clean, modulated, long", k_array_pv3, 10 },
+    { "Beat Slicer", "Delay", "punchy, bright, pitched, modulated", k_array_pv4, 13 },
+    { "Octave Shimmer", "Shimmer", "long, bright, pitched, clean", k_array_pv5, 13 },
+    { "Fifth Halo", "Shimmer", "long, soft, pitched, modulated", k_array_pv6, 13 },
+    { "Scorched Cassette", "Tape", "dark, dirty, lo-fi, modulated", k_array_pv7, 13 },
+    { "Sub Abyss", "Drone", "dark, boomy, long, pitched", k_array_pv8, 14 },
+    { "Plaits Formant Pad", "Wavetable", "long, soft, pitched, modulated", k_array_pv9, 14 },
+    { "Plaits Crystal Keys", "Wavetable", "bright, pitched, clean, modulated", k_array_pv10, 15 },
+    { "Micro Glitch", "FX", "short, bright, metallic, lo-fi", k_array_pv11, 13 },
+};
+
+static const PresetValue k_nebel_pv0[] = { { 2, 24 }, { 3, 98 }, { 5, 96 }, { 6, 56 }, { 7, 76 }, { 8, 104 }, { 9, 42 }, { 10, 52 } };
+static const PresetValue k_nebel_pv1[] = { { 2, 18 }, { 3, 92 }, { 4, 12 }, { 5, 92 }, { 6, 70 }, { 7, 74 }, { 8, 110 }, { 9, 48 }, { 10, 62 } };
+static const PresetValue k_nebel_pv2[] = { { 2, 52 }, { 3, 114 }, { 4, -12 }, { 5, 104 }, { 6, 32 }, { 7, 82 }, { 8, 94 }, { 9, 28 }, { 10, 68 } };
+static const PresetValue k_nebel_pv3[] = { { 2, 8 }, { 3, 38 }, { 5, 56 }, { 6, 62 }, { 7, 48 }, { 8, 82 }, { 9, 30 }, { 10, 22 } };
+static const PresetValue k_nebel_pv4[] = { { 0, 2 }, { 2, 54 }, { 3, 64 }, { 5, 18 }, { 6, 58 }, { 7, 56 }, { 8, 118 }, { 9, 66 }, { 10, 28 }, { 13, 1 } };
+static const PresetValue k_nebel_pv5[] = { { 0, 2 }, { 1, 2 }, { 2, 68 }, { 3, 72 }, { 5, 74 }, { 6, 38 }, { 7, 66 }, { 8, 92 }, { 9, 84 }, { 10, 52 }, { 13, 1 } };
+static const PresetValue k_nebel_pv6[] = { { 0, 2 }, { 2, 46 }, { 3, 78 }, { 4, 7 }, { 5, 56 }, { 6, 66 }, { 7, 62 }, { 8, 100 }, { 9, 70 }, { 10, 64 }, { 13, 1 } };
+static const PresetValue k_nebel_pv7[] = { { 0, 0 }, { 2, 52 }, { 3, 84 }, { 5, 88 }, { 6, 72 }, { 7, 72 }, { 8, 92 }, { 9, 48 }, { 10, 62 } };
+static const PresetValue k_nebel_pv8[] = { { 0, 0 }, { 2, 40 }, { 3, 76 }, { 4, 12 }, { 5, 96 }, { 6, 82 }, { 7, 78 }, { 8, 104 }, { 9, 44 }, { 10, 74 }, { 12, 1 } };
+static const PresetValue k_nebel_pv9[] = { { 0, 1 }, { 3, 86 }, { 4, 7 }, { 5, 46 }, { 7, 68 }, { 9, 42 }, { 10, 48 } };
+static const PresetValue k_nebel_pv10[] = { { 0, 5 }, { 2, 42 }, { 3, 68 }, { 5, 92 }, { 6, 52 }, { 7, 36 }, { 8, 98 }, { 9, 24 }, { 10, 64 } };
+static const PresetValue k_nebel_pv11[] = { { 0, 6 }, { 2, 36 }, { 3, 48 }, { 5, 42 }, { 6, 56 }, { 7, 96 }, { 8, 64 }, { 9, 44 }, { 10, 28 }, { 13, 1 } };
+static const FactoryPreset k_nebel_presets[] = {
+    { "Oliverb Cathedral", "Oliverb", "long, soft, clean, modulated", k_nebel_pv0, 8 },
+    { "Oliverb Octave Shimmer", "Oliverb", "long, bright, pitched, modulated", k_nebel_pv1, 9 },
+    { "Oliverb Dark Cavern", "Oliverb", "long, dark, boomy, modulated", k_nebel_pv2, 9 },
+    { "Oliverb Wooden Room", "Oliverb", "short, soft, clean", k_nebel_pv3, 8 },
+    { "Ping-Pong Loop Delay", "Loop Delay", "clean, modulated, long", k_nebel_pv4, 10 },
+    { "Diffused Dub Delay", "Loop Delay", "dark, long, dirty, modulated", k_nebel_pv5, 11 },
+    { "Fifth Shimmer Delay", "Loop Delay", "bright, pitched, long, modulated", k_nebel_pv6, 11 },
+    { "Classic Clouds Wash", "Granular", "long, soft, modulated", k_nebel_pv7, 9 },
+    { "Reverse Octave Mist", "Granular", "long, bright, pitched, modulated", k_nebel_pv8, 11 },
+    { "WSOLA Harmonic Stretch", "Stretch", "long, pitched, clean", k_nebel_pv9, 7 },
+    { "Resonestor Chords", "Resonestor", "pitched, metallic, long", k_nebel_pv10, 9 },
+    { "Kammerl Beat Repeat", "Beat Repeat", "punchy, short, lo-fi, modulated", k_nebel_pv11, 10 },
+};
+
+static const PresetValue k_drum_trx_pv0[] = { { 1, 38 }, { 2, 92 }, { 3, 56 }, { 4, 36 }, { 5, 52 }, { 6, 6 }, { 7, 18 }, { 17, 8 }, { 18, 118 } };
+static const PresetValue k_drum_trx_pv1[] = { { 0, 1 }, { 1, 44 }, { 3, 68 }, { 4, 28 }, { 5, 64 }, { 7, 8 }, { 8, 24 }, { 17, 18 }, { 18, 120 } };
+static const PresetValue k_drum_trx_pv2[] = { { 0, 2 }, { 1, 64 }, { 2, 54 }, { 3, 42 }, { 4, 44 }, { 5, 96 }, { 6, 74 }, { 7, 64 }, { 8, 14 }, { 18, 116 }, { 21, 24 } };
+static const PresetValue k_drum_trx_pv3[] = { { 0, 3 }, { 1, 52 }, { 2, 68 }, { 3, 46 }, { 4, 48 }, { 5, 20 }, { 7, 32 }, { 18, 116 } };
+static const PresetValue k_drum_trx_pv4[] = { { 0, 4 }, { 1, 72 }, { 2, 80 }, { 3, 70 }, { 4, 54 }, { 5, 58 }, { 6, 42 }, { 7, 56 }, { 8, 68 }, { 18, 115 }, { 21, 32 } };
+static const PresetValue k_drum_trx_pv5[] = { { 0, 7 }, { 1, 28 }, { 2, 34 }, { 3, 64 }, { 4, 108 }, { 5, 72 }, { 18, 112 } };
+static const FactoryPreset k_drum_trx_presets[] = {
+    { "808 Boom", "Kick", "boomy, long, clean", k_drum_trx_pv0, 9 },
+    { "909 Punch", "Kick", "punchy, short, clean", k_drum_trx_pv1, 9 },
+    { "Analog Snare", "Snare", "punchy, noisy, bright", k_drum_trx_pv2, 11 },
+    { "Analog Tom", "Tom", "pitched, punchy, clean", k_drum_trx_pv3, 8 },
+    { "Classic Clap", "Clap", "punchy, bright, dirty", k_drum_trx_pv4, 11 },
+    { "Crispy Closed Hat", "Hat", "short, metallic, bright", k_drum_trx_pv5, 7 },
+};
+
+static const PresetValue k_drum_efm_pv0[] = { { 1, 40 }, { 2, 76 }, { 3, 62 }, { 4, 34 }, { 5, 56 }, { 6, 36 }, { 7, 30 }, { 8, 24 }, { 17, 16 }, { 18, 118 } };
+static const PresetValue k_drum_efm_pv1[] = { { 0, 1 }, { 1, 62 }, { 2, 58 }, { 3, 82 }, { 4, 48 }, { 5, 68 }, { 6, 78 }, { 7, 46 }, { 8, 36 }, { 18, 116 }, { 21, 28 } };
+static const PresetValue k_drum_efm_pv2[] = { { 0, 5 }, { 1, 66 }, { 2, 52 }, { 3, 56 }, { 4, 42 }, { 5, 80 }, { 6, 82 }, { 7, 50 }, { 18, 114 } };
+static const PresetValue k_drum_efm_pv3[] = { { 0, 6 }, { 1, 74 }, { 2, 44 }, { 3, 32 }, { 4, 68 }, { 5, 102 }, { 6, 92 }, { 7, 60 }, { 8, 62 }, { 18, 112 } };
+static const PresetValue k_drum_efm_pv4[] = { { 0, 7 }, { 1, 68 }, { 2, 92 }, { 3, 72 }, { 4, 54 }, { 5, 104 }, { 6, 96 }, { 7, 84 }, { 18, 112 }, { 21, 36 } };
+static const FactoryPreset k_drum_efm_presets[] = {
+    { "FM Sub Kick", "Kick", "boomy, punchy, dark", k_drum_efm_pv0, 10 },
+    { "Metallic Snare", "Snare", "metallic, punchy, noisy", k_drum_efm_pv1, 11 },
+    { "FM Cowbell", "Cowbell", "metallic, pitched, punchy", k_drum_efm_pv2, 9 },
+    { "FM Shimmer Hat", "Hat", "metallic, bright, modulated", k_drum_efm_pv3, 10 },
+    { "Clang Cymbal", "Cymbal", "metallic, long, bright", k_drum_efm_pv4, 10 },
+};
+
+static const PresetValue k_drum_e12_pv0[] = { { 1, 60 }, { 3, 44 }, { 4, 42 }, { 8, 60 }, { 16, 14 }, { 17, 16 }, { 18, 118 } };
+static const PresetValue k_drum_e12_pv1[] = { { 0, 1 }, { 1, 66 }, { 2, 78 }, { 3, 18 }, { 4, 20 }, { 18, 116 }, { 21, 26 } };
+static const PresetValue k_drum_e12_pv2[] = { { 0, 4 }, { 1, 68 }, { 2, 80 }, { 3, 20 }, { 4, 12 }, { 6, 2 }, { 7, 28 }, { 8, 68 }, { 18, 115 }, { 20, 32 } };
+static const PresetValue k_drum_e12_pv3[] = { { 0, 8 }, { 1, 66 }, { 2, 92 }, { 3, 28 }, { 4, 10 }, { 18, 112 } };
+static const PresetValue k_drum_e12_pv4[] = { { 0, 15 }, { 1, 70 }, { 2, 76 }, { 3, 12 }, { 4, 0 }, { 6, 1 }, { 7, 40 }, { 8, 72 }, { 18, 114 }, { 20, 52 } };
+static const FactoryPreset k_drum_e12_presets[] = {
+    { "12-Bit Crunch Kick", "Kick", "punchy, lo-fi, dirty", k_drum_e12_pv0, 7 },
+    { "Vintage 12-Bit Snare", "Snare", "punchy, lo-fi, bright", k_drum_e12_pv1, 7 },
+    { "Ratchet Clap", "Clap", "lo-fi, punchy, modulated", k_drum_e12_pv2, 10 },
+    { "12-Bit Open Hat", "Hat", "lo-fi, bright, long", k_drum_e12_pv3, 6 },
+    { "Dub Bongo", "Perc", "pitched, lo-fi, modulated", k_drum_e12_pv4, 10 },
+};
+
+static const PresetValue k_drum_pi_pv0[] = { { 2, 64 }, { 3, 80 }, { 4, 44 }, { 5, 46 }, { 6, 36 }, { 7, 60 }, { 18, 118 } };
+static const PresetValue k_drum_pi_pv1[] = { { 0, 1 }, { 1, 64 }, { 2, 58 }, { 3, 82 }, { 4, 54 }, { 5, 96 }, { 6, 62 }, { 7, 44 }, { 18, 116 }, { 21, 28 } };
+static const PresetValue k_drum_pi_pv2[] = { { 0, 3 }, { 1, 70 }, { 2, 88 }, { 3, 76 }, { 4, 58 }, { 18, 114 }, { 20, 36 }, { 21, 40 } };
+static const PresetValue k_drum_pi_pv3[] = { { 0, 6 }, { 1, 64 }, { 2, 96 }, { 4, 68 }, { 5, 72 }, { 6, 60 }, { 7, 56 }, { 8, 127 }, { 18, 112 } };
+static const FactoryPreset k_drum_pi_presets[] = {
+    { "Tight Skin Kick", "Kick", "punchy, clean, short", k_drum_pi_pv0, 7 },
+    { "Rattle Snare", "Snare", "punchy, noisy, bright", k_drum_pi_pv1, 10 },
+    { "Metallica Bell", "Metallica", "metallic, long, pitched", k_drum_pi_pv2, 8 },
+    { "Physical Ride", "Cymbal", "metallic, bright, long", k_drum_pi_pv3, 9 },
+};
+
+static const PresetValue k_drum_fx_pv0[] = { { 0, 1 }, { 2, 8 }, { 3, 12 }, { 4, 64 }, { 5, 72 }, { 6, 80 }, { 7, 40 }, { 8, 56 }, { 13, 16 }, { 14, 96 }, { 15, 44 }, { 18, 40 }, { 19, 32 } };
+static const PresetValue k_drum_fx_pv1[] = { { 16, 28 }, { 17, 36 }, { 18, 16 }, { 19, 20 }, { 44, 18 }, { 45, 44 }, { 46, 68 }, { 47, 64 }, { 50, 84 }, { 51, 110 } };
+static const PresetValue k_drum_fx_pv2[] = { { 17, 14 }, { 18, 72 }, { 19, 52 }, { 23, 68 }, { 24, 28 }, { 25, 76 }, { 27, 112 }, { 30, 78 }, { 35, 96 } };
+static const FactoryPreset k_drum_fx_presets[] = {
+    { "Auto Filter Sweep", "Filter", "modulated, bright, clean", k_drum_fx_pv0, 13 },
+    { "12-Bit Crunch Bus", "Dynamix", "lo-fi, dirty, punchy", k_drum_fx_pv1, 10 },
+    { "Dub Echo & Gatebox", "Chain", "modulated, dark, dirty", k_drum_fx_pv2, 9 },
+};
+
+static const PresetValue k_mono_sw_pv0[] = { { 3, 66 }, { 5, 36 }, { 6, 48 }, { 7, 24 }, { 9, 116 }, { 11, 12 }, { 12, 52 }, { 13, 24 }, { 14, 84 }, { 18, 12 }, { 19, 68 }, { 21, 36 }, { 23, 44 }, { 25, 92 } };
+static const PresetValue k_mono_sw_pv1[] = { { 0, 1 }, { 4, 52 }, { 5, 44 }, { 6, 20 }, { 9, 114 }, { 11, 24 }, { 12, 72 }, { 17, 18 }, { 18, 20 }, { 19, 88 }, { 21, 30 }, { 30, 36 } };
+static const PresetValue k_mono_sw_pv2[] = { { 0, 2 }, { 1, 1 }, { 3, 68 }, { 4, 71 }, { 5, 76 }, { 6, 16 }, { 7, 42 }, { 8, 8 }, { 9, 108 }, { 10, 48 }, { 11, 32 }, { 12, 96 }, { 13, 72 }, { 18, 18 }, { 19, 76 }, { 21, 24 }, { 30, 44 }, { 31, 56 } };
+static const FactoryPreset k_mono_sw_presets[] = {
+    { "SuperWave Saw Bass", "Bass", "punchy, dark, dirty", k_mono_sw_pv0, 14 },
+    { "Pulse Width Lead", "Lead", "bright, modulated, punchy", k_mono_sw_pv1, 12 },
+    { "SuperWave Poly Pad", "Pad", "long, soft, modulated", k_mono_sw_pv2, 18 },
+};
+
+static const PresetValue k_mono_sid_pv0[] = { { 2, 56 }, { 3, 36 }, { 4, 44 }, { 11, 48 }, { 12, 20 }, { 13, 88 }, { 17, 8 }, { 18, 78 }, { 20, 32 } };
+static const PresetValue k_mono_sid_pv1[] = { { 2, 40 }, { 3, 48 }, { 4, 60 }, { 5, 1 }, { 6, 72 }, { 8, 24 }, { 10, 20 }, { 11, 64 }, { 12, 28 }, { 28, 24 }, { 29, 32 }, { 30, 44 } };
+static const PresetValue k_mono_sid_pv2[] = { { 0, 1 }, { 1, 1 }, { 3, 16 }, { 4, 24 }, { 9, 8 }, { 10, 24 }, { 11, 72 }, { 12, 48 }, { 17, 16 }, { 18, 92 }, { 29, 28 } };
+static const FactoryPreset k_mono_sid_presets[] = {
+    { "C64 Pulse Bass", "Bass", "lo-fi, punchy, dirty", k_mono_sid_pv0, 9 },
+    { "SID Chip Lead", "Chip", "bright, lo-fi, modulated", k_mono_sid_pv1, 12 },
+    { "SID Poly 6581", "Poly", "lo-fi, bright, clean", k_mono_sid_pv2, 11 },
+};
+
+static const PresetValue k_mono_fm_pv0[] = { { 0, 2 }, { 3, 32 }, { 4, 76 }, { 5, 54 }, { 6, 42 }, { 7, 36 }, { 8, 32 }, { 9, 118 }, { 11, 10 }, { 12, 48 }, { 13, 20 }, { 14, 82 }, { 19, 84 } };
+static const PresetValue k_mono_fm_pv1[] = { { 1, 1 }, { 2, 48 }, { 3, 72 }, { 4, 68 }, { 5, 18 }, { 6, 76 }, { 7, 66 }, { 9, 112 }, { 11, 12 }, { 12, 88 }, { 13, 64 }, { 30, 44 }, { 31, 52 } };
+static const PresetValue k_mono_fm_pv2[] = { { 0, 1 }, { 1, 1 }, { 4, 60 }, { 5, 52 }, { 6, 48 }, { 7, 44 }, { 9, 112 }, { 11, 8 }, { 12, 52 }, { 30, 36 } };
+static const FactoryPreset k_mono_fm_presets[] = {
+    { "FM+ Rubber Bass", "Bass", "punchy, metallic, dark", k_mono_fm_pv0, 13 },
+    { "FM+ Glass Bell", "Bell", "metallic, bright, long", k_mono_fm_pv1, 13 },
+    { "FM+ Parallel Pluck", "Pluck", "short, bright, clean", k_mono_fm_pv2, 10 },
+};
+
+static const PresetValue k_mono_vo_pv0[] = { { 0, 1 }, { 2, 16 }, { 3, 24 }, { 4, 34 }, { 5, 68 }, { 6, 84 }, { 7, 114 }, { 9, 36 }, { 10, 40 }, { 11, 96 }, { 12, 68 }, { 29, 48 }, { 30, 56 } };
+static const PresetValue k_mono_vo_pv1[] = { { 1, 24 }, { 2, 40 }, { 3, 84 }, { 4, 44 }, { 5, 82 }, { 6, 56 }, { 7, 118 }, { 8, 76 }, { 10, 28 }, { 11, 64 }, { 12, 28 }, { 27, 20 }, { 29, 28 } };
+static const FactoryPreset k_mono_vo_presets[] = {
+    { "Formant Choir", "Choir", "long, soft, modulated", k_mono_vo_pv0, 13 },
+    { "Robot Speak", "Robot", "metallic, lo-fi, modulated", k_mono_vo_pv1, 13 },
+};
+
+static const PresetValue k_mono_digi_pv0[] = { { 1, 1 }, { 2, 18 }, { 4, 36 }, { 5, 56 }, { 6, 16 }, { 7, 68 }, { 9, 112 }, { 11, 18 }, { 12, 64 }, { 13, 44 }, { 18, 14 }, { 19, 88 }, { 30, 34 } };
+static const PresetValue k_mono_digi_pv1[] = { { 0, 2 }, { 2, 4 }, { 3, 16 }, { 4, 64 }, { 5, 0 }, { 6, 24 }, { 7, 68 }, { 8, 32 }, { 9, 116 }, { 12, 54 }, { 13, 24 }, { 14, 84 } };
+static const PresetValue k_mono_digi_pv2[] = { { 0, 3 }, { 1, 1 }, { 2, 64 }, { 3, 67 }, { 4, 71 }, { 5, 74 }, { 6, 10 }, { 7, 22 }, { 8, 64 }, { 10, 24 }, { 11, 32 }, { 12, 84 }, { 13, 60 }, { 30, 44 }, { 31, 54 } };
+static const FactoryPreset k_mono_digi_presets[] = {
+    { "DigiPro Wavetable", "Wave", "bright, lo-fi, punchy", k_mono_digi_pv0, 13 },
+    { "DoubleDraw Crunch", "Bass", "dirty, lo-fi, punchy", k_mono_digi_pv1, 12 },
+    { "DigiPro Ensemble", "Chord", "long, bright, modulated", k_mono_digi_pv2, 15 },
+};
+
+static const PresetValue k_mono_fx_pv0[] = { { 13, 92 }, { 14, 118 }, { 17, 16 }, { 18, 84 }, { 20, 40 }, { 27, 24 }, { 28, 42 }, { 29, 52 }, { 30, 58 } };
+static const PresetValue k_mono_fx_pv1[] = { { 0, 1 }, { 1, 84 }, { 2, 88 }, { 3, 44 }, { 4, 18 }, { 5, 108 }, { 6, 28 }, { 7, 72 }, { 14, 118 } };
+static const PresetValue k_mono_fx_pv2[] = { { 0, 2 }, { 1, 72 }, { 2, 34 }, { 3, 36 }, { 4, 112 }, { 5, 12 }, { 6, 116 }, { 7, 68 }, { 14, 118 } };
+static const PresetValue k_mono_fx_pv3[] = { { 0, 5 }, { 1, 84 }, { 2, 28 }, { 3, 76 }, { 4, 64 }, { 5, 92 }, { 6, 72 }, { 7, 84 }, { 14, 118 } };
+static const FactoryPreset k_mono_fx_presets[] = {
+    { "Lo-Fi Filter & Delay", "Thru", "lo-fi, dirty, modulated", k_mono_fx_pv0, 9 },
+    { "Gatebox Hall", "Reverb", "long, bright, clean", k_mono_fx_pv1, 9 },
+    { "Wide Stereo Chorus", "Chorus", "modulated, soft, clean", k_mono_fx_pv2, 9 },
+    { "Deep Phaser", "Phaser", "modulated, metallic, dark", k_mono_fx_pv3, 9 },
+};
+
+static const PresetValue k_drum_pv0[] = { { 4, 38 }, { 5, 76 }, { 11, 18 }, { 36, 66 }, { 37, 54 }, { 40, 92 }, { 56, 26 }, { 64, 6 }, { 68, 72 }, { 69, 58 }, { 96, 6 }, { 100, 56 }, { 101, 64 }, { 128, 6 }, { 132, 42 }, { 133, 70 }, { 165, 78 }, { 184, 34 }, { 197, 32 }, { 229, 74 }, { 256, 8 }, { 288, 9 }, { 522, 56 }, { 527, 90 } };
+static const PresetValue k_drum_pv1[] = { { 0, 16 }, { 5, 74 }, { 8, 62 }, { 20, 24 }, { 32, 17 }, { 36, 62 }, { 40, 74 }, { 41, 82 }, { 56, 36 }, { 68, 52 }, { 72, 58 }, { 96, 19 }, { 104, 70 }, { 119, 40 }, { 128, 20 }, { 132, 70 }, { 160, 21 }, { 168, 84 }, { 192, 22 }, { 197, 38 }, { 200, 96 }, { 224, 23 }, { 229, 82 }, { 512, 36 }, { 515, 54 }, { 519, 104 }, { 538, 84 }, { 539, 52 }, { 543, 64 } };
+static const PresetValue k_drum_pv2[] = { { 0, 24 }, { 4, 58 }, { 5, 80 }, { 6, 44 }, { 32, 25 }, { 36, 68 }, { 37, 76 }, { 56, 24 }, { 64, 26 }, { 128, 28 }, { 152, 32 }, { 160, 29 }, { 192, 31 }, { 197, 58 }, { 224, 32 }, { 229, 84 }, { 256, 30 }, { 288, 36 }, { 515, 40 }, { 519, 92 } };
+static const PresetValue k_drum_pv3[] = { { 0, 40 }, { 4, 42 }, { 5, 68 }, { 6, 76 }, { 32, 41 }, { 56, 34 }, { 64, 42 }, { 68, 68 }, { 96, 42 }, { 100, 54 }, { 128, 43 }, { 151, 36 }, { 160, 45 }, { 192, 48 }, { 197, 42 }, { 224, 46 }, { 229, 90 }, { 256, 47 }, { 522, 72 }, { 523, 44 }, { 527, 96 } };
+static const PresetValue k_drum_pv4[] = { { 0, 3 }, { 4, 44 }, { 5, 78 }, { 10, 36 }, { 36, 58 }, { 55, 68 }, { 56, 44 }, { 68, 48 }, { 87, 72 }, { 96, 7 }, { 119, 64 }, { 120, 52 }, { 128, 8 }, { 151, 80 }, { 160, 10 }, { 165, 28 }, { 192, 11 }, { 197, 64 }, { 216, 36 }, { 224, 1 }, { 228, 52 }, { 229, 96 }, { 247, 76 }, { 512, 64 }, { 513, 24 }, { 515, 74 }, { 516, 52 }, { 517, 76 }, { 519, 112 }, { 522, 88 }, { 523, 56 }, { 527, 108 }, { 538, 88 }, { 539, 44 }, { 543, 56 } };
+static const PresetValue k_drum_pv5[] = { { 32, 17 }, { 36, 62 }, { 56, 28 }, { 64, 26 }, { 96, 42 }, { 128, 28 }, { 152, 32 }, { 160, 43 }, { 183, 40 }, { 224, 32 }, { 256, 21 }, { 288, 46 }, { 519, 96 }, { 527, 96 } };
+static const FactoryPreset k_drum_presets[] = {
+    { "Analog 808-909 Kit", "Analog", "punchy, clean, boomy", k_drum_pv0, 24 },
+    { "FM Industrial Kit", "FM", "metallic, dirty, punchy", k_drum_pv1, 29 },
+    { "12-Bit Electro E12", "Electro", "lo-fi, punchy, short", k_drum_pv2, 20 },
+    { "Physical Acoustic Kit", "Physical", "bright, punchy, clean", k_drum_pv3, 21 },
+    { "Dub Techno Kit", "Dub", "dark, long, modulated", k_drum_pv4, 35 },
+    { "Hybrid All-Star Kit", "Kit", "punchy, metallic, bright", k_drum_pv5, 14 },
+};
+
+static const PresetValue k_mono_pv0[] = { { 4, 1 }, { 6, 72 }, { 7, 44 }, { 23, 96 }, { 65, 1 }, { 74, 16 }, { 126, 1 }, { 128, 40 }, { 129, 68 }, { 187, 1 }, { 193, 72 }, { 248, 1 }, { 250, 12 }, { 311, 76 }, { 312, 82 }, { 317, 56 } };
+static const PresetValue k_mono_pv1[] = { { 0, 1 }, { 1, 5 }, { 6, 48 }, { 7, 72 }, { 8, 58 }, { 9, 16 }, { 10, 76 }, { 16, 84 }, { 17, 72 }, { 34, 44 }, { 35, 48 } };
+static const PresetValue k_mono_pv2[] = { { 0, 1 }, { 1, 4 }, { 6, 2 }, { 7, 56 }, { 8, 36 }, { 9, 48 }, { 15, 40 }, { 16, 76 }, { 17, 56 }, { 22, 8 }, { 23, 104 }, { 34, 40 }, { 35, 44 } };
+static const PresetValue k_mono_pv3[] = { { 0, 1 }, { 6, 96 }, { 7, 58 }, { 8, 48 }, { 14, 36 }, { 15, 64 }, { 16, 96 }, { 17, 84 }, { 22, 16 }, { 23, 88 }, { 25, 24 }, { 34, 48 }, { 35, 52 } };
+static const PresetValue k_mono_pv4[] = { { 1, 2 }, { 4, 1 }, { 6, 56 }, { 7, 40 }, { 16, 48 }, { 17, 20 }, { 18, 84 }, { 22, 8 }, { 23, 68 }, { 25, 56 }, { 27, 40 }, { 62, 11 }, { 65, 1 }, { 67, 4 }, { 68, 16 }, { 69, 64 }, { 306, 15 }, { 312, 36 } };
+static const PresetValue k_mono_pv5[] = { { 0, 1 }, { 1, 8 }, { 6, 0 }, { 9, 28 }, { 10, 76 }, { 11, 88 }, { 12, 112 }, { 13, 64 }, { 14, 44 }, { 15, 80 }, { 16, 96 }, { 17, 88 }, { 34, 56 }, { 35, 58 } };
+static const FactoryPreset k_mono_presets[] = {
+    { "Multi 6-Track Rack", "Multi", "clean, bright, pitched", k_mono_pv0, 16 },
+    { "Poly-6 FM+ Glass Keys", "Poly", "metallic, clean, bright", k_mono_pv1, 11 },
+    { "Poly-6 SID Chords", "Poly", "lo-fi, bright, modulated", k_mono_pv2, 13 },
+    { "Poly-6 SuperWave Pad", "Poly", "long, bright, modulated", k_mono_pv3, 13 },
+    { "Acid Bass + Digi + Chorus", "Bass", "dirty, punchy, dark", k_mono_pv4, 18 },
+    { "Poly-6 Formant Choir", "Pad", "long, soft, modulated", k_mono_pv5, 14 },
+};
+
 struct VoicePresets { const FactoryPreset* presets; uint32_t count; };
 // in k_voices order
 static const VoicePresets k_factory_presets[] = {
@@ -1062,6 +1288,22 @@ static const VoicePresets k_factory_presets[] = {
     { k_strings_presets, 24 },
     { k_aether_presets, 117 },
     { k_aether_fx_presets, 13 },
+    { k_spice_presets, 12 },
+    { k_array_presets, 12 },
+    { k_nebel_presets, 12 },
+    { k_drum_trx_presets, 6 },
+    { k_drum_efm_presets, 5 },
+    { k_drum_e12_presets, 5 },
+    { k_drum_pi_presets, 4 },
+    { k_drum_fx_presets, 3 },
+    { k_mono_sw_presets, 3 },
+    { k_mono_sid_presets, 3 },
+    { k_mono_fm_presets, 3 },
+    { k_mono_vo_presets, 2 },
+    { k_mono_digi_presets, 3 },
+    { k_mono_fx_presets, 4 },
+    { k_drum_presets, 6 },
+    { k_mono_presets, 6 },
 };
 
 } // namespace maquina

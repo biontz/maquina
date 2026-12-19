@@ -35,6 +35,14 @@
 #include "StringsHost.hpp"
 #elif MAQUINA_AETHER
 #include "AetherHost.hpp"
+#elif MAQUINA_SPICE
+#include "SpiceHost.hpp"
+#elif MAQUINA_ARRAY
+#include "ArrayHost.hpp"
+#elif MAQUINA_NEBEL
+#include "NebelHost.hpp"
+#elif MAQUINA_ELEKTRON
+#include "ElektronHost.hpp"
 #else
 #include "EngineHost.hpp"
 #endif
@@ -70,6 +78,14 @@ using Engine = maquina::La50Host; // Maquina LA-50: LA synthesis playing D-50 pa
 using Engine = maquina::StringsHost; // Maquina Strings: string machine + wavetables
 #elif MAQUINA_AETHER
 using Engine = maquina::AetherHost; // Maquina Aether / Aether FX: stereo texture synth + spatial/shimmer FX
+#elif MAQUINA_SPICE
+using Engine = maquina::SpiceHost; // Maquina Spice: Open303 diode-ladder acid bass synth
+#elif MAQUINA_ARRAY
+using Engine = maquina::ArrayHost; // Maquina Array: Beads-inspired granular / delay / reverb / wavetable processor
+#elif MAQUINA_NEBEL
+using Engine = maquina::NebelHost; // Maquina Nebel: Mutable Instruments Clouds + Parasites + Kammerl Superparasites
+#elif MAQUINA_ELEKTRON
+using Engine = maquina::ElektronHost; // Maquina Elektron series: Machinedrum & Monomachine via gearmulator-md-mm
 #else
 using Engine = maquina::EngineHost;  // the LXR-02 firmware engine
 #endif
@@ -84,7 +100,7 @@ static const maquina::VoicePresets& factory() { return maquina::k_factory_preset
 static bool hasChannelsVoice() { return maquina::hasChannels(voiceDef().voice); }
 // port group of the extra parameters: the LXR mix page, Dredrum's Mode /
 // Plethora's Global page
-static uint8_t extraPage() { return hasChannelsVoice() ? 3 : 7; }
+static uint8_t extraPage() { return voiceDef().voice == maquina::kDrumAllVoice ? 14 : (hasChannelsVoice() ? 3 : 7); }
 
 // DPF wants port group ids 0..N-1 without gaps; the snare has no FM page.
 struct PageGroups {
@@ -163,11 +179,41 @@ static const char* const kAetherFxPageNames[8] = { "Input / Field", "Processor",
                                                    "Mod Matrix", "", "", "Mix" };
 static const char* const kAetherFxPageSymbols[8] = { "input_field", "processor", "shimmer", "mod_src",
                                                      "mod_mat", "", "", "mix" };
+static const char* const kSpicePageNames[8] = { "Synth", "Devilfish", "Play", "", "", "", "", "Mix" };
+static const char* const kSpicePageSymbols[8] = { "synth", "devilfish", "play", "", "", "", "", "mix" };
+static const char* const kArrayPageNames[8] = { "Grain", "Random", "Space", "Source", "", "", "", "Mix" };
+static const char* const kArrayPageSymbols[8] = { "grain", "random", "space", "source", "", "", "", "mix" };
+static const char* const kNebelPageNames[8] = { "Texture", "Blend", "Mode", "", "", "", "", "Mix" };
+static const char* const kNebelPageSymbols[8] = { "texture", "blend", "mode", "", "", "", "", "mix" };
+static const char* const kElektronDrumPageNames[8] = { "Synthesis", "Track FX", "Routing", "LFO", "", "", "", "Mix" };
+static const char* const kElektronDrumPageSymbols[8] = { "synth", "track_fx", "routing", "lfo", "", "", "", "mix" };
+static const char* const kElektronDrumFxPageNames[8] = { "Input", "Track FX", "Delay", "Reverb", "Master EQ", "Dynamix", "", "Mix" };
+static const char* const kElektronDrumFxPageSymbols[8] = { "input", "track_fx", "delay", "reverb", "master_eq", "dynamix", "", "mix" };
+static const char* const kElektronMonoPageNames[8] = { "Synthesis", "Amp", "Filter", "Effects", "LFO 1", "LFO 2", "LFO 3", "Mix" };
+static const char* const kElektronMonoPageSymbols[8] = { "synth", "amp", "filter", "effects", "lfo1", "lfo2", "lfo3", "mix" };
+static const char* const kElektronDrumAllPageNames[16] = {
+    "T01 BD", "T02 SD", "T03 HT", "T04 MT", "T05 LT", "T06 CP", "T07 RS", "T08 CB",
+    "T09-12", "T13-16", "Delay", "Reverb", "Master EQ", "Dynamix", "Mix", "Mix"
+};
+static const char* const kElektronDrumAllPageSymbols[16] = {
+    "t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08",
+    "t09_12", "t13_16", "delay", "reverb", "master_eq", "dynamix", "mix", "mix2"
+};
+static const char* const kElektronMonoAllPageNames[8] = {
+    "Track 1", "Track 2", "Track 3", "Track 4", "Track 5", "Track 6", "Global", "Mix"
+};
+static const char* const kElektronMonoAllPageSymbols[8] = {
+    "t1", "t2", "t3", "t4", "t5", "t6", "global", "mix"
+};
 static bool isDredrum() { return voiceDef().voice == maquina::kDredrumVoice; }
 static bool isPlethora() { return voiceDef().voice == maquina::kPlethoraVoice; }
 static bool isOneiroi() { return maquina::isOneiroi(voiceDef().voice); }
 static bool isStrings() { return maquina::isStrings(voiceDef().voice); }
 static bool isAether() { return maquina::isAether(voiceDef().voice); }
+static bool isSpice() { return maquina::isSpice(voiceDef().voice); }
+static bool isArray() { return maquina::isArray(voiceDef().voice); }
+static bool isNebel() { return maquina::isNebel(voiceDef().voice); }
+static bool isElektron() { return maquina::isElektron(voiceDef().voice); }
 static bool isKlang() { return voiceDef().voice == maquina::kKlangVoice; }
 static bool isKlong() { return maquina::isKlong(voiceDef().voice); }
 static bool isAcida() { return maquina::isAcida(voiceDef().voice); }
@@ -260,6 +306,28 @@ protected:
         if (isAether())
             return "Stereo soundscape and texture synthesizer with multi-algorithm wavetable/cluster generator, "
                    "DJ filter, spatial frequency-shifting processor, optional shimmer, and cascading modulation.";
+        if (isSpice())
+            return "Diode-ladder TB-303 acid bass synthesizer based on Robin Schmidt's Open303 engine, with "
+                   "continuous saw/square blend and Devilfish mods (unofficial; not affiliated with Roland).";
+        if (isArray())
+            return "Stereo granular texture processor, pitch-shifting delay/beat-slicer, algorithmic reverb, "
+                   "and Plaits-wavetable granular synth inspired by Mutable Instruments Beads (unofficial).";
+        if (isNebel())
+            return "8-mode texture synthesizer running the open-source Clouds Superparasites firmware: "
+                   "Granular, WSOLA Stretch, Parasites Looping Delay, Spectral, Oliverb reverb, Resonestor, "
+                   "Kammerl Beat-Repeat, and Spectral Clouds (unofficial; MIT).";
+        if (voiceDef().voice == maquina::kDrumAllVoice)
+            return "All-in-one 16-track drum machine + Master Delay/Reverb/EQ/Dynamix running user-supplied "
+                   "OS 1.63 firmware via gearmulator-md-mm's ColdFire + dual DSP56303 emulator (unofficial; GPL-3.0).";
+        if (voiceDef().voice == maquina::kMonoAllVoice)
+            return "All-in-one 6-track Multi/Poly-6 synth & FX rack running user-supplied OS 1.32b firmware "
+                   "via gearmulator-md-mm's ColdFire + DSP56303 emulator (unofficial; GPL-3.0).";
+        if (maquina::isElektronDrum(voiceDef().voice))
+            return "Single-engine percussion/FX plugin running user-supplied hardware firmware via "
+                   "gearmulator-md-mm's ColdFire + dual DSP56303 emulator (unofficial; GPL-3.0).";
+        if (maquina::isElektronMono(voiceDef().voice))
+            return "Single-engine synth/FX plugin running user-supplied hardware firmware via "
+                   "gearmulator-md-mm's ColdFire + dual DSP56303 emulator (unofficial; GPL-3.0).";
         if (isLa50())
             return "LA-synthesis synth that plays D-50 patches (import .syx banks): two tones of two partials, "
                    "synth waves after Munt's LA32 model, chorus, EQ, reverb (unofficial; not affiliated with Roland).";
@@ -287,13 +355,42 @@ protected:
                : isLa50()     ? "https://github.com/ngeiswei/dsynkant"
                : isStrings()  ? "https://github.com/jpcima/string-machine"
                : isAether()   ? "https://modularvoyage.com"
+               : isSpice()    ? "https://github.com/RobinSchmidt/Open303"
+               : isArray()    ? "https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/"
+               : isNebel()    ? "https://github.com/patrickdowling/superparasites"
+               : isElektron() ? "https://github.com/joelanders/gearmulator-md-mm"
                               : "https://github.com/erica-synths/lxr-desktop-app";
     }
     const char* getLicense() const override { return "GPL-3.0-only"; }
     uint32_t getVersion() const override { return d_version(0, 3, 0); }
 
+#if MAQUINA_ELEKTRON && DISTRHO_PLUGIN_NUM_OUTPUTS == 6
+    void initAudioPort(bool input, uint32_t index, AudioPort& port) override
+    {
+        if (!input && index < 6) {
+            static const char* const kNames[6] = { "Main L", "Main R", "Out C", "Out D", "Out E", "Out F" };
+            static const char* const kSyms[6]  = { "main_l", "main_r", "out_c", "out_d", "out_e", "out_f" };
+            port.name = kNames[index];
+            port.symbol = kSyms[index];
+            port.groupId = pageGroups().count + (index / 2);
+            return;
+        }
+        Plugin::initAudioPort(input, index, port);
+    }
+#endif
+
     void initPortGroup(uint32_t groupId, PortGroup& group) override
     {
+#if MAQUINA_ELEKTRON && DISTRHO_PLUGIN_NUM_OUTPUTS == 6
+        if (groupId >= pageGroups().count) {
+            const uint32_t bus = groupId - pageGroups().count;
+            static const char* const kBusNames[3] = { "Main AB", "Out CD", "Out EF" };
+            static const char* const kBusSyms[3]  = { "main_ab", "out_cd", "out_ef" };
+            group.name = kBusNames[bus < 3 ? bus : 0];
+            group.symbol = kBusSyms[bus < 3 ? bus : 0];
+            return;
+        }
+#endif
         const uint8_t page = pageGroups().pageOfGroup[groupId];
         if (isOneiroi()) {
             group.name = kOneiroiPageNames[page % 10];
@@ -315,6 +412,40 @@ protected:
             const bool fx = voiceDef().voice == maquina::kAetherFxVoice;
             group.name = fx ? kAetherFxPageNames[page & 7] : kAetherPageNames[page % 10];
             group.symbol = fx ? kAetherFxPageSymbols[page & 7] : kAetherPageSymbols[page % 10];
+            return;
+        }
+        if (isSpice()) {
+            group.name = kSpicePageNames[page & 7];
+            group.symbol = kSpicePageSymbols[page & 7];
+            return;
+        }
+        if (isArray()) {
+            group.name = kArrayPageNames[page & 7];
+            group.symbol = kArrayPageSymbols[page & 7];
+            return;
+        }
+        if (isNebel()) {
+            group.name = kNebelPageNames[page & 7];
+            group.symbol = kNebelPageSymbols[page & 7];
+            return;
+        }
+        if (isElektron()) {
+            if (voiceDef().voice == maquina::kDrumAllVoice) {
+                group.name = kElektronDrumAllPageNames[page & 15];
+                group.symbol = kElektronDrumAllPageSymbols[page & 15];
+            } else if (voiceDef().voice == maquina::kMonoAllVoice) {
+                group.name = kElektronMonoAllPageNames[page & 7];
+                group.symbol = kElektronMonoAllPageSymbols[page & 7];
+            } else if (voiceDef().voice == maquina::kDrumFxVoice) {
+                group.name = kElektronDrumFxPageNames[page & 7];
+                group.symbol = kElektronDrumFxPageSymbols[page & 7];
+            } else if (maquina::isElektronDrum(voiceDef().voice)) {
+                group.name = kElektronDrumPageNames[page & 7];
+                group.symbol = kElektronDrumPageSymbols[page & 7];
+            } else {
+                group.name = kElektronMonoPageNames[page & 7];
+                group.symbol = kElektronMonoPageSymbols[page & 7];
+            }
             return;
         }
         if (isLa50()) {
@@ -576,6 +707,26 @@ protected:
                 continue;
             }
 #endif
+#if MAQUINA_ELEKTRON
+            // Maquina Elektron: preserve MIDI channel (Ch 1..6 on Maquina Mono), pitch bend, and CC
+            if (ev.size == 3) {
+                const uint8_t st = ev.data[0] & 0xF0;
+                const uint8_t ch = ev.data[0] & 0x0F;
+                if (st == 0x90 && ev.data[2] != 0) {
+                    fEngine.noteOn(ev.frame, ev.data[1], ev.data[2], ch);
+                    continue;
+                } else if (st == 0x80 || st == 0x90) {
+                    fEngine.noteOff(ev.frame, ev.data[1], ch);
+                    continue;
+                } else if (st == 0xE0) {
+                    fEngine.pitchBend(ev.frame, int32_t(ev.data[1] | (ev.data[2] << 7)) - 8192, ch);
+                    continue;
+                } else if (st == 0xB0) {
+                    fEngine.controlChange(ev.frame, ev.data[1], ev.data[2], ch);
+                    continue;
+                }
+            }
+#endif
             if (ev.size != 3)
                 continue;
             const uint8_t status = ev.data[0] & 0xF0;
@@ -588,8 +739,8 @@ protected:
                 uint8_t& held = fHeld[ev.data[1] & 127];
                 if (held > 0) --held;
             }
-#if MAQUINA_BL101 || MAQUINA_LA50 || MAQUINA_STRINGS || MAQUINA_AETHER
-            // Maquina BL-101 / LA-50 / Strings / Aether: the bender, mod wheel, sustain, all notes off
+#if MAQUINA_BL101 || MAQUINA_LA50 || MAQUINA_STRINGS || MAQUINA_AETHER || MAQUINA_SPICE || MAQUINA_ARRAY || MAQUINA_NEBEL
+            // Maquina BL-101 / LA-50 / Strings / Aether / Spice / Array / Nebel: bender, mod wheel, sustain, all notes off
             else if (status == 0xE0)
                 fEngine.pitchBend(ev.frame, int32_t(ev.data[1] | (ev.data[2] << 7)) - 8192);
             else if (status == 0xB0)
@@ -603,13 +754,25 @@ protected:
         }
 #endif
 
-#if (MAQUINA_ONEIROI || MAQUINA_KLONG || MAQUINA_ACIDA || MAQUINA_BL101 || MAQUINA_AETHER) && DISTRHO_PLUGIN_NUM_INPUTS == 2
+#if MAQUINA_ELEKTRON && DISTRHO_PLUGIN_NUM_OUTPUTS == 6
+#if DISTRHO_PLUGIN_NUM_INPUTS == 2
+        fEngine.processMulti(inputs[0], inputs[1], outputs, 6, frames);
+#else
+        (void)inputs;
+        fEngine.processMulti(nullptr, nullptr, outputs, 6, frames);
+#endif
+        const float savedGain = fGain;
+        applyGain(outputs[0], outputs[1], frames);
+        fGain = savedGain; applyGain(outputs[2], outputs[3], frames);
+        fGain = savedGain; applyGain(outputs[4], outputs[5], frames);
+#elif (MAQUINA_ONEIROI || MAQUINA_KLONG || MAQUINA_ACIDA || MAQUINA_BL101 || MAQUINA_AETHER || MAQUINA_ARRAY || MAQUINA_NEBEL || MAQUINA_ELEKTRON) && DISTRHO_PLUGIN_NUM_INPUTS == 2
         fEngine.process(inputs[0], inputs[1], outputs[0], outputs[1], frames);
+        applyGain(outputs[0], outputs[1], frames);
 #else
         (void)inputs;
         fEngine.process(outputs[0], outputs[1], frames);
-#endif
         applyGain(outputs[0], outputs[1], frames);
+#endif
     }
 
 private:

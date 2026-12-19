@@ -45,6 +45,22 @@ BUNDLES = {
     "strings": "MaquinaStrings",
     "aether": "MaquinaAether",
     "aether_fx": "MaquinaAetherFX",
+    "spice": "MaquinaSpice",
+    "array": "MaquinaArray",
+    "nebel": "MaquinaNebel",
+    "drum_trx": "MaquinaDrumTRX",
+    "drum_efm": "MaquinaDrumEFM",
+    "drum_e12": "MaquinaDrumE12",
+    "drum_pi": "MaquinaDrumPI",
+    "drum_fx": "MaquinaDrumFX",
+    "mono_sw": "MaquinaMonoSW",
+    "mono_sid": "MaquinaMonoSID",
+    "mono_fm": "MaquinaMonoFM",
+    "mono_vo": "MaquinaMonoVO",
+    "mono_digi": "MaquinaMonoDigi",
+    "mono_fx": "MaquinaMonoFX",
+    "drum": "MaquinaDrum",
+    "mono": "MaquinaMono",
 }
 
 PORT_RE = re.compile(
@@ -157,6 +173,32 @@ QUIRKS = {
         "Chamber / Diffuse / 4-tap analog BBD delay with Hilbert frequency shifter, optional Shimmer & mod.",
         "Notes are ignored; MIDI only selects presets (Bank Select + Program Change).",
     ],
+    "spice": [
+        "Diode-ladder TB-303 acid bass synth based on Robin Schmidt's Open303 (4x oversampled Mystran/Kunn ladder).",
+        "WAVEFORM blends continuously from 303 saw (0) to tanh-shaped 303 square (127); FILTER picks TB-303 / LP 18 / 24 / 12 dB.",
+        "Velocity >= ACC VEL triggers accent; overlapping notes trigger legato slide.",
+    ],
+    "array": [
+        "Beads-inspired stereo granular processor, pitch-shifting delay/beat-slicer (SIZE=127), reverb, and Plaits wavetable synth.",
+        "DENSITY < 0 spawns regular grains, > 0 randomized Poisson clouds; attenurandomizers < 0 peaky, > 0 uniform.",
+        "Set SOURCE to Wavetable (or Both) to granularize 8 internal Plaits wavetable banks with MIDI V/Oct tracking.",
+    ],
+    "nebel": [
+        "Authentic open-source Clouds Superparasites firmware (8 modes): Granular, Stretch, Parasites Looping Delay, Spectral, Oliverb, Resonestor, Beat-Repeat, Spectral Clouds.",
+        "Oliverb (mode 4): Position=Pre-Delay, Size=Room, Pitch=Shimmer, Density=Decay, Texture=Damp/Tone, Stereo=Diffusion, Feedback=Mod Rate, Reverb=Mod Depth.",
+        "Loop Delay (mode 2): Position=Delay Time, Density=Diffusion, Texture=Filter, Stereo=Ping-Pong, Sync=On tempo-locks via host BPM.",
+    ],
+    "drum_trx": ["Single-engine TRX analog drum synthesis (13 models) via gearmulator-md-mm; requires user-supplied 8 MiB MD OS 1.63 ROM."],
+    "drum_efm": ["Single-engine EFM FM drum synthesis (8 models) via gearmulator-md-mm; requires user-supplied 8 MiB MD OS 1.63 ROM."],
+    "drum_e12": ["Single-engine E12 12-bit PCM percussion (16 models) via gearmulator-md-mm; requires user-supplied 8 MiB MD OS 1.63 ROM."],
+    "drum_pi": ["Single-engine P-I physical modeling drums (9 models) via gearmulator-md-mm; requires user-supplied 8 MiB MD OS 1.63 ROM."],
+    "drum_fx": ["Stereo Input (INP-G/F/E) + Track FX + Master Delay/Reverb/EQ/Dynamix via gearmulator-md-mm; requires 8 MiB MD OS 1.63 ROM."],
+    "mono_sw": ["SuperWave synth (SAW/PUL/ENS) with Mono/Poly-6 voicing via gearmulator-md-mm; requires 8 MiB MM OS 1.32b ROM."],
+    "mono_sid": ["SID 6581 chip synth with Mono/Poly-6 voicing via gearmulator-md-mm; requires 8 MiB MM OS 1.32b ROM."],
+    "mono_fm": ["FM+ synth (STAT/PAR/DYN) with Mono/Poly-6 voicing via gearmulator-md-mm; requires 8 MiB MM OS 1.32b ROM."],
+    "mono_vo": ["VO-6 formant/speech synth with Mono/Poly-6 voicing via gearmulator-md-mm; requires 8 MiB MM OS 1.32b ROM."],
+    "mono_digi": ["DigiPro wavetable/BeatBox synth (WAVE/BBOX/DDRW/DENS) with Mono/Poly-6 via gearmulator-md-mm; requires 8 MiB MM OS 1.32b ROM."],
+    "mono_fx": ["Stereo FX processor (THRU/REVERB/CHORUS/DYNAMIX/RINGMOD/PHASER/FLANGER + Track FX/LFOs) via gearmulator-md-mm; requires 8 MiB MM OS 1.32b ROM."],
 }
 
 

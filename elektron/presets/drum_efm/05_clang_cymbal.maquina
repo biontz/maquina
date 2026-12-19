@@ -1,0 +1,15 @@
+# Maquina preset
+voice = drum_efm
+name = Clang Cymbal
+category = Cymbal
+tags = metallic, long, bright
+ed_model = EFM-CY
+ed_s1 = 68
+ed_s2 = 92
+ed_s3 = 72
+ed_s4 = 54
+ed_s5 = 104
+ed_s6 = 96
+ed_s7 = 84
+ed_rev_send = 36
+ed_vol = 112

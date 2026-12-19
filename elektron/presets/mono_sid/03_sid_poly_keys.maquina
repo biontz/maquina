@@ -1,0 +1,21 @@
+# Maquina preset
+voice = mono_sid
+name = SID Poly 6581
+category = Poly
+tags = lo-fi, bright, clean
+em_voicing = Poly 6
+em_s1 = 1
+em_s2 = 64
+em_s3 = 16
+em_s4 = 24
+em_s5 = 0
+em_s6 = 64
+em_s7 = 0
+em_s8 = 0
+em_amp_atk = 8
+em_amp_hold = 24
+em_amp_dec = 72
+em_amp_rel = 48
+em_flt_base = 16
+em_flt_wdth = 92
+em_fx_ds = 28

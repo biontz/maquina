@@ -1,0 +1,16 @@
+# Maquina preset
+voice = drum_e12
+name = Dub Bongo
+category = Perc
+tags = pitched, lo-fi, modulated
+ed_model = E12-BC
+ed_s1 = 70
+ed_s2 = 76
+ed_s3 = 12
+ed_s4 = 0
+ed_s5 = 0
+ed_s6 = 1
+ed_s7 = 40
+ed_s8 = 72
+ed_del_send = 52
+ed_vol = 114
