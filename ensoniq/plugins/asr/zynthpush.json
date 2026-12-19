@@ -1,0 +1,45 @@
+{
+  "uri": "urn:maquina:asr",
+  "view": "generic",
+  "pages": [
+    {
+      "title": "Main / Mix",
+      "controls": [
+        "volume",
+        "input_level",
+        "patch_select",
+        "track",
+        "data_entry",
+        "fx_bypass",
+        "aux_split",
+        "fast_disk"
+      ]
+    },
+    {
+      "title": "Panel / Nav",
+      "controls": [
+        "btn_load",
+        "btn_edit",
+        "btn_command",
+        "btn_effects",
+        "btn_left",
+        "btn_right",
+        "btn_up",
+        "btn_down"
+      ]
+    },
+    {
+      "title": "Actions / Sys",
+      "controls": [
+        "btn_yes",
+        "btn_no",
+        "btn_play",
+        "btn_stop",
+        "btn_rec",
+        "btn_sample",
+        "auto_sleep",
+        "btn_reset"
+      ]
+    }
+  ]
+}
